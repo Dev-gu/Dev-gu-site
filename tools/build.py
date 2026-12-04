@@ -1,132 +1,244 @@
 #!/usr/bin/env python3
-"""Builds index.html from project data, a template and each repo's README.
+"""Build index.html for the Dev-gu portfolio.
 
-Usage:  python3 tools/build.py /path/to/folder/with/repo/clones
-Each project's README.md is read from <clones>/<repo>/README.md and rendered
-to HTML at build time, so the published site needs no runtime fetches.
-Requires: pip install markdown
+    python3 tools/build.py [--clones DIR] [--repos-json FILE] [--capture]
+
+* Reads projects.json (sections + hand-written details for known repos).
+* Asks the GitHub API for every public repo of the owner. Any repo with a live
+  link (GitHub Pages, a homepage, or releases) that isn't in projects.json is
+  added automatically and sorted into a section from its README/description.
+* Renders each README to HTML at build time (from --clones if given, else
+  fetched from raw.githubusercontent.com).
+* --capture takes a title-screen screenshot (Playwright) for new web projects
+  that don't have one yet in assets/shots/.
+
+Runs in GitHub Actions on a schedule (see .github/workflows/rebuild.yml).
+Requires: pip install markdown  (and playwright for --capture)
 """
+import argparse
+import datetime as dt
+import hashlib
 import html
 import json
+import os
 import re
-import sys
+import urllib.request
 from pathlib import Path
 
 import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
-CLONES = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent
-OWNER = "Dev-gu"
+SHOTS = ROOT / "assets" / "shots"
+PALETTE = ["#ff8a3d", "#e0315c", "#f4c24f", "#3aa5b0", "#8f7cf7", "#4c8dff", "#4fbf86", "#f29aa8", "#c9a66b"]
 
-PROJECTS = [
-    # ---------------- Games ----------------
-    dict(repo="VESPERMOURN", title="VESPERMOURN", section="games",
-         tagline="A dark-gothic arena roguelite. The city is dreaming; you are the only one awake.",
-         blurb="Descend twelve layers of a dream across 120 waves. Relics fire on their own, so every bit of focus goes into movement, dashes and reading telegraphs.",
-         tags=["Roguelite", "Arena", "Gamepad"], lang="JavaScript", accent="#d0254f",
-         play="https://dev-gu.github.io/VESPERMOURN/", shot="vespermourn.webp", featured=True),
-    dict(repo="Last-Wick", title="Last Wick", section="games",
-         tagline="A gothic, creepy-cute roguelike about a little wax candle carrying the last flame.",
-         blurb="Eight haunted chapters, 32 creatures and 8 bosses, with a Dread system that scales the dead to your build. Every sound and note of music is synthesized live.",
-         tags=["Roguelike", "Campaign", "Gamepad"], lang="JavaScript", accent="#f2a446",
-         play="https://dev-gu.github.io/Last-Wick/", shot="last-wick.webp"),
-    dict(repo="CARAPACE", title="CARAPACE", section="games",
-         tagline="A beetle knight. A hoard of crumbs. An entire ecosystem that wants both.",
-         blurb="Bug-themed arena survival across twenty waves. The Molt turns your shell into a risk window: break a layer, detonate outward, then play SOFT for a few seconds.",
-         tags=["Arena survival", "Roguelite", "26 relics"], lang="JavaScript", accent="#f4c24f",
-         play="https://dev-gu.github.io/CARAPACE/", shot="carapace.webp"),
-    dict(repo="Hog-wall-Tower-defence", title="HOGWALL", section="games",
-         tagline="Hold the Hollow: a sticker-art tower defence about very serious pigs.",
-         blurb="Twelve hand-built campaign levels across three regions, six pig towers with four tiers each, sixteen Bramblekin, two commander abilities and an endless mode.",
-         tags=["Tower defence", "Campaign", "Endless"], lang="JavaScript", accent="#f29aa8",
-         play="https://dev-gu.github.io/Hog-wall-Tower-defence/", shot="hog-wall-tower-defence.webp"),
-    dict(repo="Island-Survival-Roguelike", title="Island Survival", section="games",
-         tagline="One island. One raft. Every run reshuffles the shore, the storms and the things in the trees.",
-         blurb="A procedurally generated castaway roguelike: gather, craft, build and survive the night, then escape on a raft. Seeded islands and unlockable starting kits.",
-         tags=["Survival", "Crafting", "Procedural"], lang="JavaScript", accent="#3aa5b0",
-         play="https://dev-gu.github.io/Island-Survival-Roguelike/", shot="island-survival-roguelike.webp",
-         readme_fallback="""# Island Survival Roguelike
+# ----------------------------------------------------------------- network
 
-*This repository has no README yet, so this summary was written from the game itself.*
-
-**[Play Island Survival in your browser](https://dev-gu.github.io/Island-Survival-Roguelike/)**
-
-One island. One raft. Every run reshuffles the shore, the storms and the things that come out of the trees.
-
-A procedurally generated island survival roguelike built with plain ES modules and HTML5 Canvas, with no build step. Gather resources, craft tools and weapons, build shelter and survive the night.
-
-## What's in it
-- **Seeded islands:** every run generates a new island from a seed you can type in and share.
-- **Survival vitals:** health, hunger, thirst, stamina, warmth and wetness. Shelter stabilises temperature and rain carries the chill.
-- **Day and night:** a full clock with weather. Night brings waves of enemies out of the trees.
-- **Crafting and building:** 39 recipes, 19 weapons across tiers with ammo and repairs, and a build menu for shelter.
-- **Perks and progression:** 30 perks, plus Survivor Pearls that unlock starting kits (the Botanist, the Shipwright, the Berserker).
-- **Escape:** build the raft and leave.
-
-## Controls
-- **Move:** WASD / arrow keys, hold to sprint
-- **Attack / interact:** mouse
-- **Build menu:** B
-- **Mute:** M
-- **Pause:** Esc
-
-## Run it locally
-ES modules don't load from `file://`, so serve the folder:
-
-```bash
-python -m http.server 8000
-```
-"""),
-    # ---------------- Tools ----------------
-    dict(repo="Shatterbond", title="Shatterbond", section="tools",
-         tagline="A 3D molecular ragdoll simulator and animation editor that runs in the browser.",
-         blurb="Bodies made of bonded particles bend, tear and shatter. A Blender-style editor with keyframes, cameras, depth of field, emitters, 24 demo scenes and video export.",
-         tags=["Physics sandbox", "3D editor", "three.js"], lang="HTML / JS", accent="#8f7cf7",
-         play="https://dev-gu.github.io/Shatterbond/", shot="shatterbond.webp", play_label="Open", wide=True),
-    # ---------------- Applications ----------------
-    dict(repo="SpaceManage", title="SpaceManage", section="apps",
-         tagline="A Windows 11 style disk space cleaner.",
-         blurb="Scans for cache, temp and log files that Windows and your apps recreate, shows what each takes, and deletes only what you pick. Also finds your largest files.",
-         tags=["Windows 10/11", "Desktop app", ".NET 8"], lang="C#", accent="#4c8dff",
-         play="https://github.com/Dev-gu/SpaceManage/releases/latest", play_label="Download",
-         icon="disk"),
-    dict(repo="terrarium-updates", title="Terrarium", section="apps",
-         tagline="Downloads and automatic updates for the Terrarium desktop app.",
-         blurb="The public release channel for Terrarium. Grab the latest build from Releases; the app keeps itself up to date from here. The source code is private.",
-         tags=["Desktop app", "Auto-updates"], lang="Releases", accent="#4fbf86",
-         play="https://github.com/Dev-gu/terrarium-updates/releases/latest", play_label="Download",
-         icon="leaf"),
-]
-
-SECTIONS = [
-    ("games", "Games", "Browser games, all drawn and scored in code. Click Play and you're in."),
-    ("tools", "Tools", "Creative and technical tools that run right in the browser."),
-    ("apps", "Applications", "Desktop software you can download and install."),
-]
+def http_get(url, token=None, accept=None):
+    req = urllib.request.Request(url, headers={"User-Agent": "dev-gu-site-builder"})
+    if token and "api.github.com" in url:
+        req.add_header("Authorization", f"Bearer {token}")
+    if accept:
+        req.add_header("Accept", accept)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
 
 
-def render_readme(p):
-    path = CLONES / p["repo"] / "README.md"
-    text = path.read_text(encoding="utf-8") if path.exists() else ""
-    if len(text.strip()) < 200 and p.get("readme_fallback"):
-        text = (text.strip() + "\n\n" if text.strip() and "fallback_append" in p else "") + p["readme_fallback"]
-    body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
-    raw = f"https://raw.githubusercontent.com/{OWNER}/{p['repo']}/main/"
-    blob = f"https://github.com/{OWNER}/{p['repo']}/blob/main/"
+def fetch_repos(owner, token):
+    repos, page = [], 1
+    while True:
+        data = json.loads(http_get(f"https://api.github.com/users/{owner}/repos?per_page=100&page={page}&type=owner", token))
+        repos += data
+        if len(data) < 100:
+            return repos
+        page += 1
+
+
+def has_release(owner, repo, token):
+    try:
+        http_get(f"https://api.github.com/repos/{owner}/{repo}/releases/latest", token)
+        return True
+    except Exception:
+        return False
+
+
+def fetch_readme(owner, repo, clones):
+    if clones:
+        p = Path(clones) / repo / "README.md"
+        if p.exists():
+            return p.read_text(encoding="utf-8")
+    for name in ("README.md", "readme.md", "Readme.md"):
+        try:
+            return http_get(f"https://raw.githubusercontent.com/{owner}/{repo}/HEAD/{name}").decode("utf-8")
+        except Exception:
+            pass
+    return ""
+
+# ----------------------------------------------------------------- helpers
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def pretty_name(repo):
+    words = re.split(r"[-_]+", repo)
+    return " ".join(w if w.isupper() else w[:1].upper() + w[1:] for w in words if w)
+
+
+def first_paragraph(md):
+    for block in re.split(r"\n\s*\n", md):
+        b = block.strip()
+        if not b or b.startswith(("#", "!", "|", "```", "<", ">", "-", "*")):
+            continue
+        b = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", b)
+        b = re.sub(r"[*_`]", "", b)
+        return " ".join(b.split())[:220]
+    return ""
+
+
+GAME_RE = re.compile(r"\b(game|roguelike|roguelite|platformer|tower defen[cs]e|shooter|puzzle|boss(es)?|enemies|arcade|rpg)\b", re.I)
+APP_RE = re.compile(r"\b(installer|\.exe|windows|macos|desktop app|download)\b", re.I)
+TOOL_RE = re.compile(r"\b(tool|editor|simulator|generator|converter|visuali[sz]er|calculator|sandbox|utility)\b", re.I)
+
+
+def auto_section(text, has_web):
+    t = text.lower()
+    if GAME_RE.search(t):
+        if "freebuff" in t or "codebuff" in t:
+            return "freebuff"
+        if re.search(r"\bclaude\b", t):
+            return "claude"
+        return "games"
+    if TOOL_RE.search(t) and has_web:
+        return "tools"
+    if APP_RE.search(t) and not has_web:
+        return "apps"
+    if TOOL_RE.search(t):
+        return "tools"
+    return "other"
+
+
+def render_md(text, owner, repo):
+    body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists", "toc"])
+    raw = f"https://raw.githubusercontent.com/{owner}/{repo}/HEAD/"
+    blob = f"https://github.com/{owner}/{repo}/blob/HEAD/"
 
     def fix(m):
         attr, url = m.group(1), m.group(2)
         if re.match(r"^(https?:|mailto:|#|data:)", url):
             return m.group(0)
-        base = raw if attr == "src" else blob
-        return f'{attr}="{base}{url.lstrip("./")}"'
+        return f'{attr}="{(raw if attr == "src" else blob)}{url.lstrip("./")}"'
 
     body = re.sub(r'(src|href)="([^"]*)"', fix, body)
     body = re.sub(r'<a href="(https?:[^"]*)"', r'<a href="\1" target="_blank" rel="noopener"', body)
     body = body.replace("<img ", '<img loading="lazy" ')
     body = body.replace("<table>", '<div class="tbl"><table>').replace("</table>", "</table></div>")
+    # ids from the toc extension can collide with page ids; namespace them
+    body = re.sub(r'<(h[1-6]) id="([^"]+)"', lambda m: f'<{m.group(1)} id="md-{slugify(repo)}-{m.group(2)}"', body)
+    body = re.sub(r'href="#([^"]+)"', lambda m: f'href="#md-{slugify(repo)}-{m.group(1)}"', body)
     return body
 
+
+def capture(url, dest):
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1280, "height": 720})
+            pg.goto(url, wait_until="load", timeout=45000)
+            pg.wait_for_timeout(5000)
+            tmp = dest.with_suffix(".png")
+            pg.screenshot(path=str(tmp))
+            b.close()
+        try:
+            from PIL import Image
+            Image.open(tmp).convert("RGB").save(dest, "WEBP", quality=82, method=6)
+            tmp.unlink()
+        except Exception:
+            tmp.rename(dest.with_suffix(".png"))
+        print("  captured", url)
+    except Exception as e:
+        print("  capture failed", url, e)
+
+# ----------------------------------------------------------------- build
+
+def build_projects(cfg, args):
+    owner = cfg["owner"]
+    token = os.environ.get("GITHUB_TOKEN")
+    curated = {p["repo"].lower(): dict(p) for p in cfg["projects"]}
+    exclude = {e.lower() for e in cfg.get("exclude", [])}
+
+    repos = None
+    if args.repos_json:
+        repos = json.loads(Path(args.repos_json).read_text())
+    else:
+        try:
+            repos = fetch_repos(owner, token)
+        except Exception as e:
+            print("GitHub API unavailable, using projects.json only:", e)
+
+    projects = []
+    if repos is None:
+        projects = [dict(p) for p in cfg["projects"]]
+    else:
+        for r in repos:
+            name = r["name"]
+            if r.get("fork") or r.get("private") or r.get("archived") or name.lower() in exclude:
+                continue
+            p = curated.get(name.lower())
+            pages = f"https://{owner.lower()}.github.io/{name}/" if r.get("has_pages") else None
+            homepage = (r.get("homepage") or "").strip() or None
+            if p is None:
+                link = homepage or pages
+                label = "Play"
+                if not link and has_release(owner, name, token):
+                    link, label = f"https://github.com/{owner}/{name}/releases/latest", "Download"
+                if not link:
+                    continue  # nothing to play or download
+                p = {"repo": name, "auto": True, "play": link, "play_label": label}
+            p["repo"] = name
+            p["_meta"] = r
+            p.setdefault("play", homepage or pages)
+            if not p.get("play"):
+                continue
+            projects.append(p)
+
+    for p in projects:
+        meta = p.get("_meta", {})
+        p["slug"] = slugify(p["repo"])
+        readme = ""
+        if p.get("readme_fallback"):
+            readme = fetch_readme(owner, p["repo"], args.clones)
+            if len(readme.strip()) < 200:
+                readme = (ROOT / p["readme_fallback"]).read_text(encoding="utf-8")
+        else:
+            readme = fetch_readme(owner, p["repo"], args.clones)
+        p["readme_html"] = render_md(readme or f"# {p.get('title') or p['repo']}\n\nNo README yet.", owner, p["repo"])
+        p.setdefault("title", pretty_name(p["repo"]))
+        desc = meta.get("description") or ""
+        p.setdefault("tagline", desc or first_paragraph(readme) or "A project by " + cfg.get("author", owner) + ".")
+        p.setdefault("blurb", first_paragraph(readme) if desc else "")
+        if p.get("blurb") == p["tagline"]:
+            p["blurb"] = ""
+        p.setdefault("tags", (meta.get("topics") or [])[:3])
+        p.setdefault("lang", meta.get("language") or "")
+        if not p["lang"]:
+            p["lang"] = "Project"
+        p.setdefault("accent", PALETTE[int(hashlib.md5(p["repo"].encode()).hexdigest(), 16) % len(PALETTE)])
+        p.setdefault("play_label", "Play")
+        if not p.get("section"):
+            p["section"] = auto_section(" ".join([desc, readme, " ".join(meta.get("topics") or [])]),
+                                        p["play_label"] != "Download")
+        p["updated"] = meta.get("pushed_at", "")
+        # screenshots
+        title_shot = SHOTS / f"{p['slug']}.webp"
+        if not title_shot.exists() and args.capture and p["play_label"] != "Download" and "github.com" not in p["play"]:
+            capture(p["play"], title_shot)
+        p["shot"] = f"assets/shots/{p['slug']}.webp" if title_shot.exists() else None
+        play_shot = SHOTS / f"{p['slug']}-play.webp"
+        p["shot2"] = f"assets/shots/{p['slug']}-play.webp" if play_shot.exists() else None
+    return projects
+
+# ----------------------------------------------------------------- html
 
 ICONS = {
     "play": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
@@ -134,77 +246,164 @@ ICONS = {
     "open": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "book": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
     "code": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    "disk": '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="7" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M8 36h48" stroke="currentColor" stroke-width="3.5"/><circle cx="46" cy="43" r="2.6" fill="currentColor"/><path d="M16 26h18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M16 26h9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".35"/></svg>',
-    "leaf": '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50C14 26 28 12 52 12c0 24-14 38-38 38z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 50 38 26" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M8 56h48" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".45"/></svg>',
+    "disk": '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="7" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M8 36h48" stroke="currentColor" stroke-width="3.5"/><circle cx="46" cy="43" r="2.6" fill="currentColor"/><path d="M16 26h18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>',
+    "leaf": '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50C14 26 28 12 52 12c0 24-14 38-38 38z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 50 38 26" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>',
+    "spark": '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v48M8 32h48M15 15l34 34M49 15 15 49" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>',
 }
+LABEL_ICON = {"Play": "play", "Download": "download", "Open": "open"}
+E = html.escape
 
 
-def card(p, idx):
-    e = html.escape
-    slug = p["repo"].lower()
-    label = p.get("play_label", "Play")
-    icon = {"Play": "play", "Download": "download", "Open": "open"}[label]
-    src = f"https://github.com/{OWNER}/{p['repo']}"
-    if p.get("shot"):
-        cover = f'<img src="assets/shots/{p["shot"]}" alt="{e(p["title"])} title screen" loading="{"eager" if idx < 2 else "lazy"}" width="1280" height="720">'
-    else:
-        cover = f'<div class="cover-art"><span class="cover-icon">{ICONS[p["icon"]]}</span><span class="cover-name">{e(p["title"])}</span></div>'
-    tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
-    featured = " card--featured" if p.get("featured") else (" card--wide" if p.get("wide") else "")
+def ago_text(iso):
+    if not iso:
+        return ""
+    d = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    return "Updated " + d.strftime("%b %-d, %Y")
+
+
+def cover(p, eager=False):
+    load = "eager" if eager else "lazy"
+    if p["shot"]:
+        imgs = f'<img class="shot shot--a" src="{p["shot"]}" alt="{E(p["title"])} title screen" loading="{load}" width="1280" height="720">'
+        if p["shot2"]:
+            imgs += f'<img class="shot shot--b" src="{p["shot2"]}" alt="{E(p["title"])} gameplay" loading="lazy" width="1280" height="720">'
+        return imgs
+    return (f'<div class="cover-art"><span class="cover-icon">{ICONS[p.get("icon", "spark")]}</span>'
+            f'<span class="cover-name">{E(p["title"])}</span></div>')
+
+
+def actions(p):
+    label = p["play_label"]
+    src = f"https://github.com/{CFG['owner']}/{p['repo']}"
+    return (f'<a class="btn btn--primary" href="{E(p["play"])}" target="_blank" rel="noopener">{ICONS[LABEL_ICON.get(label, "play")]}{label}</a>'
+            f'<button class="btn" type="button" data-readme="{p["slug"]}">{ICONS["book"]}README</button>'
+            f'<a class="btn btn--ghost" href="{src}" target="_blank" rel="noopener">{ICONS["code"]}Source</a>')
+
+
+def template_tag(p):
+    src = f"https://github.com/{CFG['owner']}/{p['repo']}"
+    return (f'<template id="readme-{p["slug"]}" data-title="{E(p["title"])}" data-play="{E(p["play"])}" '
+            f'data-play-label="{p["play_label"]}" data-src="{src}">{p["readme_html"]}</template>')
+
+
+def search_text(p):
+    return E(" ".join([p["title"], p["repo"], p["tagline"], " ".join(p["tags"]), p["lang"]]).lower())
+
+
+def card(p, idx, maker=None):
+    tags = "".join(f"<li>{E(t)}</li>" for t in p["tags"])
     host = re.sub(r"^https?://", "", p["play"]).rstrip("/")
+    badge = f'<span class="maker maker--{maker}">{ {"freebuff": "Freebuff", "claude": "Claude"}[maker] }</span>' if maker else ""
+    hover = " has-b" if p.get("shot2") else ""
+    blurb = f'<p class="blurb">{E(p["blurb"])}</p>' if p.get("blurb") else ""
+    new = '<span class="new-pill">New</span>' if p.get("auto") else ""
     return f'''
-<article class="card{featured}" id="{slug}" style="--accent:{p['accent']}" data-section="{p['section']}">
-  <a class="cover" href="{p['play']}" target="_blank" rel="noopener" aria-label="{label} {e(p['title'])}">
-    {cover}
-    <span class="cover-cta">{ICONS[icon]}<span>{label}</span></span>
+<article class="card{hover}" id="{p['slug']}" style="--accent:{p['accent']}" data-repo="{E(p['repo'])}" data-search="{search_text(p)}">
+  <a class="cover" href="{E(p['play'])}" target="_blank" rel="noopener" aria-label="{p['play_label']} {E(p['title'])}" tabindex="-1">
+    {cover(p, idx < 2)}
+    {badge}
+    <span class="cover-cta">{ICONS[LABEL_ICON.get(p['play_label'], 'play')]}<span>{p['play_label']}</span></span>
   </a>
   <div class="card-body">
-    <div class="card-head">
-      <h3>{e(p['title'])}</h3>
-      <span class="lang">{e(p['lang'])}</span>
-    </div>
-    <p class="tagline">{e(p['tagline'])}</p>
-    <p class="blurb">{e(p['blurb'])}</p>
+    <div class="card-head"><h3>{E(p['title'])}{new}</h3><span class="lang">{E(p['lang'])}</span></div>
+    <p class="tagline">{E(p['tagline'])}</p>
+    {blurb}
     <ul class="tags">{tags}</ul>
-    <div class="actions">
-      <a class="btn btn--primary" href="{p['play']}" target="_blank" rel="noopener">{ICONS[icon]}{label}</a>
-      <button class="btn" type="button" data-readme="{slug}">{ICONS['book']}README</button>
-      <a class="btn btn--ghost" href="{src}" target="_blank" rel="noopener">{ICONS['code']}Source</a>
-    </div>
-    <p class="url">{e(host)}</p>
+    <div class="actions">{actions(p)}</div>
+    <p class="meta"><span>{E(host)}</span><span class="updated" data-updated="{p['updated']}">{ago_text(p['updated'])}</span></p>
   </div>
-  <template id="readme-{slug}" data-title="{e(p['title'])}" data-play="{p['play']}" data-play-label="{label}" data-src="{src}">{render_readme(p)}</template>
+  {template_tag(p)}
+</article>'''
+
+
+def spotlight(p):
+    stats = "".join(f'<div class="sstat"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in p.get("stats", []))
+    tags = "".join(f"<li>{E(t)}</li>" for t in p["tags"])
+    return f'''
+<article class="spot" id="{p['slug']}" style="--accent:{p['accent']}" data-repo="{E(p['repo'])}" data-search="{search_text(p)}">
+  <a class="spot-media" href="{E(p['play'])}" target="_blank" rel="noopener" aria-label="{p['play_label']} {E(p['title'])}" tabindex="-1">
+    {cover(p, True)}
+    <span class="spot-dots" aria-hidden="true"><i></i><i></i></span>
+  </a>
+  <div class="spot-body">
+    <span class="claude-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 6.2 6.1-2.3-3.9 5.1 5.4 3.6-6.5.2.9 6.5L12 16.6l-3.9 5.2.9-6.5-6.5-.2 5.4-3.6L4 6.4l6.1 2.3z" fill="currentColor"/></svg>Built with Claude</span>
+    <h3>{E(p['title'])}</h3>
+    <p class="tagline">{E(p['tagline'])}</p>
+    <p class="blurb">{E(p.get('blurb', ''))}</p>
+    <div class="sstats">{stats}</div>
+    <ul class="tags">{tags}</ul>
+    <div class="actions">{actions(p)}</div>
+    <p class="meta"><span>{E(re.sub(r"^https?://", "", p['play']).rstrip("/"))}</span><span class="updated" data-updated="{p['updated']}">{ago_text(p['updated'])}</span></p>
+  </div>
+  {template_tag(p)}
 </article>'''
 
 
 def main():
-    tpl = (ROOT / "tools" / "template.html").read_text(encoding="utf-8")
-    out = []
-    n = 0
-    for i, (key, name, desc) in enumerate(SECTIONS, 1):
-        items = [p for p in PROJECTS if p["section"] == key]
-        cards = "".join(card(p, n + j) for j, p in enumerate(items))
+    global CFG
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--clones")
+    ap.add_argument("--repos-json")
+    ap.add_argument("--capture", action="store_true")
+    args = ap.parse_args()
+    CFG = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
+    projects = build_projects(CFG, args)
+    order = {p["repo"].lower(): i for i, p in enumerate(CFG["projects"])}
+    projects.sort(key=lambda p: (order.get(p["repo"].lower(), 999), -(dt.datetime.fromisoformat(p["updated"].replace("Z", "+00:00")).timestamp() if p["updated"] else 0)))
+
+    out, nav, n = [], [], 0
+    sec_num = 0
+    for s in CFG["sections"]:
+        items = [p for p in projects if p["section"] == s["id"]]
+        if not items:
+            continue
+        sec_num += 1
+        if s["layout"] == "spotlight":
+            body = "".join(spotlight(p) for p in items[:1]) + (
+                f'<div class="grid">{"".join(card(p, n + j, "claude") for j, p in enumerate(items[1:]))}</div>' if len(items) > 1 else "")
+        else:
+            maker = s["id"] if s["id"] in ("freebuff",) else None
+            layout = "wide" if (s["layout"] == "wide" and len(items) == 1) else "grid"
+            body = f'<div class="grid grid--{layout}">{"".join(card(p, n + j, maker) for j, p in enumerate(items))}</div>'
         n += len(items)
+        nav.append(f'<a href="#{s["id"]}">{E(s["title"].replace("Made with ", ""))}</a>')
         out.append(f'''
-<section class="section" id="{key}" aria-labelledby="h-{key}">
+<section class="section section--{s['id']}" id="{s['id']}" aria-labelledby="h-{s['id']}">
   <header class="section-head">
-    <span class="section-num">0{i}</span>
-    <h2 id="h-{key}">{name}</h2>
-    <p>{desc}</p>
-    <span class="section-count">{len(items)} project{"s" if len(items) != 1 else ""}</span>
+    <span class="section-num">{sec_num:02d} · {E(s['kicker'])}</span>
+    <h2 id="h-{s['id']}">{E(s['title'])}</h2>
+    <p>{E(s['desc'])}</p>
   </header>
-  <div class="grid grid--{key}">{cards}
-  </div>
+  {body}
 </section>''')
-    counts = {k: sum(1 for p in PROJECTS if p["section"] == k) for k, _, _ in SECTIONS}
+
+    games = sum(1 for p in projects if p["section"] in ("claude", "freebuff", "games"))
+    shots = [p for p in projects if p["shot"]]
+    marquee_items = "".join(
+        f'<a class="mq-item" href="#{p["slug"]}" style="--accent:{p["accent"]}"><img src="{p["shot2"] or p["shot"]}" alt="" loading="lazy" width="320" height="180"><span>{E(p["title"])}</span></a>'
+        for p in shots)
+    data = {"owner": CFG["owner"], "known": [p["repo"] for p in projects] + CFG.get("exclude", []),
+            "endpoint": CFG.get("suggest_endpoint", "")}
+    first = next((p for p in projects if p["section"] == "claude"), projects[0])
+    built = dt.datetime.now(dt.timezone.utc).strftime("%b %-d, %Y")
+    tpl = (ROOT / "tools" / "template.html").read_text(encoding="utf-8")
     page = (tpl.replace("{{SECTIONS}}", "".join(out))
-               .replace("{{N_TOTAL}}", str(len(PROJECTS)))
-               .replace("{{N_PLAYABLE}}", str(sum(1 for p in PROJECTS if p.get("play_label", "Play") in ("Play", "Open"))))
-               .replace("{{N_GAMES}}", str(counts["games"]))
-               .replace("{{N_TOOLS}}", str(counts["tools"]))
-               .replace("{{N_APPS}}", str(counts["apps"])))
+               .replace("{{NAV}}", "".join(nav))
+               .replace("{{MARQUEE}}", marquee_items)
+               .replace("{{N_GAMES}}", str(games))
+               .replace("{{N_TOOLS}}", str(sum(1 for p in projects if p["section"] == "tools")))
+               .replace("{{N_APPS}}", str(sum(1 for p in projects if p["section"] == "apps")))
+               .replace("{{N_TOTAL}}", str(len(projects)))
+               .replace("{{FIRST_PLAY}}", E(first["play"]))
+               .replace("{{FIRST_TITLE}}", E(first["title"]))
+               .replace("{{OWNER}}", E(CFG["owner"]))
+               .replace("{{AUTHOR}}", E(CFG.get("author", CFG["owner"])))
+               .replace("{{BUILT}}", built)
+               .replace("{{DATA}}", json.dumps(data).replace("</", "<\\/")))
     (ROOT / "index.html").write_text(page, encoding="utf-8")
-    print("wrote index.html,", len(page), "bytes")
+    print(f"wrote index.html ({len(page)} bytes, {len(projects)} projects)")
+    for p in projects:
+        print(f"  {p['section']:9} {p['repo']}{'  [auto]' if p.get('auto') else ''}")
 
 
 if __name__ == "__main__":

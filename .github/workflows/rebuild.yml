@@ -1,0 +1,52 @@
+name: Rebuild site from GitHub
+
+# Rebuilds index.html from projects.json + the live list of Dev-gu's public
+# repos, then publishes it to the gh-pages branch (which GitHub Pages serves).
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  workflow_dispatch:         # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths-ignore: ["index.html", "assets/shots/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: |
+          pip install markdown pillow playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/build.py --capture
+
+      - name: Commit and publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets/shots
+          if ! git diff --cached --quiet; then
+            git commit -m "Rebuild site from GitHub ($(date -u +%Y-%m-%d))"
+            git push origin main
+          fi
+          git push --force origin main:gh-pages
