@@ -1558,27 +1558,58 @@ art, audio, fonts or code are included.</p></template>
     <p class="blurb">Finds the cache, temp and log files Windows and your apps recreate, shows what each takes, and deletes only what you pick.</p>
     <ul class="tags"><li>Windows 10/11</li><li>.NET 8</li></ul>
     <div class="actions"><a class="btn btn--primary" href="https://github.com/Dev-gu/SpaceManage/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a><button class="btn" type="button" data-readme="spacemanage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>README</button><a class="btn btn--ghost" href="https://github.com/Dev-gu/SpaceManage" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a></div>
-    <p class="meta"><span>github.com/Dev-gu/SpaceManage/releases/latest</span><span class="updated" data-updated="2026-11-30T23:37:39Z">Updated Nov 30, 2026</span></p>
+    <p class="meta"><span>github.com/Dev-gu/SpaceManage/releases/latest</span><span class="updated" data-updated="2026-12-04T05:07:30Z">Updated Dec 4, 2026</span></p>
   </div>
   <template id="readme-spacemanage" data-title="SpaceManage" data-play="https://github.com/Dev-gu/SpaceManage/releases/latest" data-play-label="Download" data-src="https://github.com/Dev-gu/SpaceManage"><h1 id="md-spacemanage-spacemanage">SpaceManage</h1>
-<p>A Windows 11 style disk space cleaner. It scans your PC for cache, temp and log files that Windows and your apps
-recreate on their own, shows how much each one takes, and deletes only what you select, after you confirm.
-It can also search your drives for the largest files.</p>
+<p>A Windows 11 style disk space cleaner for <strong>Windows and macOS</strong>. It scans your computer for cache, temp and log
+files that the system and your apps recreate on their own, shows how much each one takes, and deletes only what
+you select, after you confirm. It can also search for your largest files.</p>
 <h2 id="md-spacemanage-download">Download</h2>
-<p>Get <strong>SpaceManage-Setup.exe</strong> from the <a href="https://github.com/Dev-gu/SpaceManage/releases/latest" target="_blank" rel="noopener">latest release</a> and run it.
-It installs to Program Files, adds a Start menu shortcut (and optionally a desktop one), and can be removed from
-Settings &gt; Apps like any other app. If you'd rather not install anything, download the portable <code>SpaceManage.exe</code>
-from the same page instead.</p>
-<h2 id="md-spacemanage-run-it">Run it</h2>
-<p>Double-click <code>SpaceManage.exe</code>. No install and no .NET runtime are needed (it is a self-contained, single-file exe
-for 64-bit Windows 10 and 11). If you already have the .NET 8 Desktop Runtime, the much smaller
-<code>SpaceManage-small.exe</code> build (about 400 KB) works the same way.</p>
-<p>Because the setup and exe are not code-signed, Windows SmartScreen may say "Windows protected your PC" the first time.
-Click <strong>More info → Run anyway</strong>.</p>
+<p>Go to the <a href="https://github.com/Dev-gu/SpaceManage/releases/latest" target="_blank" rel="noopener">latest release</a> and pick the file for your computer:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Your computer</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 10 / 11 (64-bit)</td>
+<td><strong>SpaceManage-Setup.exe</strong> (installer) or <code>SpaceManage.exe</code> (portable, no install)</td>
+</tr>
+<tr>
+<td>Mac with Apple silicon (M1 and later)</td>
+<td><strong>SpaceManage-mac-apple-silicon.dmg</strong></td>
+</tr>
+<tr>
+<td>Mac with an Intel processor</td>
+<td><strong>SpaceManage-mac-intel.dmg</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Not sure which Mac you have? Apple menu &gt; <strong>About This Mac</strong>: "Chip: Apple M…" means Apple silicon, "Processor: Intel" means Intel.</p>
+<p>Nothing else needs to be installed: each download includes everything it needs.</p>
+<h3 id="md-spacemanage-windows">Windows</h3>
+<p>Run <strong>SpaceManage-Setup.exe</strong>. It installs to Program Files, adds a Start menu shortcut (and optionally a desktop
+one), and can be removed from Settings &gt; Apps like any other app. The portable <code>SpaceManage.exe</code> runs from anywhere.</p>
+<p>The files aren't code-signed, so SmartScreen may say "Windows protected your PC" the first time.
+Click <strong>More info &gt; Run anyway</strong>.</p>
+<h3 id="md-spacemanage-mac">Mac</h3>
+<p>Open the .dmg and drag <strong>SpaceManage</strong> onto <strong>Applications</strong>. The app isn't notarized by Apple, so the first time
+you open it macOS says it can't verify the app:</p>
+<ol>
+<li>Click <strong>Done</strong> (or <strong>OK</strong>).</li>
+<li>Open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong> next to the SpaceManage message.</li>
+<li>Confirm with <strong>Open</strong>. After that it opens normally.</li>
+</ol>
+<p>(Terminal alternative: <code>xattr -dr com.apple.quarantine /Applications/SpaceManage.app</code>)</p>
+<p>To let SpaceManage measure and empty your Trash, add it under <strong>System Settings &gt; Privacy &amp; Security &gt; Full Disk
+Access</strong>. Everything else works without it.</p>
 <h2 id="md-spacemanage-what-it-does">What it does</h2>
-<p><strong>Home</strong> shows each drive's free space and how much can be cleaned.</p>
-<p><strong>Cleanup</strong> lists every location it found, grouped as Windows, Web browsers, Apps and Developer caches, with sizes.
-Expand a row to see the exact folders (and open them in File Explorer). Tick what you want and press <strong>Clean up</strong>.
+<p><strong>Home</strong> shows each disk's free space and how much can be cleaned.</p>
+<p><strong>Cleanup</strong> lists every location it found, grouped by system (Windows or macOS), Web browsers, Apps and Developer
+caches, with sizes. Expand a row to see the exact folders (and open them in File Explorer or Finder). Tick what you want and press <strong>Clean up</strong>.
 A confirmation dialog lists everything and the total before anything is deleted.</p>
 <div class="tbl"><table>
 <thead>
@@ -1621,11 +1652,50 @@ A confirmation dialog lists everything and the total before anything is deleted.
 </tr>
 </tbody>
 </table></div>
+<p>On a Mac:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>What's included</th>
+<th>Selected by default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td>App cache files in ~/Library/Caches (files untouched for 24 h), log files in ~/Library/Logs older than 24 h</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>Trash</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Web browsers</td>
+<td>Chrome, Edge, Brave, Vivaldi, Opera, Firefox caches (never passwords, cookies, history or bookmarks)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Apps</td>
+<td>Discord, Slack and VS Code caches</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Developer caches</td>
+<td>Xcode DerivedData, iOS device support files, Simulator caches, Homebrew, npm, Yarn, pip, CocoaPods, NuGet, Cargo and Go caches</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Mac version only touches your own user folders and never asks for an admin password.</p>
 <p>Only apps that are actually installed are listed.</p>
-<p><strong>Large files</strong> searches the drives you pick for files above a size you choose (50 MB to 5 GB) and shows the 500
-largest. You can filter, open the file's location, or tick files and move them to the <strong>Recycle Bin</strong>
-(restorable). Files that belong to Windows or installed apps (Windows, Program Files, ProgramData, pagefile,
-hiberfil, system files) are shown with a lock and cannot be deleted from here.</p>
+<p><strong>Large files</strong> searches the drives (Windows) or your home folder and external disks (Mac) for files above a size
+you choose (50 MB to 5 GB) and shows the 500 largest. You can filter, open the file's location, or tick files and
+move them to the <strong>Recycle Bin</strong> or <strong>Trash</strong> (restorable). Files that belong to the system or installed apps
+(Windows, Program Files, ProgramData, pagefile, hiberfil on Windows; /System, /Applications, app bundles and
+~/Library on a Mac) are shown with a lock and cannot be deleted from here.</p>
 <h2 id="md-spacemanage-safety-rules">Safety rules</h2>
 <ul>
 <li>Nothing is deleted without the confirmation dialog, and "Cancel" is the default button.</li>
@@ -1633,31 +1703,34 @@ hiberfil, system files) are shown with a lock and cannot be deleted from here.</
 <li>Temp folders only lose files that haven't been modified for 24 hours, so installers and apps that are running aren't disturbed.</li>
 <li>Files that are in use are skipped, not forced.</li>
 <li>Junctions and symbolic links are never followed, so cleaning can't escape a cache folder.</li>
-<li>A safety check refuses to clean any drive root, user profile, Windows, Program Files or similar top-level folder, even if a path resolves unexpectedly.</li>
-<li>The app starts without admin rights. <strong>Restart as administrator</strong> (bottom left) unlocks the system-wide locations (Windows\Temp, Windows Update, Delivery Optimization, system error reports, memory dumps).</li>
+<li>A safety check refuses to clean any drive root, user profile, Windows, Program Files, /System, /Applications, ~/Library itself or similar top-level folder, even if a path resolves unexpectedly.</li>
+<li>On Windows the app starts without admin rights. <strong>Restart as administrator</strong> (bottom left) unlocks the system-wide locations (Windows\Temp, Windows Update, Delivery Optimization, system error reports, memory dumps).</li>
 </ul>
 <h2 id="md-spacemanage-build-from-source">Build from source</h2>
+<p>SpaceManage is a .NET 8 app built with <a href="https://avaloniaui.net" target="_blank" rel="noopener">Avalonia</a>, so one codebase runs on Windows and macOS.</p>
 <ol>
-<li>Install the .NET 8 SDK: <code>winget install Microsoft.DotNet.SDK.8</code></li>
-<li>In this folder run <code>powershell -ExecutionPolicy Bypass -File build.ps1</code>
-   (or <code>dotnet publish src\SpaceManage\SpaceManage.csproj -c Release -o publish</code>)</li>
-<li>The exe is at <code>publish\SpaceManage.exe</code>.</li>
+<li>Install the .NET 8 SDK (<code>winget install Microsoft.DotNet.SDK.8</code> on Windows, <code>brew install dotnet@8</code> on a Mac).</li>
+<li>Windows: <code>powershell -ExecutionPolicy Bypass -File build.ps1</code> puts <code>SpaceManage.exe</code> in <code>publish\</code>.
+   To build the installer too, install <a href="https://nsis.sourceforge.io" target="_blank" rel="noopener">NSIS</a> and run
+   <code>makensis -DSRCDIR=..\publish installer\SpaceManage.nsi</code>.</li>
+<li>Mac: <code>bash packaging/macos/build-mac.sh osx-arm64 1.1.0</code> (or <code>osx-x64</code> for Intel) builds
+   <code>SpaceManage.app</code> and the .dmg in <code>publish/</code>.</li>
 </ol>
-<p>To build the installer too, install <a href="https://nsis.sourceforge.io" target="_blank" rel="noopener">NSIS</a> and run
-<code>makensis -DVERSION=1.0.0 installer\SpaceManage.nsi</code> after publishing. GitHub Actions does all of this
-automatically: pushing a tag like <code>v1.0.1</code> builds the exe and setup and attaches them to a new release.</p>
-<p>For development, open <code>src\SpaceManage\SpaceManage.csproj</code> in Visual Studio 2022 or VS Code and press F5.</p>
+<p>To run it while developing: <code>dotnet run --project src/SpaceManage</code>.</p>
+<p>GitHub Actions builds all of this on every push. When a release is published on GitHub (tag like <code>v1.2.0</code>),
+the workflow builds the Windows setup and exe and both Mac .dmg files and attaches them to that release.</p>
 <h2 id="md-spacemanage-project-layout">Project layout</h2>
 <pre><code>src/SpaceManage/
   Core/          scanning and deleting (no UI): CleanupCatalog (what to clean), CleanupScanner,
-                 LargeFileScanner, SafetyGuard, FileWalker, RecycleBin, Win32 interop
+                 LargeFileScanner, SafetyGuard, FileWalker, Platform, Shell (Recycle Bin / Trash)
   ViewModels/    MVVM view models for Home, Cleanup, Large files and the confirm dialog
-  Views/         XAML pages
-  Themes/        Light/Dark colour tokens and the Fluent control styles
+  Views/         Avalonia XAML pages
+  Themes/        Light/Dark colour tokens, icons and the Fluent control styles
 installer/       NSIS script for SpaceManage-Setup.exe
+packaging/macos/ Info.plist, app icon and the script that builds the .app and .dmg
 .github/         workflow that builds and publishes releases
 </code></pre>
-<p>The app follows the Windows light/dark setting and uses Mica on Windows 11 22H2 and later.
+<p>The app follows the system light/dark setting and uses Mica on Windows 11 and a translucent sidebar on macOS.
 To add a new cleanup location, add an entry in <code>Core/CleanupCatalog.cs</code>.</p>
 <h2 id="md-spacemanage-license">License</h2>
 <p>MIT</p></template>
