@@ -20,3 +20,5 @@ python3 tools/build.py /path/to/folder/with/clones
 ```
 
 Styling and page script live in `tools/template.html`.
+
+GitHub Pages currently publishes from the **`gh-pages`** branch. After committing to `main`, push it there too with `git push origin main:gh-pages` (or switch Settings → Pages to deploy from `main`).
