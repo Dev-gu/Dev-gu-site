@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aiden · Projects</title>
+<meta name="description" content="Aiden's portfolio: browser games, tools and applications, all playable or downloadable, with READMEs.">
+<meta name="theme-color" content="#0e0d0c">
+<meta property="og:title" content="Aiden · Projects">
+<meta property="og:description" content="Browser games, tools and applications by Aiden (Dev-gu).">
+<meta property="og:image" content="https://dev-gu.github.io/Dev-gu-site/assets/shots/vespermourn.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0d0c'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' font-style='italic' text-anchor='middle' fill='%23ff8a3d'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0d0c; --bg-2:#141210; --surface:#191714; --surface-2:#211e1a; --line:#2c2823; --line-2:#3a352e;
+  --ink:#f3ede3; --ink-2:#c9c0b2; --muted:#8f877a; --ember:#ff8a3d; --ember-2:#ffb27a;
+  --radius:18px; --maxw:1240px;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+::selection{background:var(--ember);color:#160b03}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:8px}
+
+/* ---------- grain + glow backdrop ---------- */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:absolute;inset:0 0 auto 0;height:900px;pointer-events:none;z-index:0;overflow:clip;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.glow::before,.glow::after{content:"";position:absolute;border-radius:50%;filter:blur(90px)}
+.glow::before{width:620px;height:620px;left:-140px;top:-220px;background:radial-gradient(circle,#ff8a3d55,transparent 65%)}
+.glow::after{width:560px;height:560px;right:-160px;top:80px;background:radial-gradient(circle,#d0254f40,transparent 65%)}
+main,header.top,footer{position:relative;z-index:1}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{font:italic 600 24px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--ember);font-weight:600}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{font:500 14px/1 var(--sans);color:var(--ink-2);text-decoration:none;padding:9px 13px;border-radius:999px;transition:background .15s,color .15s}
+.nav a:hover{color:var(--ink);background:var(--surface-2)}
+.nav a.active{color:#160b03;background:var(--ember)}
+.gh{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--mono);color:var(--ink-2);text-decoration:none;padding:9px 13px;border:1px solid var(--line-2);border-radius:999px}
+.gh:hover{color:var(--ink);border-color:var(--muted)}
+.gh svg{width:16px;height:16px}
+
+/* ---------- hero ---------- */
+.hero{padding:96px 0 72px}
+.eyebrow{font:500 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ember);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.hero h1{font:italic 500 clamp(96px,19vw,244px)/.86 var(--display);letter-spacing:-.045em;margin:22px 0 0 -.04em;
+  background:linear-gradient(180deg,var(--ink) 30%,#cdb9a2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .dot{color:var(--ember);-webkit-text-fill-color:var(--ember)}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end;margin-top:36px}
+.lede{font:400 clamp(20px,2.2vw,26px)/1.45 var(--display);color:var(--ink-2);margin:0;max-width:30ch}
+.lede em{color:var(--ink);font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg-2)}
+.stat{padding:18px 20px;border-right:1px solid var(--line);text-decoration:none;transition:background .15s}
+.stat:last-child{border-right:0}
+.stat:hover{background:var(--surface)}
+.stat b{display:block;font:500 40px/1 var(--display);letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- sections ---------- */
+.section{padding:56px 0 40px;scroll-margin-top:72px}
+.section-head{display:grid;grid-template-columns:auto 1fr auto;column-gap:22px;align-items:baseline;border-top:1px solid var(--line);padding-top:26px;margin-bottom:34px}
+.section-num{font:500 14px/1 var(--mono);color:var(--ember)}
+.section-head h2{font:500 clamp(40px,5.4vw,64px)/1 var(--display);letter-spacing:-.03em;margin:0}
+.section-head p{grid-column:2;margin:12px 0 0;color:var(--muted);max-width:56ch}
+.section-count{grid-column:3;grid-row:1;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:7px 11px}
+
+.grid{display:grid;gap:26px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid--tools,.grid--apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ---------- cards ---------- */
+.card{--accent:var(--ember);position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .35s;scroll-margin-top:90px}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 30px 60px -30px color-mix(in srgb,var(--accent) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent)}
+.card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);opacity:.9}
+.cover{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0a0908;isolation:isolate}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}
+.card:hover .cover img{transform:scale(1.045)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,9,8,.55));pointer-events:none}
+.cover-cta{position:absolute;right:16px;bottom:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;
+  background:var(--accent);color:#120a05;font:700 14px/1 var(--sans);box-shadow:0 10px 30px -8px rgba(0,0,0,.6);transform:translateY(6px);opacity:0;transition:.25s}
+.cover-cta svg{width:18px;height:18px}
+.card:hover .cover-cta,.cover:focus-visible .cover-cta{transform:none;opacity:1}
+.cover-art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--accent);
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),
+  repeating-linear-gradient(90deg,transparent 0 39px,color-mix(in srgb,var(--accent) 9%,transparent) 39px 40px),
+  repeating-linear-gradient(0deg,transparent 0 39px,color-mix(in srgb,var(--accent) 9%,transparent) 39px 40px),#0d0c0b}
+.cover-icon svg{width:76px;height:76px;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--accent) 60%,transparent))}
+.cover-name{font:italic 500 40px/1 var(--display);color:var(--ink);letter-spacing:-.02em}
+.card-body{display:flex;flex-direction:column;flex:1;padding:24px 26px 22px}
+.card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.card h3{font:600 28px/1.1 var(--display);letter-spacing:-.02em;margin:0}
+.lang{flex:none;font:500 12px/1 var(--mono);color:var(--muted);display:inline-flex;align-items:center;gap:7px}
+.lang::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.tagline{margin:10px 0 0;font:italic 400 18px/1.45 var(--display);color:var(--ink)}
+.blurb{margin:10px 0 0;color:var(--ink-2);font-size:15px}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:16px 0 0}
+.tags li{font:500 12px/1 var(--mono);color:var(--ink-2);padding:6px 9px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:22px}
+.btn{appearance:none;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--sans);color:var(--ink);text-decoration:none;cursor:pointer;
+  padding:11px 15px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line-2);transition:background .15s,border-color .15s,transform .15s}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:hover{border-color:var(--muted);background:#29251f}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--accent);border-color:transparent;color:#120a05}
+.btn--primary:hover{background:color-mix(in srgb,var(--accent) 82%,#fff);border-color:transparent}
+.btn--ghost{background:transparent}
+.url{margin:14px 0 0;font:400 12px/1 var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* featured spans the full row with side-by-side layout */
+.card--wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.card--wide .cover{aspect-ratio:auto;min-height:100%}
+.card--featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.card--featured .cover{aspect-ratio:auto;min-height:100%}
+.card--featured .card-body{padding:34px 34px 28px}
+.card--featured h3{font-size:42px}
+.card--featured .tagline{font-size:21px}
+.badge{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+
+/* ---------- README drawer ---------- */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(6,5,4,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(820px,100vw);display:flex;flex-direction:column;background:var(--bg-2);border-left:1px solid var(--line);
+  transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:-40px 0 80px -30px rgba(0,0,0,.7)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.drawer-head .kicker{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.drawer-head h2{font:italic 600 26px/1.1 var(--display);margin:4px 0 0;letter-spacing:-.02em}
+.drawer-head .spacer{flex:1}
+.drawer-head .btn{padding:9px 12px}
+.icon-btn{appearance:none;width:40px;height:40px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line-2);background:transparent;color:var(--ink);cursor:pointer}
+.icon-btn:hover{background:var(--surface-2)}
+.icon-btn svg{width:18px;height:18px}
+.drawer-body{flex:1;overflow:auto;padding:30px 40px 60px;overscroll-behavior:contain}
+
+/* rendered markdown */
+.md{color:var(--ink-2);font-size:15.5px;line-height:1.7;max-width:72ch}
+.md>*:first-child{margin-top:0}
+.md h1{font:600 40px/1.1 var(--display);color:var(--ink);letter-spacing:-.025em;margin:0 0 18px}
+.md h2{font:600 26px/1.2 var(--display);color:var(--ink);margin:40px 0 12px;padding-top:22px;border-top:1px solid var(--line)}
+.md h3{font:600 19px/1.3 var(--sans);color:var(--ink);margin:28px 0 8px}
+.md h4{font:600 16px/1.3 var(--sans);color:var(--ink);margin:22px 0 6px}
+.md p{margin:12px 0}
+.md strong{color:var(--ink)}
+.md a{color:var(--ember-2);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ember) 45%,transparent);text-underline-offset:3px}
+.md a:hover{text-decoration-color:var(--ember)}
+.md ul,.md ol{padding-left:22px;margin:10px 0}
+.md li{margin:5px 0}
+.md li::marker{color:var(--muted)}
+.md code{font:13.5px/1.5 var(--mono);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
+.md pre{background:#0b0a09;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto}
+.md pre code{background:none;border:0;padding:0;font-size:13px}
+.md blockquote{margin:16px 0;padding:6px 18px;border-left:3px solid var(--ember);color:var(--ink);font:italic 18px/1.5 var(--display)}
+.md hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.md img{border-radius:12px;border:1px solid var(--line);margin:16px 0}
+.md .tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+.md table{border-collapse:collapse;width:100%;font-size:14px}
+.md th,.md td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+.md th{color:var(--ink);font-weight:600;background:var(--surface)}
+.md tr:last-child td{border-bottom:0}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);margin-top:56px;padding:40px 0 56px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer .sig{font:italic 500 30px/1 var(--display);color:var(--ink)}
+footer .sig b{color:var(--ember);font-weight:500}
+footer p{margin:0;font:400 13px/1.5 var(--mono)}
+footer a{color:var(--ink-2)}
+
+/* ---------- motion ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.card.reveal{transition:opacity .7s ease,transform .5s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .35s}
+.card.reveal.in:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .card--featured,.card--wide{display:flex}
+  .card--featured .cover,.card--wide .cover{aspect-ratio:16/9;min-height:0}
+  .hero-row{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .nav{display:none}
+  .gh{margin-left:auto}
+  .hero{padding:56px 0 40px}
+  .grid,.grid--tools,.grid--apps{grid-template-columns:1fr;gap:18px}
+  .section-head{grid-template-columns:auto 1fr}
+  .section-count{display:none}
+  .card-body,.card--featured .card-body{padding:20px 18px}
+  .card--featured h3{font-size:32px}
+  .cover-cta{display:none}
+  .btn{padding:10px 12px}
+  .drawer-body{padding:22px 18px 48px}
+  .drawer-head{padding:12px 14px}
+  .drawer-head .hide-sm{display:none}
+  .stat b{font-size:32px}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#">Aiden<b>.</b></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#games">Games</a>
+      <a href="#tools">Tools</a>
+      <a href="#apps">Applications</a>
+    </nav>
+    <a class="gh" href="https://github.com/Dev-gu" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      Dev-gu
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Portfolio · Games, tools &amp; apps</div>
+      <h1>Aiden<span class="dot">.</span></h1>
+      <div class="hero-row">
+        <p class="lede">I make <em>things you can play</em>: roguelites, tower defence, physics toys and the odd desktop app. Everything here runs in your browser or installs in a click, and every project ships with its full README.</p>
+        <div class="stats">
+          <a class="stat" href="#games"><b>5</b><span>Games</span></a>
+          <a class="stat" href="#tools"><b>1</b><span>Tools</span></a>
+          <a class="stat" href="#apps"><b>2</b><span>Apps</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+<section class="section" id="games" aria-labelledby="h-games">
+  <header class="section-head">
+    <span class="section-num">01</span>
+    <h2 id="h-games">Games</h2>
+    <p>Browser games, all drawn and scored in code. Click Play and you're in.</p>
+    <span class="section-count">5 projects</span>
+  </header>
+  <div class="grid grid--games">
+<article class="card card--featured" id="vespermourn" style="--accent:#d0254f" data-section="games">
+  <a class="cover" href="https://dev-gu.github.io/VESPERMOURN/" target="_blank" rel="noopener" aria-label="Play VESPERMOURN">
+    <img src="assets/shots/vespermourn.webp" alt="VESPERMOURN title screen" loading="eager" width="1280" height="720">
+    <span class="cover-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Play</span></span>
+  </a>
+  <div class="card-body">
+    <div class="card-head">
+      <h3>VESPERMOURN</h3>
+      <span class="lang">JavaScript</span>
+    </div>
+    <p class="tagline">A dark-gothic arena roguelite. The city is dreaming; you are the only one awake.</p>
+    <p class="blurb">Descend twelve layers of a dream across 120 waves. Relics fire on their own, so every bit of focus goes into movement, dashes and reading telegraphs.</p>
+    <ul class="tags"><li>Roguelite</li><li>Arena</li><li>Gamepad</li></ul>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://dev-gu.github.io/VESPERMOURN/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play</a>
+      <button class="btn" type="button" data-readme="vespermourn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>README</button>
+      <a class="btn btn--ghost" href="https://github.com/Dev-gu/VESPERMOURN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a>
+    </div>
+    <p class="url">dev-gu.github.io/VESPERMOURN</p>
+  </div>
+  <template id="readme-vespermourn" data-title="VESPERMOURN" data-play="https://dev-gu.github.io/VESPERMOURN/" data-play-label="Play" data-src="https://github.com/Dev-gu/VESPERMOURN"><h1>VESPERMOURN</h1>
+<p><strong>The city is dreaming. You are the only one awake.</strong></p>
+<h3>▶ <a href="https://dev-gu.github.io/VESPERMOURN/" target="_blank" rel="noopener">Play VESPERMOURN in your browser</a></h3>
+<p>No install, no account, no download. A desktop browser and a keyboard are all you need —
+progress is stored in your browser. Gamepads work too; the game is not built for touch screens.</p>
+<p><img loading="lazy" alt="VESPERMOURN title screen" src="https://raw.githubusercontent.com/Dev-gu/VESPERMOURN/main/media/preview.png" /></p>
+<p>VESPERMOURN is a dark-gothic arena roguelite. The city closed its eyes at dusk and will not open
+them: move through candle-lit naves, drowned ossuaries and thornwood reliquaries, let your relics
+fire for you, and descend twelve layers of a dream that is learning your shape. Every layer you
+reach becomes a checkpoint. Death is permanent; the cinders are not.</p>
+<h2>How to play</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Keyboard</th>
+<th>Mouse</th>
+<th>Gamepad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Move</td>
+<td>WASD / arrow keys</td>
+<td>—</td>
+<td>Left stick</td>
+</tr>
+<tr>
+<td>Dash (i-frames)</td>
+<td>Space</td>
+<td>—</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Confirm / pick</td>
+<td>Enter / Space</td>
+<td>Left click</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>Esc / Backspace</td>
+<td>Right click</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Pause</td>
+<td>Esc / P</td>
+<td>Pause button on the HUD</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>Mute</td>
+<td>M (in settings)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Weapons fire automatically at the nearest valid target, so all of your attention goes into
+movement: read the telegraphs, dash through the swing, and let the build do the killing. Duplicates
+of a weapon merge into the next tier (I → IV) when you pick them up between waves.</p>
+<h2>Leaving a run and coming back</h2>
+<ul>
+<li><strong>Progress is permanent.</strong> Cinders, reliquary rites, unlocks, the codex, achievements and
+  secrets are saved in your browser between sessions.</li>
+<li><strong>A run is snapshotted at the start of every wave</strong> and again when the between-wave shop opens.
+  Leave whenever you like: the title screen grows a <strong>Continue</strong> button that resumes at the start
+  of that wave with your health, gold, weapons and relics intact (and the same shop offers, if you
+  left in the shop).</li>
+<li><strong>Save &amp; Quit</strong> in the pause menu keeps the snapshot. <strong>Abandon Run</strong> deletes it.</li>
+<li><strong>Dying or winning deletes it.</strong> A dead run cannot be reloaded — that is the point. Your
+  cinders and unlocks are kept, and every layer you have already reached stays open on the
+  layer-select screen.</li>
+<li>The snapshot lives in <code>localStorage</code>. Clearing this site's browser data resets everything.</li>
+</ul>
+<h2>What is down there</h2>
+<ul>
+<li><strong>The Waking</strong> — the campaign: 12 layers × 10 waves, a boss every other layer, elite gauntlets
+  on the odd ones, and six maps with their own floors, props and hazards.</li>
+<li><strong>Endless Sleep</strong> — no last layer. Scaling never stops.</li>
+<li><strong>Nightmare</strong> — enemies have +35% health, hit 25% harder, gold is scarcer and score counts double.</li>
+<li><strong>12 revenants</strong> with distinct passives and headpieces; 30 weapons in four tiers; 100 relics with
+  tag sets; 40 enemies across nine behaviours; 7 bosses with phases.</li>
+<li><strong>A reliquary of permanent upgrades</strong>, a bestiary, 42 achievements and 5 secrets.</li>
+<li><strong>Feel</strong> — fixed-step simulation, acceleration-based movement, dash i-frames, hit-stop, damage
+  chips, screen shake, boss telegraphs, full gamepad support.</li>
+</ul>
+<h2>Run it locally</h2>
+<p>The game is plain HTML, CSS and JavaScript with no build step and no dependencies: double-click
+<code>index.html</code> and it runs. To serve it the way GitHub Pages does:</p>
+<pre><code class="language-sh">git clone https://github.com/Dev-gu/VESPERMOURN.git
+cd VESPERMOURN
+python -m http.server 8080
+# open http://localhost:8080
+</code></pre>
+<p>The published build is the same three things the workflow uploads: <code>index.html</code>, <code>js/</code> and <code>lib/</code>.
+Every push to <code>main</code> republishes <a href="https://dev-gu.github.io/VESPERMOURN/" target="_blank" rel="noopener">https://dev-gu.github.io/VESPERMOURN/</a> through
+<code>.github/workflows/pages.yml</code>; nothing else in this repository is shipped to players.</p>
+<h2>Under the hood</h2>
+<p>Vanilla JavaScript and Canvas 2D, no framework and no network calls. Art, animation and audio are
+generated in code at runtime — there are no image or sound assets. The simulation runs at a fixed
+60 Hz step and renders independently, so movement and hitboxes stay stable at any frame rate.
+Runs are snapshotted as plain JSON in <code>localStorage</code>; there is no server and no account.</p>
+<details>
+<summary><strong>Development tools and file map</strong></summary>
+
+| Path | What |
+|---|---|
+| `index.html` | entry point and script load order |
+| `lib/` | Game Forge art/sfx kits (generated; do not hand-edit) |
+| `js/engine.js` | loop, input, scenes, saves, camera, juice |
+| `js/main.js` | game boot, settings, progress, devhook wiring |
+| `js/data/` | all content and tunable numbers |
+| `js/systems/` | stats, world, sprites, bullets, enemies, run, UI |
+| `js/scenes/` | title, select, play, level-up, shop, menus, meta |
+| `devtools/` | build and test tools (not needed to play) |
+| `DESIGN.md` | art direction, systems, balance targets |
+| `POLISH_LOG.md` | the documented polish passes |
+
+All content lives in `js/data/`. Add an entry with a unique id, register its sprite in
+`js/systems/sprites.js` if it is not a data-driven critter, add a sound in `core.js` if it needs
+one, then run the checks:
+
+
+<pre><code class="language-sh">node devtools/forge.js static     # syntax, data and load-order checks
+node devtools/forge.js gate       # tiers 1-5: playable, complete, polished, deep, excellent
+node devtools/forge.js playtest   # drives the game at three viewports and reports problems
+node devtools/forge.js feel       # movement latency, top speed, reversal
+node devtools/forge.js sim        # balance simulation with a greedy bot
+</code></pre>
+
+
+The tools need Node 18+ and a local Chrome/Chromium (`cd devtools && npm install` once). The game
+itself needs neither.
+
+</details>
+
+<hr />
+<p><strong><a href="https://dev-gu.github.io/VESPERMOURN/" target="_blank" rel="noopener">Play the latest build →</a></strong></p></template>
+</article>
+<article class="card" id="last-wick" style="--accent:#f2a446" data-section="games">
+  <a class="cover" href="https://dev-gu.github.io/Last-Wick/" target="_blank" rel="noopener" aria-label="Play Last Wick">
+    <img src="assets/shots/last-wick.webp" alt="Last Wick title screen" loading="eager" width="1280" height="720">
+    <span class="cover-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Play</span></span>
+  </a>
+  <div class="card-body">
+    <div class="card-head">
+      <h3>Last Wick</h3>
+      <span class="lang">JavaScript</span>
+    </div>
+    <p class="tagline">A gothic, creepy-cute roguelike about a little wax candle carrying the last flame.</p>
+    <p class="blurb">Eight haunted chapters, 32 creatures and 8 bosses, with a Dread system that scales the dead to your build. Every sound and note of music is synthesized live.</p>
+    <ul class="tags"><li>Roguelike</li><li>Campaign</li><li>Gamepad</li></ul>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://dev-gu.github.io/Last-Wick/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play</a>
+      <button class="btn" type="button" data-readme="last-wick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>README</button>
+      <a class="btn btn--ghost" href="https://github.com/Dev-gu/Last-Wick" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a>
+    </div>
+    <p class="url">dev-gu.github.io/Last-Wick</p>
+  </div>
+  <template id="readme-last-wick" data-title="Last Wick" data-play="https://dev-gu.github.io/Last-Wick/" data-play-label="Play" data-src="https://github.com/Dev-gu/Last-Wick"><h1>Last Wick</h1>
+<p><strong><a href="https://dev-gu.github.io/Last-Wick/" target="_blank" rel="noopener">▶ Play Last Wick in your browser</a></strong></p>
+<p>To play offline, grab <code>Last-Wick.html</code> from the <a href="https://github.com/Dev-gu/Last-Wick/releases/latest" target="_blank" rel="noopener">latest release</a> and open it in any browser.</p>
+<p>A gothic, creepy-cute roguelike. You are a little wax candle lit by Gloam's last gravekeeper, carrying the last flame down through eight haunted places to put out Queen Ninefold.</p>
+<p>Everything is drawn in code with bold-stroke vector art, and every sound and note of music is synthesized live. There are no image or audio files.</p>
+<h2>Controls</h2>
+<ul>
+<li><strong>Move:</strong> WASD or arrow keys</li>
+<li><strong>Dash:</strong> Space (you can't be hurt while dashing)</li>
+<li><strong>Pause:</strong> Esc or P</li>
+<li><strong>Weapons fire on their own.</strong> Each one locks onto the nearest foe, but only when something is inside its range. Melee weapons only swing when a foe is within reach.</li>
+<li>Mouse aim can be turned on in Settings.</li>
+</ul>
+<h3>Controller</h3>
+<p>Plug in any standard controller (Xbox, PlayStation, Switch Pro) and press a button. Prompts switch to controller buttons automatically.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left stick / D-pad</td>
+<td>Move</td>
+</tr>
+<tr>
+<td>Right stick</td>
+<td>Aim (overrides auto-aim while held)</td>
+</tr>
+<tr>
+<td>A, RB or RT</td>
+<td>Dash</td>
+</tr>
+<tr>
+<td>Start</td>
+<td>Pause (B resumes)</td>
+</tr>
+<tr>
+<td>D-pad / left stick, A, B</td>
+<td>Navigate menus, choose, back</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Reroll a level-up</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vibration can be turned off in Settings &gt; Controller. Unplugging the controller mid-run pauses the game.</p>
+<h2>What's in it</h2>
+<ul>
+<li><strong>Campaign:</strong> 8 chapters, about 2 hours, each with its own biome, creatures, story whispers, a boss and a page from the gravekeeper's journal. Old Tallow's candle market sits between chapters.</li>
+<li><strong>Endless Night:</strong> unlocked by clearing Chapter I. Every biome and boss cycles with rising difficulty.</li>
+<li><strong>Hard mode:</strong> unlocked by clearing Chapter III.</li>
+<li><strong>Dread:</strong> the dead scale with <em>your</em> power. Every weapon level and relic stack raises Dread. From Chapter II on, enemies are also matched to your build's real damage output: if you outgrow a chapter, they get tougher, hit harder, come in larger numbers and shrug off knockback. From Chapter III, going untouched for a while builds pressure (shown as ▲ next to Dread) until the dark finds a way through.</li>
+<li><strong>Range:</strong> every weapon has a range. Raise it with the Lantern Lens relic, the Far Sight shrine upgrade and weapon level-ups.</li>
+<li><strong>Creatures:</strong> 32 enemy types and 8 bosses, plus 6 variant types (Swift, Hulking, Warded, Splitting, Vengeful, Gilded) that show up more as you go deeper. A Bestiary records what you've banished.</li>
+<li><strong>Builds:</strong> 10 weapons (levels 1 to 6), 13 relics, treasure chests, rerolls and a shop.</li>
+<li><strong>Lore:</strong> a codex on the title screen with 90 pages about Gloam, its people, its eight places, every creature and boss, and every weapon and relic. Pages unlock as you play, and the Bestiary shows each creature's story. The full text is in the <a href="#lore">Lore</a> section below.</li>
+<li><strong>Unlockables:</strong> 3 extra characters (Moth, Sexton, Hush), 4 extra weapons, Ninefold's Crown, and the Wax Shrine's permanent upgrades, including a once-per-run revive.</li>
+</ul>
+<h2>Lore</h2>
+<p>Everything below is also in the game. Open <strong>Lore</strong> from the title screen: pages are grouped into World, Lights, Places, Creatures, Great Dead, Weapons, and Relics &amp; Finds (Q/E or LB/RB flips between them), and they unlock as you play. The Bestiary shows each creature's entry too; pick one to open its full page.</p>
+<p><em>Spoilers ahead, including the ending.</em></p>
+<h3>Prologue</h3>
+<blockquote>
+<p>In the drowned city of Gloam, the bells stopped ringing on the night Queen Ninefold put on her crown of needles. Since then the clocks have stood still and the dead will not sleep. They wander, weeping, nameless, through one endless night. You are a small thing of wax and wick, lit by old Mattock, the last gravekeeper, with the last flame in Gloam. Carry it down through eight dark places. Put the Queen out.</p>
+</blockquote>
+<h3>The world</h3>
+<p><strong>Gloam</strong> · <em>The Drowned City</em><br />
+Gloam was a city of bells, built where the river gives up and becomes the sea. It sank a little more every year, and nobody minded much, because every evening the great bell rang and everyone slept soundly. Now most of Gloam lies under black water, and the rest lies under one endless night.</p>
+<p><strong>The Night the Bells Stopped</strong> · <em>When the long dark began</em><br />
+On her ninth birthday, Queen Ninefold put on her crown of needles. That night the bells stopped ringing, and every clock in Gloam stood still at one minute to midnight. Without the bells, the dead could not sleep. They got up and wandered, weeping and nameless, and they have been wandering ever since.</p>
+<p><strong>Old Mattock</strong> · <em>The Last Gravekeeper</em><br />
+The last gravekeeper of Gloam. He planted roses for his wife, swept the cemetery paths, and walked the lonely mourners home. On the night the bells stopped he stole one candle from the Chandler's shelf, gave it a wick, and lit it with his last match. He is too old to go down into the dark himself, so he waits at the cemetery gate and writes in his journal. Pages of it turn up at the end of every place you clear.</p>
+<p><strong>Wax Remembers</strong> · <em>Why the light comes back</em><br />
+When a light goes out in the dark, the wax stays behind. Old Mattock goes down after it, scrapes it up, sets a new wick in it and strikes another match. The new flame does not remember what it went through. The wax does. That is why every light he sends down carries a little more than the last.</p>
+<p><strong>The Wax Shrine</strong> · <em>Mattock's altar</em><br />
+An old altar in Mattock's lodge, crusted with a hundred years of drips. Grave-coins left on it are melted down and worked into the next candle: thicker wax, a hotter flame, lighter feet. If he is feeling generous, Mattock will even set a second wick beside the first, in case the first one goes out.</p>
+<p><strong>Old Tallow</strong> · <em>Keeper of the Candle Shop</em><br />
+A fat old tallow candle who keeps a little shop between the dark places, trading in whatever the dead leave behind. Tallow was poured in the Waxworks too, long ago, and still remembers the heat. Tallow is fond of you, in a gruff sort of way, and follows you down as far as the Clockwork Catacomb, but no further. "I'll keep a flame on for you."</p>
+<p><strong>Endless Night</strong> · <em>The road that never ends</em><br />
+Not every road in Gloam leads down. Past the gardens, some of the old paths turn back on themselves, and there the night simply goes on. The dead of every dark place come at once, and they never stop coming. Nobody has ever reached morning that way. Some lights still try, just to see how long they can burn.</p>
+<p><strong>The Crown of Needles</strong> · <em>Nine needles, one for each year</em><br />
+The princess was nine when her mother died, on the night of her birthday. The night was long, and nobody came to light her candle. So she asked for a crown that would keep the dark away, and Gloam's finest smiths made one from nine silver needles, one for every year she had been alive. She put it on before the night was over. It did not keep the dark away. It made the dark hers.</p>
+<h3>The lights</h3>
+<p><strong>Wick, The Last Candle</strong><br />
+A small stub of wax from the Chandler's shelf, given a wick and lit with old Mattock's last match on the night the bells stopped. Wick is the last flame in Gloam. It does not know very much yet, but it knows that it is warm and the dark is cold, and that is enough to start with.</p>
+<p><strong>Moth, Drawn to the Flame</strong> <em>(unlock: Banish 1,500 of the dead (all runs))</em><br />
+Wherever there is a light in Gloam, Moth is never far behind. Moth followed Wick down from the cemetery gate and simply refused to leave, bringing a fluttering cloud of sisters along, every one of them hungry for light and happy to bite anything that gets between them and it.</p>
+<p><strong>Sexton, Keeper of Plots</strong> <em>(unlock: Clear Chapter II, the Stair of Teeth)</em><br />
+Mattock's helper in better days: a gravedigger in a burlap hood who kept the plots tidy and the paths swept. Sexton is slow, sturdy and very hard to knock down, and swings the old grave scythe the way other folk swing a broom. Sexton was last seen going down the Stair of Teeth to fetch the Bonewright's measuring tape back.</p>
+<p><strong>Hush, The Veiled Doll</strong> <em>(unlock: Clear Chapter V, the Lullaby Nursery)</em><br />
+A veiled doll from the Lullaby Nursery, once the princess's favourite. When the long night began nobody wanted to play anymore, and Hush has been grieving ever since. Grief that will not stay quiet comes out of Hush as a wail, and the wail knocks the dead flat.</p>
+<h3>The eight places</h3>
+<h4>I. The Weeping Gardens (boss: Mother Mire)</h4>
+<p>The cemetery gardens at the edge of Gloam, where Mattock planted roses for his wife long ago. Since the bells stopped, the graves have opened and the roses weep black sap. Every grave still has fresh flowers, so someone still visits. Under the roots, something large is humming a lullaby.</p>
+<p><em>Whispers in the dark:</em> The graves are open, and the gardens weep black sap. / Mattock planted these roses for his wife, long ago. / Something large is nesting under the roots. / A voice in the roots: "Is it morning yet?" / Every grave here has fresh flowers. Someone still visits. / Something under the roots is humming a lullaby.</p>
+<blockquote>
+<p>From the journal of Mattock, gravekeeper: Mire was a mother once. She sat by her children's graves so long that the mud took her too. I should have walked her home.</p>
+</blockquote>
+<p>Old Tallow, after the chapter: "One down, little light. The way only gets darker from here. Buy something warm."</p>
+<h4>II. The Stair of Teeth (boss: The Bonewright)</h4>
+<p>A stair of ten thousand skulls, spiralling down beneath the cemetery, each one whispering a name it has forgotten. Scraps of red thread hang from every step. This is where the Bonewright measured the dead, tall and short, and sewed them into an army for the Queen.</p>
+<p><em>Whispers in the dark:</em> Ten thousand skulls line the stair. / Each one whispers a name it has forgotten. / Somewhere below, a tailor is measuring the dead. / The skulls whisper: "Tall... short... tall... she wants them all the same." / Scraps of red thread hang from every step. / A measuring tape snakes down the stair ahead of you.</p>
+<blockquote>
+<p>From the journal of Mattock: The Queen asked the Bonewright to sew her an army that never tires. He did. He never asked what it was for. Neither did I.</p>
+</blockquote>
+<p>Old Tallow, after the chapter: "Thread and bone. Nasty business. Below is where I was poured, you know. Mind the heat."</p>
+<h4>III. The Waxworks (boss: The Chandler)</h4>
+<p>Every candle in Gloam was poured here, including Old Tallow, and including you. The vats are full of something else now, and the shelves are lined with molds in the shape of small people. One mold is empty. It is exactly your shape.</p>
+<p><em>Whispers in the dark:</em> Every candle in Gloam was poured in this place. / Now the vats are filled with something else. / You remember this smell. You were made here. / Rows of molds, each the shape of a small person. / The Chandler pours the dead into wax, so they will burn as her lanterns. / One mold is empty. It is exactly your shape.</p>
+<blockquote>
+<p>From the journal of Mattock: I stole one candle from the Chandler's shelf, the night the bells stopped. I gave it a wick and my last match. I hope it forgives me.</p>
+</blockquote>
+<p>Old Tallow, after the chapter: "So now you know where you come from. Doesn't change what you are. Wet roads ahead."</p>
+<h4>IV. The Black Mere (boss: Saint Sorrow)</h4>
+<p>A chapel that sank into the black water with its faithful still kneeling. They are still praying, and their prayers rise as bubbles. Somewhere on the bottom lies Saint Sorrow, the great bell who used to ring Gloam to sleep.</p>
+<p><em>Whispers in the dark:</em> The chapel sank with its faithful still kneeling. / They are still praying. / They are praying for you. / Bubbles rise from the black water, each one a word of a prayer. / Saint Sorrow was the great bell of Gloam. She rang the dead to sleep. / The Queen had her cut down and drowned, so no one would ever sleep again.</p>
+<blockquote>
+<p>From the journal of Mattock: I heard the bell go into the water. It did not stop ringing until it reached the bottom. Some nights I still hear it.</p>
+</blockquote>
+<p>Old Tallow, after the chapter: "Drenched! Here, dry off by my flames. The next place... used to be full of laughter."</p>
+<h4>V. The Lullaby Nursery (boss: Nanny Nocturne)</h4>
+<p>A nursery as big as a cathedral, where a little princess once slept, and every toy is awake. A birthday cake still stands with nine unlit candles, and scratched into the crib are the words I DON'T LIKE THE DARK. Her nanny is still singing.</p>
+<p><em>Whispers in the dark:</em> A nursery as big as a cathedral, and every toy is awake. / This is where a little princess once slept. / Her nanny is still singing. / Nine little candles stand on a birthday cake. None are lit. / Scratched into the crib: "I DON'T LIKE THE DARK." / The princess asked for a crown that would keep the dark away. Nine needles, one for each year.</p>
+<blockquote>
+<p>From the journal of Mattock: Ninefold was nine when her mother died. The night was long and nobody came to light her candle. So she made the night her own.</p>
+</blockquote>
+<p>Old Tallow, after the chapter: "Poor child. Poor everyone. Up next is a spire full of singing. Cover your ears."</p>
+<h4>VI. The Needle Spire (boss: The Stitched Cantor)</h4>
+<p>A tower of needles and organ pipes, where a choir sings with stitched mouths. The song is a cage that holds the dead awake, and pages of sheet music drift down from the top, every note a name. Do not learn the words.</p>
+<p><em>Whispers in the dark:</em> High in the spire, a choir sings with stitched mouths. / The song is a cage that holds the dead awake. / Do not learn the words. / Pages of sheet music drift down. Every note is a name. / The Cantor sewed his own mouth shut, so only the song could come out. / Under the song, very faintly, something is ticking.</p>
+<blockquote>
+<p>From the journal of Mattock: Without the song the dead would only be tired. With it they are hungry. Below the spire, Father Tick holds the hour in his hand.</p>
+</blockquote>
+<p>Old Tallow, after the chapter: "Quiet at last. My ears thank you. Below us, time itself is stuck. Don't dawdle."</p>
+<h4>VII. The Clockwork Catacomb (boss: Father Tick)</h4>
+<p>Every clock in Gloam is buried here, stopped at one minute to midnight. Ten thousand clock hands point the same way. Father Tick keeps that minute from ending, and somewhere in the gears the last hour is waiting to be let go.</p>
+<p><em>Whispers in the dark:</em> Every clock in Gloam is buried here, stopped at the same minute. / Father Tick keeps that minute from ending. / Somewhere in the gears, the last hour is waiting. / Ten thousand clock hands, all pointing at one minute to midnight. / The Toll-Takers collect a second from every soul that passes. Nobody has any left. / Father Tick wound the night up tight, so the Queen's birthday would never end.</p>
+<blockquote>
+<p>From the journal of Mattock: When the clocks start again, morning will come for Gloam. All that is left is her. Be kind, if you can. Be brave, if you can't.</p>
+</blockquote>
+<p>Old Tallow, after the chapter: "This is where I stop, little light. The throne is just below. I'll keep a flame on for you."</p>
+<h4>VIII. The Candleless Throne (boss: Queen Ninefold)</h4>
+<p>The bottom of everything. The Queen waits on a throne of snuffed candles, every light that was ever carried down to her, and they crunch underfoot like little bones. Everyone who brings a light here goes out. Her crown is hungry for one more flame.</p>
+<p><em>Whispers in the dark:</em> The Queen waits on a throne of snuffed candles. / Every light in Gloam ended up here. / Her crown is hungry for one more flame. Yours. / Snuffed candles crunch under your feet like little bones. / A small voice in the dark: "Go away. You'll go out like all the others." / "Everyone who brings a light goes out."</p>
+<h3>Creatures</h3>
+<ul>
+<li><strong>Mourneling</strong> (The Weeping Gardens, The Stair of Teeth, The Waxworks): The newest of the dead, still wrapped in the sheets they were buried in. They do not mean to hurt you. They only want to be near something warm, and they have forgotten how to be gentle about it. <em>Walks straight at you.</em></li>
+<li><strong>Gravegrub</strong> (The Weeping Gardens): Pale grubs that grew fat on coffin wood while the bells were silent. They wriggle about in crowds and pop like overripe berries. <em>Comes in wriggling crowds.</em></li>
+<li><strong>Wisp-Eye</strong> (The Weeping Gardens, The Black Mere): An eye that would not close at its own funeral. It drifts over the Weeping Gardens and spits its tears, which have gone hard and sharp with waiting. <em>Keeps its distance and fires bolts.</em></li>
+<li><strong>Hollow Effigy</strong> (The Weeping Gardens): Straw mourners that Mattock's neighbours stitched to keep watch over their graves. With nobody left to watch over, they lumber after the only light they can see. <em>Slow, heavy and hard to push back.</em></li>
+<li><strong>Rattlebones</strong> (The Stair of Teeth): Skeletons from the Stair of Teeth, jangling with the parts the Bonewright never finished sewing on. They hop everywhere because their knees were put in backwards. <em>Bounds toward you in hops.</em></li>
+<li><strong>Skull Moth</strong> (The Stair of Teeth, The Waxworks): Moths that nest in empty skulls and carry them about like lanterns with no flame inside. They swoop at anything bright. <em>Weaves and swoops as it flies.</em></li>
+<li><strong>Marrow Spitter</strong> (The Stair of Teeth): A heap of bones that never learned to walk, so it spits instead. It flings marrow shards three at a time and is very proud of its aim. <em>Stays rooted and fires needles in a fan.</em></li>
+<li><strong>Ossuary Warden</strong> (The Stair of Teeth, The Clockwork Catacomb): The Bonewright's first soldier, stitched together from the heaviest bones on the Stair. It never tires, never hurries and never, ever stops. <em>Slow, heavy and hard to push back.</em></li>
+<li><strong>Drownling</strong> (The Black Mere): One of the faithful from the sunken chapel, still dripping. It shuffles slowly until it is close, then rushes at you, as if it has just remembered that it is late for prayers. <em>Shuffles, then rushes when close.</em></li>
+<li><strong>Mother Leech</strong> (The Black Mere): The leeches of the Black Mere grow fat on the drowned. Burst one open and her little ones spill out, every one of them hungry. <em>Splits into Leechlings when burst.</em></li>
+<li><strong>Weeping Nun</strong> (The Black Mere, The Candleless Throne): She was praying in the chapel when it sank, and she never finished the prayer. She does not walk anywhere. She is simply somewhere else when you look again. Watch for the faint ring where she means to appear. <em>Vanishes and reappears beside you. Watch for the ring.</em></li>
+<li><strong>Bloat</strong> (The Black Mere, The Lullaby Nursery, The Candleless Throne): A drowned body, swollen with marsh gas. When it gets close it swells and glows. Step away before it bursts. <em>Swells and bursts when close. Step away.</em></li>
+<li><strong>Choirling</strong> (The Needle Spire): Small, round-mouthed singers from the Cantor's choir, their lips stitched almost shut. They sing in short bursts, and every note leaves their throats as a red bolt. <em>Sings red bolts from a distance.</em></li>
+<li><strong>Stitched Doll</strong> (The Lullaby Nursery, The Needle Spire): Rag dolls the Bonewright sewed for the little princess when she could not sleep. They dash at you whenever they think you are not looking. <em>Winds up, then dashes along the line it shows.</em></li>
+<li><strong>Crawler</strong> (The Needle Spire, The Clockwork Catacomb, The Candleless Throne): Something with too many legs that lives inside the walls of the Needle Spire. It crouches, takes careful aim, and leaps. <em>Crouches, then leaps along the line it shows.</em></li>
+<li><strong>Pincushion</strong> (The Needle Spire, The Clockwork Catacomb): The Cantor kept his needles in it, and it kept a few for itself. Break it and every one of them flies out at once. <em>Bursts into a ring of needles when broken.</em></li>
+<li><strong>Wraithling</strong> (The Candleless Throne): A candle the Queen snuffed out, still wearing its smoke. It slips in and out of the world, and while it is flickering away nothing can touch it. <em>Flickers out of the world, where it cannot be hit.</em></li>
+<li><strong>Thornhound</strong> (The Candleless Throne): The Queen's hunting dogs, grown from the brambles around her throne. They never hunt alone. <em>Hunts in packs of three.</em></li>
+<li><strong>Hollow Herald</strong> (The Candleless Throne): It announces the Queen to anyone who comes near, and calls the hounds out to greet them. Its voice is a cold blue light. <em>Hangs back and calls more of the dead.</em></li>
+<li><strong>Scarecrow</strong> (The Weeping Gardens): It kept the crows off Mattock's roses for forty years. Now it keeps you off them, and lunges across the rows without warning. <em>Crouches, then leaps along the line it shows.</em></li>
+<li><strong>Gutter Gargoyle</strong> (The Stair of Teeth, The Needle Spire): It used to spout rainwater off the rooftops of Gloam. When the city sank it had nothing left to do, so it taught itself to pounce. <em>Bounds toward you in hops.</em></li>
+<li><strong>Lantern Angler</strong> (The Black Mere): A fish from the bottom of the Black Mere with a little lantern on its brow. It lures travellers close in the dark, then spits at them. <em>Keeps its distance and fires bolts.</em></li>
+<li><strong>Waxling</strong> (The Waxworks): A mourner the Chandler poured into wax. Their faces are still soft, and if you look closely you can see them trying to remember who they were. <em>Walks straight at you.</em></li>
+<li><strong>Wick-Wife</strong> (The Waxworks): The Chandler's apprentices, with wicks for hair that never go out. They flick drops of burning wax and hum while they work. <em>Keeps its distance and fires bolts.</em></li>
+<li><strong>Mold Golem</strong> (The Waxworks): A candle mold big enough to pour a giant, which one day simply climbed off its shelf and walked away. It is still hollow inside, and still waiting to be filled. <em>Slow, heavy and hard to push back.</em></li>
+<li><strong>Porcelain Babe</strong> (The Lullaby Nursery, The Needle Spire): Porcelain toys from the Lullaby Nursery, cracked from being dropped. They toddle about in giggling crowds and fall to pieces if you breathe on them. <em>Comes in wriggling crowds.</em></li>
+<li><strong>Rocking Nightmare</strong> (The Lullaby Nursery): The princess's rocking horse, left out in the dark far too long. It rocks back to wind itself up, then charges straight down the line it is facing. <em>Winds up, then dashes along the line it shows.</em></li>
+<li><strong>Jack-in-the-Grave</strong> (The Lullaby Nursery): A music-box clown planted in the nursery floor. When its handle turns it pops up and spits needles in a fan. Nobody is turning the handle. <em>Stays rooted and fires needles in a fan.</em></li>
+<li><strong>Cogbeetle</strong> (The Clockwork Catacomb): Gears that fell out of stopped clocks and grew little legs. They pour across the floor like spilled screws, ticking. <em>Comes in wriggling crowds.</em></li>
+<li><strong>Pendulum Shade</strong> (The Clockwork Catacomb, The Candleless Throne): The ghost of a pendulum that was stopped mid-swing. It still swings, only now it swings at you. <em>Weaves and swoops as it flies.</em></li>
+<li><strong>Toll-Taker</strong> (The Clockwork Catacomb): Father Tick's collectors, who take one second from every soul that passes. Nobody in Gloam has any seconds left, so they sing for yours. <em>Sings red bolts from a distance.</em></li>
+</ul>
+<h3>The great dead</h3>
+<p><strong>Mother Mire, She Who Nests Below</strong><br />
+Mire was a mother once. When her children were laid in the Weeping Gardens she sat down beside their graves to wait for them, and she waited so long that the mud took her too. Now she nests under the roots, humming a lullaby, and everything that crawls out of the soil she calls her child. She is not cruel. She is only still waiting.<br />
+<em>Last words:</em> "Tell my children... I waited for them."</p>
+<p><strong>The Bonewright, Tailor of the Stair</strong><br />
+The finest tailor in Gloam. When the Queen asked him for an army that would never tire, he sewed one from the bones on the Stair: ten thousand soldiers, every one measured to the same height. He never asked what it was for. He still carries his measuring tape, still mutters the numbers, tall, short, tall, and still takes great pride in a neat stitch.<br />
+<em>Last words:</em> "My stitches... were so very neat."</p>
+<p><strong>The Chandler, Who Pours the Dead</strong><br />
+Every candle in Gloam was poured by the Chandler. After the bells stopped she found a new wax: the dead themselves, poured into molds so they would burn as lanterns for the Queen's long night. You were on her shelf once, before Mattock took you. She has not forgotten, and she would very much like you back.<br />
+<em>Last words:</em> "You were... my finest candle."</p>
+<p><strong>Saint Sorrow, The Bell That Weeps</strong><br />
+She was the great bell of Gloam, and every night she rang the dead to sleep. The Queen could not bear any sound that ended the night, so she had Sorrow cut down and drowned in the Black Mere. The bell did not stop ringing until it reached the bottom. She has been weeping there ever since, and her faithful still kneel around her, praying.<br />
+<em>Last words:</em> "The bell rings once, softly, and is still."</p>
+<p><strong>Nanny Nocturne, Hush Now, Little Light</strong><br />
+She raised the princess, sang to her every night, and kept the little candle by the crib lit. On the night the princess's mother died, the nanny was called away, and the candle went out with nobody there to light it. She has never forgiven herself. She is still singing, still trying to put the little one to sleep, and she will not let a stranger near the crib.<br />
+<em>Last words:</em> "Be gentle with her. She was only ever afraid."</p>
+<p><strong>The Stitched Cantor, Conductor of Cages</strong><br />
+Choirmaster of the Needle Spire. The Queen wanted a song that would hold the dead awake, and the Cantor wrote it. So that nothing but the song could ever come out of him, he sewed his own mouth shut. His choir sings it still, a cage of notes stretched over the whole city, and every note is someone's name.<br />
+<em>Last words:</em> "The song unravels, thread by thread."</p>
+<p><strong>Father Tick, Keeper of the Last Hour</strong><br />
+Keeper of every clock in Gloam. On the night of the Queen's ninth birthday he took the city's last hour and wound it up tight, so that her birthday would never end and morning could never come. He holds that hour in his hand, one minute to midnight, and his Toll-Takers make sure nobody has any time left to spend.<br />
+<em>Last words:</em> "The hour... is yours now."</p>
+<p><strong>Queen Ninefold, Crown of Needles</strong><br />
+A little princess who was afraid of the dark. On the night of her ninth birthday her mother died, and nobody came to light her candle. So she put on a crown of nine needles and made the night her own: she stopped the bells, stilled the clocks and kept the dead awake, so that nobody could ever leave her alone in the dark again. Every light in Gloam was carried down to her throne, and every one went out. She is waiting for one more.<br />
+<em>Last words:</em> "It is so bright..."</p>
+<h3>Weapons</h3>
+<ul>
+<li><strong>Ember Shot</strong>: The first thing a candle learns: a little flame, flung hard enough, goes a long way.</li>
+<li><strong>Moth Swarm</strong>: They come for the light and stay for the biting.</li>
+<li><strong>Grave Scythe</strong>: Mattock's old grave scythe, notched from a hundred years of weeds. It cuts the dead down as easily as nettles.</li>
+<li><strong>Wail</strong>: Grief that will not stay quiet. It leaves the throat as a ring and knocks the dead off their feet.</li>
+<li><strong>Hex Candles</strong>: Black candles from the Chandler's back room, poured with a curse in the wax. They burn very short and very loud.</li>
+<li><strong>Thorn Chain</strong>: A cutting from the brambles around the throne. It remembers the way from one heart to the next, and leaps.</li>
+<li><strong>Crow Familiars</strong>: The crows that Mattock's scarecrow kept away from the roses. They forgave him long ago, and they will hunt for anyone who carries his light.</li>
+<li><strong>Needle Rain</strong>: One needle slipped from the Queen's crown, fell into the dark, and multiplied. They fall wherever they are pointed, and they are always pointed down.</li>
+<li><strong>Ichor Trail</strong>: Black sap from the weeping roses. It runs off you like wax down a candle and eats at whatever walks through it.</li>
+<li><strong>Requiem Bell</strong>: A small cousin of Saint Sorrow, rung at every funeral in Gloam. It still remembers its old work: laying the dead to rest.</li>
+</ul>
+<h3>Relics</h3>
+<ul>
+<li><strong>Cracked Heart</strong>: Somebody's heart, cracked straight down the middle. It still beats when you hold it close.</li>
+<li><strong>Wax Wings</strong>: Wax wings, made for someone who meant to fly too close to the sun. There is no sun down here, so they hold together nicely.</li>
+<li><strong>Grave Dust</strong>: Dust swept off a hundred graves. Lost souls drift toward it, thinking it is home.</li>
+<li><strong>Black Candle</strong>: A candle poured from soot and spite. Every flame near it burns a little meaner.</li>
+<li><strong>Stopped Watch</strong>: Stopped at one minute to midnight, like every clock in Gloam. Somehow, holding it makes your own hands quicker.</li>
+<li><strong>Funeral Veil</strong>: A mourner's veil. What cannot see you clearly cannot hit you quite as hard.</li>
+<li><strong>Many Eyes</strong>: A handful of glass eyes from the Lullaby Nursery. Wherever one of them looks, another bolt follows.</li>
+<li><strong>Moon Shard</strong>: A sliver of the moon that fell into the Black Mere the night the bells stopped. Light spreads further around it.</li>
+<li><strong>Leech Tooth</strong>: Pulled from a Mother Leech. It never stopped drinking, but now it drinks for you.</li>
+<li><strong>Coffin Nail</strong>: Pulled from a coffin lid that was never quite shut. It always finds the weak spot.</li>
+<li><strong>Mummified Paw</strong>: Lucky for somebody, once. Grave-coins seem to follow it about.</li>
+<li><strong>Sandglass</strong>: The sand inside falls slower than it should. Everything you set loose lingers a little longer.</li>
+<li><strong>Lantern Lens</strong>: The lens from the lighthouse that once guided boats home to Gloam. It still throws light further than it has any right to.</li>
+</ul>
+<h3>Found in the dark</h3>
+<ul>
+<li><strong>Souls</strong>: When the dead are banished they leave a little blue light behind. Gather it, and your own flame grows brighter and learns new tricks.</li>
+<li><strong>Grave-Coins</strong>: The coins laid on the eyes of the dead, to pay their way. They have no use for them now. Old Tallow and the Wax Shrine both take them gladly.</li>
+<li><strong>Warm Hearts</strong>: A heart still warm from someone who was loved, once. It mends a little of your wax.</li>
+<li><strong>Lodestone Skull</strong>: A skull packed full of lodestone. Break it, and every loose soul nearby comes flying to you.</li>
+<li><strong>Holy Fire</strong>: A blessed taper from the sunken chapel. Light it, and holy fire rolls over everything you can see.</li>
+<li><strong>The Frozen Hour</strong>: A single second stolen back from the Toll-Takers. Spend it, and the dead stand still for a little while.</li>
+<li><strong>Reliquary</strong>: A gilded box of saints' bones, carried by the strongest of the dead. Open it for something precious. A great reliquary holds even more.</li>
+</ul>
+<h3>Morning</h3>
+<details><summary>The ending (big spoiler)</summary>
+
+The crown falls, and nine needles ring on the stone like little bells. Beneath it sits a small girl who was only ever afraid of the dark. She looks at your light for a long time. Then she yawns. Far above, the great bell of Gloam remembers how to sing, the clocks begin to tick, and the dead lie down and close their eyes. At dawn, old Mattock finds a little puddle of wax on the throne steps. He smiles, and sets a new wick in it.
+
+</details>
+
+<h2>Run it locally</h2>
+<p>Download <code>index.html</code> and open it in any modern browser. It works offline (fonts load from Google Fonts when online).</p>
+<h2>Build from source</h2>
+<p><code>./build.sh</code> concatenates <code>src/*.js</code> into <code>template.html</code> and writes <code>dist/index.html</code>. Copy that to <code>index.html</code> at the repo root, then push it to the <code>gh-pages</code> branch to update the live site. Pushing a tag like <code>v2.1</code> builds a new release automatically.</p>
+<ul>
+<li><code>src/data.js</code>: characters, weapons, relics, enemies, bosses, chapters, story and shrine upgrades (all tuning lives here)</li>
+<li><code>src/lore.js</code>: the Lore codex text (world, characters, places, creatures, bosses, weapons, relics)</li>
+<li><code>src/art_*.js</code>: every creature, boss, prop and icon, drawn with canvas paths</li>
+<li><code>src/audio.js</code>: synthesized sound effects and the generative gothic waltz</li>
+<li><code>src/game_*.js</code>: run state, spawning, enemy AI, weapons, bosses</li>
+<li><code>src/render.js</code>, <code>src/ui.js</code>, <code>src/screens.js</code>: drawing, HUD and menus</li>
+</ul>
+<p>Debug URL flags: <code>?debug</code> (F-key cheats, F3 overlay), <code>?gallery</code> (art sheet), <code>?bot=1&amp;speed=8&amp;god</code> (autoplay bot; add <code>&amp;char=sexton</code>, <code>&amp;mode=endless</code>, <code>&amp;hard</code>, <code>&amp;fast</code>).</p>
+<h2>Credits</h2>
+<p>Created by Aiden. Design, code, art and sound by Claude (Anthropic).</p></template>
+</article>
+<article class="card" id="carapace" style="--accent:#f4c24f" data-section="games">
+  <a class="cover" href="https://dev-gu.github.io/CARAPACE/" target="_blank" rel="noopener" aria-label="Play CARAPACE">
+    <img src="assets/shots/carapace.webp" alt="CARAPACE title screen" loading="lazy" width="1280" height="720">
+    <span class="cover-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Play</span></span>
+  </a>
+  <div class="card-body">
+    <div class="card-head">
+      <h3>CARAPACE</h3>
+      <span class="lang">JavaScript</span>
+    </div>
+    <p class="tagline">A beetle knight. A hoard of crumbs. An entire ecosystem that wants both.</p>
+    <p class="blurb">Bug-themed arena survival across twenty waves. The Molt turns your shell into a risk window: break a layer, detonate outward, then play SOFT for a few seconds.</p>
+    <ul class="tags"><li>Arena survival</li><li>Roguelite</li><li>26 relics</li></ul>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://dev-gu.github.io/CARAPACE/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play</a>
+      <button class="btn" type="button" data-readme="carapace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>README</button>
+      <a class="btn btn--ghost" href="https://github.com/Dev-gu/CARAPACE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a>
+    </div>
+    <p class="url">dev-gu.github.io/CARAPACE</p>
+  </div>
+  <template id="readme-carapace" data-title="CARAPACE" data-play="https://dev-gu.github.io/CARAPACE/" data-play-label="Play" data-src="https://github.com/Dev-gu/CARAPACE"><h1>CARAPACE</h1>
+<p><strong>A beetle knight. A hoard of crumbs. An entire ecosystem that wants both.</strong></p>
+<p><strong><a href="https://dev-gu.github.io/CARAPACE/" target="_blank" rel="noopener">Play CARAPACE in your browser</a></strong> — no download or install.</p>
+<p>CARAPACE is a bug-themed, top-down arena-survival roguelite in the shape of <em>Brotato</em> and <em>Vampire Survivors</em>. You are a stag-beetle knight defending the Underboard — the wet crawlspace beneath a porch — from twenty waves of invasive bugs. Move with WASD, let your scavenged-junk weapons fire automatically, collect crumbs, and build an increasingly ridiculous loadout in the shop between waves.</p>
+<p>The signature twist is <strong>the Molt</strong>. Your shell is a ring of chitin plates that absorbs hits, though a quarter of each impact chips through. When a layer breaks it detonates outward, then leaves you <strong>SOFT</strong> for 2.5 seconds: +25% move speed and +20% damage taken. Kills refill the Ecdysis meter and regrow your armour. Defence becomes a risk window, and many items are built around exploiting it.</p>
+<p>Everything is drawn in code: bold flat vector shapes, thick ink outlines, sticker-style shadows and highlights. There are no images, fonts, audio files, libraries, CDNs or build steps.</p>
+<h3>Relic abilities</h3>
+<p>Rare shop offers can contain one of <strong>26 relic abilities</strong>. A run holds one ability of each rarity — Epic, Legendary and Mythic — and each is deliberately scarce, with Mythic offers especially rare until Luck rises. Active abilities auto-trigger in combat, while passive relics apply their stats while owned. They are tuned to be run-defining: lightning chains, gravity wells, meteor showers, frost novas, wasp sentries, solar flares, a screen-wide eclipse, and a devouring maw. Your current active abilities and cooldowns appear on the HUD and in the pause/build panel.</p>
+<p>The twenty new relics: <strong>Epic</strong> — Ember Nest, Frost Bloom, Thorn Halo, Static Lash, Wasp Salvo, Mire Bloom, Second Wind, Hunter's Mark, Molt Engine, Blood Scent. <strong>Legendary</strong> — Meteor Shower, Absolute Zero, Sanguine Feast, Hive Matriarch, Gravity Well, Diamond Carapace. <strong>Mythic</strong> — Solar Flare, Black Hole, Phoenix Heart, Apex Predator.</p>
+<hr />
+<h2>Run it</h2>
+<p><strong>Play online:</strong> <a href="https://dev-gu.github.io/CARAPACE/" target="_blank" rel="noopener">dev-gu.github.io/CARAPACE</a> in any modern desktop browser. Nothing to install.</p>
+<p><strong>Play locally:</strong></p>
+<ol>
+<li>Double-click <strong><code>index.html</code></strong>.</li>
+<li>That's it. It runs from <code>file://</code> in a modern desktop browser (Chrome, Edge, Firefox, Safari).</li>
+</ol>
+<p>There is no server, no npm install and no build. The scripts are classic <code>&lt;script&gt;</code> tags in a fixed load order because browsers block ES modules loaded from <code>file://</code>.</p>
+<p>Audio starts after your first click, following browser autoplay rules.</p>
+<hr />
+<h2>Controls</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Keyboard / mouse</th>
+<th>Gamepad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Move</td>
+<td><strong>WASD</strong> or <strong>arrow keys</strong></td>
+<td>Left stick / D-pad</td>
+</tr>
+<tr>
+<td>Dash</td>
+<td><strong>Space</strong> (short burst, i-frames)</td>
+<td>RB or RT</td>
+</tr>
+<tr>
+<td>Pause</td>
+<td><strong>Esc</strong> or <strong>P</strong></td>
+<td>Start</td>
+</tr>
+<tr>
+<td>Confirm</td>
+<td><strong>Enter</strong> / click</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Back</td>
+<td><strong>Esc</strong> / <strong>Backspace</strong></td>
+<td>B</td>
+</tr>
+<tr>
+<td>Aim</td>
+<td>Automatic by default; optional mouse aim in Settings</td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td>Debug overlay</td>
+<td><strong>F3</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Skip tutorial hints</td>
+<td><strong>SKIP HINTS</strong> button on the hint card, or turn hints off in Settings</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Menus support mouse, keyboard and gamepad. All gameplay keys are rebindable in <strong>Settings → Controls</strong> (select a binding, press the new key). Diagonals are normalised, opposite keys cancel, acceleration reaches full speed in about 0.08 s and stops in about 0.06 s, and reversing uses a sharper acceleration. Walls are resolved per axis so you slide instead of sticking. Enemies never block movement, so you cannot be trapped in a corner.</p>
+<p>Arena boundaries are visible; the camera leads slightly in your movement direction and is clamped to the arena.</p>
+<hr />
+<h2>The loop</h2>
+<ol>
+<li><strong>Pick a bug</strong> and a starting weapon (12 characters, 6 unlocked from the start).</li>
+<li><strong>Survive a timed wave.</strong> Weapons aim and fire themselves. Enemies telegraph spawns and dangerous attacks.</li>
+<li><strong>Collect crumbs</strong> — they are both currency and XP. Uncollected crumbs are banked and pay double next wave.</li>
+<li><strong>Level up.</strong> Each level queues a choice of 4 stat cards after the wave; rerolls cost crumbs.</li>
+<li><strong>Shop.</strong> Four offers, reroll, lock offers for later, sell or merge duplicate weapons. All six slots full? The shop offers a merge or a replacement instead of failing silently. Rarely, an offer is an Epic, Legendary or Mythic relic ability.</li>
+<li><strong>Repeat for 20 waves</strong>, with a boss at wave 10 and the final boss at wave 20. You recover 4% of max HP between waves while you spend. Win to unlock <strong>Endless</strong> mode and higher <strong>Danger</strong> tiers. Normal is now a hard baseline; Danger I–V escalate from there.</li>
+</ol>
+<p>Death is permanent within a run, but the profile keeps unlocks, records, best waves and achievements. The run is snapshotted at every shop so <strong>Continue</strong> works after quitting.</p>
+<h3>The Molt, in one paragraph</h3>
+<p>Shell layers start at 3 pips and cap at 6; each absorbed hit lets 25% of the damage chip through to your health. A broken layer fires a damaging burst and grants brief invulnerability, then you are SOFT for 2.5 s (+25% speed, +20% damage taken). Kills fill Ecdysis; a full meter regrows a layer or refills pips. Items and two weapons interact directly with shells, bursts, Ecdysis and the SOFT window.</p>
+<hr />
+<h2>What's in the box</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Content</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Playable bugs</td>
+<td><strong>12</strong> (6 start, 6 achievement unlocks)</td>
+</tr>
+<tr>
+<td>Weapons</td>
+<td><strong>30</strong> — 8 melee, 9 ranged, 7 elemental, 6 support/odd</td>
+</tr>
+<tr>
+<td>Items</td>
+<td><strong>85</strong> — 28 common, 27 uncommon, 20 rare, 10 legendary; 20 are unlockable</td>
+</tr>
+<tr>
+<td>Relic abilities</td>
+<td><strong>26</strong> — 12 Epic, 8 Legendary, 6 Mythic; rare shop drops, one per rarity slot</td>
+</tr>
+<tr>
+<td>Bestiary entries</td>
+<td><strong>26</strong> — 24 regular enemies + 2 bosses</td>
+</tr>
+<tr>
+<td>Enemy behaviours</td>
+<td>Chasers, swarmers, chargers, shooters (single/spread/rings), splitters, exploders, spawner nests, healers, tanks, burrowers, erratic, bosses</td>
+</tr>
+<tr>
+<td>Elite modifiers</td>
+<td>4 — Frenzied, Plated, Fecund, Leeching, each with a crown, aura and guaranteed cache</td>
+</tr>
+<tr>
+<td>Waves</td>
+<td><strong>20</strong> authored waves (20 s → 90 s), then endless scaling</td>
+</tr>
+<tr>
+<td>Bosses</td>
+<td>The Grub Mother (wave 10) and The Molted King (wave 20), 3 phases each</td>
+</tr>
+<tr>
+<td>Difficulties</td>
+<td><strong>6</strong> — Normal + Danger I–V, unlocked by wins</td>
+</tr>
+<tr>
+<td>Achievements</td>
+<td><strong>48</strong>, with progress tracking and unlock rewards</td>
+</tr>
+<tr>
+<td>Level-up cards</td>
+<td><strong>28</strong> stat upgrades, rarity-weighted by Luck</td>
+</tr>
+<tr>
+<td>Daily challenge</td>
+<td>Date-seeded run with a fixed character and modifier</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Systems</h3>
+<ul>
+<li><strong>Weapons</strong> — six slots in a ring around the hero; each aims and fires independently. Tiers 1–4 (grey/blue/purple/red). Two identical copies combine into the next tier. Class tags (melee/ranged/elemental/support) grant set bonuses at 2/4/6.</li>
+<li><strong>Relic abilities</strong> — 26 rare, run-defining relics across Epic/Legendary/Mythic, active and passive. One slot per rarity; active damage scales with Damage% and Elemental%, passives flow through the normal stat system. The HUD shows each owned active ability and its cooldown.</li>
+<li><strong>Stats</strong> — Max HP, regen (capped at 1.2 HP/s), life steal (healing capped at 2 HP/s), damage %, melee/ranged/elemental damage, attack speed, crit, range, armour (diminishing returns; negative armour adds damage taken, bounded at the −40 floor), dodge (60% cap), move speed, luck, harvest, pickup range, shell layers/pips (pips capped at 6), Ecdysis. Every stat has a tooltip with its formula, and the shop's All Stats sheet explains how the numbers stack.</li>
+<li><strong>Enemies</strong> — separation steering keeps crowds organic; spawns are telegraphed and never land on the player. Elites drop caches. Bosses have intro name cards, a boss bar, three phases and telegraphed bullet rings, charges, summons and hazards.</li>
+<li><strong>Pickups</strong> — crumbs magnetise and tick upward in pitch, dewdrops heal, caches give a free item choice at wave end. The wave-clear chain-pops every remaining bug and vacuums pickups to you.</li>
+<li><strong>Arena</strong> — a 2,600 × 1,800 board under a porch, with planks, puddles, moss, a bare bulb and a hoard. Offscreen arrows mark elites, bosses and dangerous shooters.</li>
+<li><strong>Meta</strong> — profile stats, per-character best wave and win markers per difficulty, favourite weapon by damage, collection codex (bugs, weapons, items, abilities, swarm, achievements), daily challenge, unlock notifications.</li>
+</ul>
+<hr />
+<h2>Saving</h2>
+<p>Three versioned localStorage keys:</p>
+<ul>
+<li><code>carapace.profile.v3</code> — unlocks, achievements, records, best waves, daily result</li>
+<li><code>carapace.settings.v3</code> — volumes, shake, effects, manual aim, DPS meter, UI scale, colourblind, game speed, pause-on-blur, fullscreen, key bindings</li>
+<li><code>carapace.run.v3</code> — run snapshot written at each shop (wave, HP, crumbs, items, weapons, offers, locks, seed, difficulty, stats)</li>
+</ul>
+<p>Saves are shape-merged onto defaults, so old or partial data keeps working. Corrupt JSON, private mode and disabled storage are caught; the game still runs and shows a small notice that progress will not save.</p>
+<hr />
+<h2>Accessibility</h2>
+<ul>
+<li>Colourblind-safe mode: enemy projectiles gain a white cross in addition to their crimson diamond shape.</li>
+<li>Reduce effects: fewer particles, shorter trails, no full-screen flashes.</li>
+<li>Screen shake off, plus intensity slider.</li>
+<li>Damage numbers off, DPS meter on/off.</li>
+<li>Adjustable UI scale (80–120%), game speed presets (Relaxed 75% / Normal 100%).</li>
+<li>Pause on focus loss (on by default), fullscreen toggle, rebindable keys with backup bindings preserved (for example W and ↑ stay available together).</li>
+<li>All gameplay text uses a bold system font stack with outlines; the player has a shell ring and a danger-coloured SOFT aura.</li>
+</ul>
+<hr />
+<h2>Debug and balance tools</h2>
+<ul>
+<li><strong>F3</strong> — FPS, frame time, simulation/draw time and live pool counts.</li>
+<li><strong><code>index.html?sim=6</code></strong> — runs six headless bot runs (one per starting character), logs per-wave survival and a summary to the console, and paints the result table on screen. Use a larger <code>N</code> for more samples.</li>
+<li><strong>Seed field</strong> on the character screen — type any text for a deterministic run; leave blank for a random seed.</li>
+<li>The daily challenge uses the date as its seed.</li>
+</ul>
+<p>Determinism uses separate seeded streams: spawning, loot/shop, visual FX and simulation.</p>
+<hr />
+<h2>File structure</h2>
+<pre><code>index.html                 canvas, CSS, classic script load order
+DESIGN.md                  concept, formulas, palette, architecture
+README.md                  this file
+PLAN.md                    milestones, risks, decisions log
+PROGRESS.md                build status and verification log
+CHECKLIST.md               requirement-by-requirement audit
+BALANCE.md                 formulas, simulation results, tuning notes
+
+js/core/util.js            math, easing, mulberry32 RNG, colours, formatting
+js/core/save.js            versioned profile/settings/run persistence
+js/core/input.js           keyboard held-state, mouse, gamepad, rebinding
+js/core/audio.js           synthesized SFX, voice limiting, compressor, music
+js/core/gfx.js             DPR scaling/letterbox, camera, shake, vector helpers, caches
+
+js/data/weapons.js         30 weapons and their attack descriptors
+js/data/items.js           85 items, unlocks, special flags
+js/data/abilities.js        26 rare Epic/Legendary/Mythic relic abilities
+js/data/characters.js      12 characters, looks, bonuses, unlock conditions
+js/data/enemies.js         24 enemies, 2 bosses, 4 elite modifiers
+js/data/waves.js           20 waves, modifiers, endless scaling, 6 difficulties
+js/data/content.js         stat definitions, achievements, level-up cards, tutorial, tips
+
+js/game/pool.js            fixed-capacity pools
+js/game/grid.js            spatial hash for targets, collisions, separation
+js/game/build.js           stat aggregation, damage/armour/dodge, pricing, shop rolls
+js/game/entities.js        pool factories for player, enemies, shots, pickups, FX
+js/game/world.js           fixed-step simulation, waves, bosses, combat, bot
+js/game/drawworld.js       all world rendering and culling
+
+js/ui/widgets.js           immediate-mode buttons, panels, bars, tooltips, icons
+js/ui/hud.js               HUD, banners, boss bar, offscreen markers, hints
+js/ui/screens.js           title, select, shop, level-up, pause, death, victory,
+                           collection, achievements, settings, credits
+js/main.js                 state machine, run lifecycle, loop, debug, simulation
+</code></pre>
+<h3>Draw order</h3>
+<p>background → decals → ground effects → telegraphs → pickups → enemies → player → projectiles → particles → FX → damage text → screen effects → HUD/UI.</p>
+<hr />
+<h2>Adding content</h2>
+<p>All content is data. Add an object to the relevant array; the lookup maps are rebuilt at the bottom of each data file.</p>
+<h3>A weapon</h3>
+<pre><code class="language-js">{
+  id: 'my_weapon', name: 'My Weapon', cls: 'ranged', tags: ['ranged', 'fast'],
+  dmg: 9, cd: 0.6, range: 620, knock: 30, critMul: 1.9,
+  scale: { ranged: 1 },                       // stat scaling
+  attack: { kind: 'shot', count: 1, speed: 1000, size: 7, life: 0.9, pierce: 1 },
+  price: 30, color: '#8fb6c6', art: 'rifle', sfx: 'shot', icon: 'needle',
+  desc: 'One line explaining the exact numbers.',
+  flavor: 'One line of deadpan bug humour.',
+  unlock: null,                                // or an achievement id
+}
+</code></pre>
+<p>Attack kinds used by the engine: <code>swing</code>, <code>thrust</code>, <code>spin</code>, <code>shot</code>, <code>spread</code>, <code>pierce</code>, <code>boomerang</code>, <code>lob</code>, <code>chain</code>, <code>cone</code>, <code>beam</code>, <code>orbit</code>, <code>mine</code>, <code>turret</code>, <code>heal</code>, <code>shield</code>, <code>nova</code>.</p>
+<h3>An item</h3>
+<pre><code class="language-js">{
+  id: 'my_item', name: 'My Item', rarity: 'rare', max: 2, price: 40,
+  mods: { hp: 10, dmgPct: 0.12, speedPct: -0.04 },   // permanent stat mods
+  special: { softCrit: 0.15 },                      // optional unique flag
+  icon: 'heart', color: '#ff4d5e',
+  desc: '+10 Max HP, +12% Damage, −4% Move Speed.',
+  flavor: 'Why would you carry this? It is warm.',
+  unlock: null,                                     // or achievement id
+}
+</code></pre>
+<p>Common <code>mods</code>: <code>hp</code>, <code>regen</code>, <code>lifesteal</code>, <code>dmgPct</code>, <code>meleePct</code>, <code>rangedPct</code>, <code>elemPct</code>, <code>atkSpeed</code>, <code>crit</code>, <code>critMult</code>, <code>range</code>, <code>armor</code>, <code>dodge</code>, <code>speedPct</code>, <code>luck</code>, <code>harvest</code>, <code>pickup</code>, <code>xpGain</code>, <code>shells</code>, <code>pips</code>, <code>ecdysis</code>.
+Special flags live in <code>Build.compute</code> and <code>World</code> (<code>bounce</code>, <code>pierce</code>, <code>homing</code>, <code>everyNthHuge</code>, <code>noHeal</code>, <code>thorns</code>, <code>revive</code>, <code>softCrit</code>, <code>softDmg</code>, …). Search the engine for the flag name; unknown flags are ignored safely.</p>
+<h3>An enemy</h3>
+<pre><code class="language-js">{
+  id: 'my_bug', name: 'My Bug', hp: 30, speed: 90, dmg: 7, r: 14,
+  crumbs: [1, 2], behavior: 'chaser', firstWave: 5,
+  color: '#8a5a3c', accent: '#d9a066', shape: 'ant',
+  desc: 'Bestiary flavour line.',
+}
+</code></pre>
+<p>Behaviours: <code>chaser</code>, <code>swarmer</code>, <code>charger</code>, <code>shooter</code>, <code>burrower</code>, <code>splitter</code>, <code>exploder</code>, <code>spawner</code>, <code>healer</code>, <code>tank</code>, <code>erratic</code>, <code>boss</code>.
+Bosses add <code>boss: true</code>, <code>bossHpMul</code>, <code>bossName</code>, and phase configuration used by <code>updateBoss</code>.</p>
+<h3>A wave</h3>
+<pre><code class="language-js">{
+  n: 21, duration: 90, budget: [5.5, 7.5], elite: 0.14,
+  mod: 'rain',                                  // WAVE_MODS key or null
+  mix: [{ id: 'mite', w: 3 }, { id: 'hornet', w: 2 }],
+  boss: null,                                   // enemy id for boss waves
+}
+</code></pre>
+<p><code>budget</code> is spawns per second at wave start and end. Elites roll at <code>elite</code> chance after wave 3. <code>mod</code> can be <code>armored</code>, <code>swarm</code>, <code>frenzy</code>, <code>rain</code>, <code>elite</code> or <code>greed</code>.</p>
+<h3>An achievement</h3>
+<p>Add to <code>ACHIEVEMENTS</code> in <code>js/data/content.js</code> with an <code>id</code>, <code>name</code>, <code>desc</code>, <code>goal</code>, <code>cat</code> and a <code>get(profile, run)</code> function. Point a character, weapon or item <code>unlock</code> at that id.</p>
+<hr />
+<h2>Verification summary</h2>
+<ul>
+<li>Every JavaScript file passes <code>node --check</code>.</li>
+<li>All screens (title, characters, weapon select, shop, level-up, cache, pause, death, victory, collection, achievements, settings, credits) were drawn in a browser without exceptions.</li>
+<li>Wave 1 combat, wave clear → level-up → shop purchase, save + continue, and the tutorial toast were exercised in-browser.</li>
+<li>Both bosses were exercised headlessly: phase 0 → 1 → 2 → death → wave clear. Wave 10 cleared in 52 s with a strong test build.</li>
+<li>Stress frame at 1920×1080: 320 enemies + 1,487 projectiles measured <strong>0.85 ms simulation + 5.72 ms draw</strong> in the local browser's canvas (software rasterisation). 1,500 enemy bullets batch in about 2 ms.</li>
+<li>Balance bot: 2 wins / 3 losses in 5 fixed-seed runs after the difficulty hardening and ability expansion. Seeds and full results are recorded in <code>BALANCE.md</code>.</li>
+</ul>
+<p>The preview environment freezes <code>requestAnimationFrame</code> when its tab is hidden, so moment-to-moment feel was verified by stepping the fixed simulation and drawing frames directly, plus in-browser menu/flow smoke tests. A human should still play a full run to judge feel on their own hardware.</p>
+<hr />
+<h2>Credits</h2>
+<p>Design, code, vector art and synthesized audio made for this project. No third-party assets, fonts, libraries or services. Dedicated to every beetle that has ever been rudely moved off a porch.</p></template>
+</article>
+<article class="card" id="hog-wall-tower-defence" style="--accent:#f29aa8" data-section="games">
+  <a class="cover" href="https://dev-gu.github.io/Hog-wall-Tower-defence/" target="_blank" rel="noopener" aria-label="Play HOGWALL">
+    <img src="assets/shots/hog-wall-tower-defence.webp" alt="HOGWALL title screen" loading="lazy" width="1280" height="720">
+    <span class="cover-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Play</span></span>
+  </a>
+  <div class="card-body">
+    <div class="card-head">
+      <h3>HOGWALL</h3>
+      <span class="lang">JavaScript</span>
+    </div>
+    <p class="tagline">Hold the Hollow: a sticker-art tower defence about very serious pigs.</p>
+    <p class="blurb">Twelve hand-built campaign levels across three regions, six pig towers with four tiers each, sixteen Bramblekin, two commander abilities and an endless mode.</p>
+    <ul class="tags"><li>Tower defence</li><li>Campaign</li><li>Endless</li></ul>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://dev-gu.github.io/Hog-wall-Tower-defence/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play</a>
+      <button class="btn" type="button" data-readme="hog-wall-tower-defence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>README</button>
+      <a class="btn btn--ghost" href="https://github.com/Dev-gu/Hog-wall-Tower-defence" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a>
+    </div>
+    <p class="url">dev-gu.github.io/Hog-wall-Tower-defence</p>
+  </div>
+  <template id="readme-hog-wall-tower-defence" data-title="HOGWALL" data-play="https://dev-gu.github.io/Hog-wall-Tower-defence/" data-play-label="Play" data-src="https://github.com/Dev-gu/Hog-wall-Tower-defence"><h1>HOGWALL — Hold the Hollow</h1>
+<blockquote>
+<p>A sticker-art tower defence game about a garrison of very serious pigs defending the last
+truffle hollow in the world from the Bramblekin.</p>
+</blockquote>
+<p>Twelve hand-built campaign levels across three regions, six pig towers with four tiers each,
+sixteen Bramblekin (including three bosses), two commander abilities, three difficulties and
+an endless mode. Every pixel and every sound is generated in code: no images, no audio files,
+no libraries.</p>
+<hr />
+<h2>Play it</h2>
+<p><strong>Play online: <a href="https://dev-gu.github.io/Hog-wall-Tower-defence/" target="_blank" rel="noopener">https://dev-gu.github.io/Hog-wall-Tower-defence/</a></strong></p>
+<p>Or <strong>double-click <code>index.html</code></strong>. That is the whole installation.</p>
+<ul>
+<li>Works offline from <code>file://</code> in current Chrome, Edge, Firefox and Safari.</li>
+<li>No build step, no package install, no network requests.</li>
+<li>Saves progress in <code>localStorage</code> (<code>hogwall.save.v1</code>); if storage is blocked the game still
+  runs, it just will not remember you.</li>
+</ul>
+<p>Optional local server (only needed for the QA harness):</p>
+<pre><code class="language-bash">python -m http.server 8000
+# then open http://127.0.0.1:8000/index.html
+</code></pre>
+<p>Designed for a desktop mouse and keyboard at 16:9. The stage letterboxes to any window size
+and scales for high-DPI screens.</p>
+<hr />
+<h2>Controls</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mouse</strong></td>
+<td>Everything: build, select, upgrade, sell, menus</td>
+</tr>
+<tr>
+<td><strong>1 – 6</strong></td>
+<td>Pick a tower from the dock</td>
+</tr>
+<tr>
+<td><strong>Click a mound</strong></td>
+<td>Build the picked tower (or the radial menu opens)</td>
+</tr>
+<tr>
+<td><strong>Click a tower</strong></td>
+<td>Open its panel: tier, stats, targeting, upgrade, sell</td>
+</tr>
+<tr>
+<td><strong>Right-click / Esc</strong></td>
+<td>Cancel build, aiming, selection</td>
+</tr>
+<tr>
+<td><strong>Space</strong></td>
+<td>Start the next wave / call it early for bonus gold</td>
+</tr>
+<tr>
+<td><strong>Q</strong></td>
+<td>War Squeal — stun and damage in a circle</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>Mud Slide — damage and heavy slow on a lane</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Toggle 1× / 2× game speed</td>
+</tr>
+<tr>
+<td><strong>Esc / P</strong></td>
+<td>Pause</td>
+</tr>
+<tr>
+<td><strong>F3</strong></td>
+<td>Debug overlay (frame time, entity counts, seed)</td>
+</tr>
+<tr>
+<td><strong>WASD / arrows, Enter</strong></td>
+<td>Menu and settings navigation</td>
+</tr>
+<tr>
+<td><strong>Gamepad</strong></td>
+<td>D-pad/stick to move focus, A confirm, B back, Start pause</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every key except the fixed UI keys can be rebound in <strong>Settings → Controls</strong>.</p>
+<hr />
+<h2>The campaign</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Levels</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Truffle Hollow</strong> — home. Mud. Pigs.</td>
+<td>First Snort, Muddy Fork, Orchard Gate, Bramblewood Edge</td>
+<td>open</td>
+</tr>
+<tr>
+<td><strong>The Mudflats</strong> — wet, wide and full of teeth</td>
+<td>Sinking Paths, Bridge of Sticks, Thorn Marsh, Warlord's Toll</td>
+<td>8 stars</td>
+</tr>
+<tr>
+<td><strong>Bramblewood</strong> — where the thorns come from</td>
+<td>Rootways, The Great Hedge, Cinder Glade, Heart of Bramble</td>
+<td>17 stars</td>
+</tr>
+<tr>
+<td><strong>Endless Bramble</strong></td>
+<td>procedural waves, one map, best score saved</td>
+<td>10 stars</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Stars:</strong> 3 for a clean run, 2 for 60 %+ gate health, 1 for surviving.</li>
+<li><strong>Difficulties:</strong> Piglet (enemies −15 % HP, +12 % gold), Hogmarshal (baseline),
+  Boar (+18 % HP, −8 % gold, +15 % leak damage). Stars count on all three.</li>
+<li><strong>Early calls</strong> pay the remaining countdown as gold, so pushing tempo is a real choice.</li>
+<li>Levels introduce one idea at a time: two lanes, then air, then armour, healers, splitters,
+  and finally the three bosses.</li>
+</ul>
+<h3>Towers</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tower</th>
+<th>Cost</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sling Snout</strong></td>
+<td>70</td>
+<td>Cheap single-target pellet</td>
+</tr>
+<tr>
+<td><strong>Mud Mortar</strong></td>
+<td>120</td>
+<td>Lobbed splash; ground only; later leaves slowing mud</td>
+</tr>
+<tr>
+<td><strong>Frost Trough</strong></td>
+<td>100</td>
+<td>Short-range slow field; tier 4 can freeze</td>
+</tr>
+<tr>
+<td><strong>Acorn Ballista</strong></td>
+<td>160</td>
+<td>Long-range sniper that ignores armour</td>
+</tr>
+<tr>
+<td><strong>Hot Sauce Hog</strong></td>
+<td>140</td>
+<td>Close-range burn that ignores armour</td>
+</tr>
+<tr>
+<td><strong>Bell Boar</strong></td>
+<td>130</td>
+<td>Support aura: fire rate, damage, later range and crits</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each has three upgrades (four tiers), a targeting mode (First / Strong / Close), and a sell
+refund of 70 %. Upgrading never stops a tower firing.</p>
+<h3>Bramblekin</h3>
+<p>Thirteen regular types — sprout imps, fleas, hounds, spore moths (healers), wasp drones
+(air), boulder brutes, bramble knights (armour), pod mothers (splitters), mistlings (phase),
+ember sprites (burn-immune), frost wisps (slow-resistant), gold snails (treasure) and root
+hulks (mini-boss) — plus <strong>Warlord Thornjaw</strong>, the <strong>Bramble Titan</strong> and <strong>The Great
+Bramble</strong>. Bosses get a dedicated health bar, summon or stomp attacks, and a telegraphed
+warning ring before a stomp lands.</p>
+<h3>Abilities</h3>
+<ul>
+<li><strong>War Squeal (Q)</strong> — 120 damage and a 1.3 s stun in a radius, 45 s cooldown.</li>
+<li><strong>Mud Slide (E)</strong> — 90 damage and a 45 % slow for 4 s, 28 s cooldown.</li>
+</ul>
+<p>Both aim with a live radius preview; right-click or Esc cancels the aim and refunds nothing
+because nothing was spent.</p>
+<hr />
+<h2>Quality of life</h2>
+<ul>
+<li>Incoming-wave panel with enemy icons, counts, threat chips and air/armour warnings.</li>
+<li>Exact tooltips for towers, enemies and every stat; hover an enemy to read its health,
+  armour, speed, bounty and traits.</li>
+<li>Range ring, muzzle arcs, tier pips and aura rings on the map.</li>
+<li>Wave progress, early-call bonus preview, boss bar, leak flashes.</li>
+<li>Contextual first-time hints, all dismissable, plus a full codex.</li>
+<li>Victory/defeat cards with stars, kills, leaks, gold and time; next level in one click.</li>
+<li>Autosave after every level and settings change; corrupt saves are discarded safely.</li>
+<li>Auto-pause when the tab loses focus; keys are cleared so nothing sticks.</li>
+</ul>
+<h2>Accessibility</h2>
+<ul>
+<li><strong>Colourblind mode:</strong> shape badges above enemies for air, armour, heal, boss and fast;
+  effects are also labelled with text and icons, not colour alone.</li>
+<li>UI scale 85 – 130 %, damage-number toggle, screen-shake toggle, reduce-effects mode.</li>
+<li>Separate master / music / SFX volume, mute, fullscreen.</li>
+<li>Every action is reachable by keyboard focus and gamepad; pause on focus loss.</li>
+</ul>
+<hr />
+<h2>Under the hood</h2>
+<ul>
+<li>Fixed 1920×1080 logical stage, letterboxed, DPR-aware, live resize.</li>
+<li>Fixed 60 Hz simulation with interpolated rendering, clamped frame gaps, 1×/2× speed.</li>
+<li>Seeded PRNG split into gameplay and visual streams; runs are reproducible.</li>
+<li>Pooled enemies, projectiles and particles with O(1) free lists, plus pooled damage
+  numbers; cached static terrain and shadow sprites; no per-frame enemy or depth-sort
+  allocation in the hot path.</li>
+<li><strong>Swarm rendering:</strong> above 150 live Bramblekin, normal enemies switch to baked animation
+  frames (one <code>drawImage</code> each) while bosses and the Root Hulk mini-boss keep full vector
+  detail; health bars and status shapes simplify, and particle bursts scale down. In the
+  same headless harness at 800 enemies, the swarm path measures <strong>~2.2–2.6 ms median world
+  draw</strong> (~6–7 ms mean) versus <strong>~14–15 ms median / ~33–46 ms mean</strong> with full vector art;
+  live cadence is <strong>~5.6 ms/frame</strong>. All 156 normal-enemy frames are prewarmed once on first
+  level entry (~3–5 ms headless), so the first dense frame costs ~2–3 ms instead of building
+  canvases mid-wave. Gameplay, hitboxes, damage and targeting are unchanged.</li>
+<li><strong>Low-end safety:</strong> the backing store is capped at 3840×2160 and 3840 px per dimension
+  (about 33 MB). A 4K-CSS surface at DPR 2 (8K physical) used to ask for 7680×4320 (132 MB).
+  Only three level terrains are
+  cached (~25 MB instead of ~100 MB), swarm art is one sheet per enemy type (12 canvases
+  rather than 156, each at most 1440×240), a sheet that cannot be allocated falls back to
+  vector art, and a fatal render error shows a reload card instead of freezing.</li>
+<li>Versioned save with validation, migration and an in-memory fallback.</li>
+<li>Web Audio synthesis: pitch-jittered SFX through a compressed bus, plus a procedural
+  two-layer score that starts on the first interaction.</li>
+</ul>
+<h3>Files</h3>
+<pre><code>index.html            load order and page shell
+style.css             letterboxed stage
+js/core/util.js       math, easing, PRNG, colour, text
+js/core/view.js       scaling, DPR, pointer transform
+js/core/input.js      keyboard, mouse, gamepad, rebinding
+js/core/draw.js       sticker-art primitives
+js/core/audio.js      SFX synth, music, mix
+js/core/ui.js         immediate-mode widgets, tooltips, focus
+js/data/palette.js    26 named colours
+js/data/towers.js     six towers × four tiers
+js/data/enemies.js    sixteen Bramblekin
+js/data/levels.js     twelve levels + endless, lanes, platforms, waves
+js/game/art.js        all code-drawn art
+js/game/particles.js  pooled particles and numbers
+js/game/projectile.js pooled projectiles
+js/game/enemy.js      movement, statuses, abilities
+js/game/tower.js      targeting, firing, upgrades, auras
+js/game/match.js      waves, economy, abilities, win/lose
+js/scenes/*.js        title, level select, play, menus
+js/dev/autotest.js    bot and QA hooks (?autotest=1, ?sim=1)
+js/main.js            boot, loop, save, scenes
+</code></pre>
+<h3>Adding content</h3>
+<p>Towers, enemies and levels are plain data objects. A new tower is an entry in
+<code>js/data/towers.js</code> with <code>cost</code>, <code>range</code>, <code>rate</code>, <code>damage</code>, a <code>fire</code> kind and four <code>tiers</code>;
+a new enemy is an entry in <code>js/data/enemies.js</code> with stats and optional <code>heal</code>, <code>split</code>,
+<code>summon</code>, <code>stomp</code> or <code>enrage</code> blocks plus an art function in <code>js/game/art.js</code>; a new level is
+an entry in <code>js/data/levels.js</code> with <code>lanes</code>, <code>platforms</code> (or <code>platformCount</code>), <code>waves</code>,
+<code>gold</code>, <code>hearts</code> and scenery. <code>PLAN.md</code> has the architecture and <code>DESIGN.md</code> has the exact
+numbers.</p>
+<hr />
+<h2>QA tooling</h2>
+<p>The game itself has zero dependencies. The optional harness in <code>qa-tools/</code> uses
+<code>playwright-core</code> with your installed Chrome to drive the real page, capture console errors
+and save screenshots into <code>qa/</code>.</p>
+<pre><code class="language-bash">cd qa-tools &amp;&amp; npm install        # once
+node qa-tools/playtest.js         # flows + 4 window sizes + screenshots
+node qa-tools/stateqa.js          # save, settings, pause, unlock, endless, reset
+node qa-tools/balance.js hogmarshal  # bot plays all 12 levels
+node qa-tools/final-look.js       # title, level select, colourblind
+node qa-tools/boss-look.js        # boss bar + stomp telegraph
+node qa-tools/file-check.js       # boots index.html over file:// and checks for errors
+node qa-tools/perf.js             # stress: spawn, sim and draw at 100/400/800 enemies
+node qa-tools/swarm-frames.js     # live rAF cadence at 400/800 enemies
+node qa-tools/pool-check.js       # pooling, stale-target, layout and scene-reset checks
+node qa-tools/pages-check.js      # live GitHub Pages boot check
+</code></pre>
+<p>The page also self-tests without the harness:</p>
+<ul>
+<li><code>index.html?autotest=1</code> — the bot plays the current level and logs the result.</li>
+<li><code>index.html?sim=1</code> — fast headless simulation of a whole level.</li>
+</ul>
+<p>See <code>QA_REPORT.md</code> for what was tested and what was not.</p>
+<hr />
+<h2>Known limitations</h2>
+<ul>
+<li><strong>Audio was never heard by the QA process.</strong> It is synthesized and mixed conservatively,
+  but the final judge has to be your ears. Volumes are in Settings.</li>
+<li><strong>Desktop-first.</strong> Pointer events make taps work, but the layout, tooltips and hotkeys are
+  tuned for a mouse and keyboard at 16:9; there is no mobile-specific HUD.</li>
+<li><strong>Boar is genuinely hard.</strong> The reference bot clears 11 of 12 levels on Boar (it loses
+  <em>Warlord's Toll</em>); a human who uses targeting and abilities can clear it, but it is the
+  difficulty spike by design.</li>
+<li><strong>Endless uses one map.</strong> Waves, bosses and scaling are procedural; the terrain is not.</li>
+<li><strong>Performance figures</strong> in <code>QA_REPORT.md</code> are from headless Chrome with software
+  rendering, not a real GPU. Real hardware is faster.</li>
+<li>Progress is per-browser and per-profile; there is no cloud save or leaderboard.</li>
+<li><code>qa/</code> and <code>qa-tools/</code> are development artefacts and are not needed to play.</li>
+</ul>
+<hr />
+<h2>Credits</h2>
+<p>Design, code and art: built as a single self-contained project with Freebuff. Type is the
+system UI stack; sound is Web Audio oscillators and noise. Inspired by the fixed-build-spot
+tower defence tradition (Kingdom Rush's radial build menu and clearly authored mounds,
+Defender's Quest's exact stat readouts, Bloons TD's readable lane pressure). No third-party
+art, audio, fonts or code are included.</p></template>
+</article>
+<article class="card" id="island-survival-roguelike" style="--accent:#3aa5b0" data-section="games">
+  <a class="cover" href="https://dev-gu.github.io/Island-Survival-Roguelike/" target="_blank" rel="noopener" aria-label="Play Island Survival">
+    <img src="assets/shots/island-survival-roguelike.webp" alt="Island Survival title screen" loading="lazy" width="1280" height="720">
+    <span class="cover-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Play</span></span>
+  </a>
+  <div class="card-body">
+    <div class="card-head">
+      <h3>Island Survival</h3>
+      <span class="lang">JavaScript</span>
+    </div>
+    <p class="tagline">One island. One raft. Every run reshuffles the shore, the storms and the things in the trees.</p>
+    <p class="blurb">A procedurally generated castaway roguelike: gather, craft, build and survive the night, then escape on a raft. Seeded islands and unlockable starting kits.</p>
+    <ul class="tags"><li>Survival</li><li>Crafting</li><li>Procedural</li></ul>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://dev-gu.github.io/Island-Survival-Roguelike/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play</a>
+      <button class="btn" type="button" data-readme="island-survival-roguelike"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>README</button>
+      <a class="btn btn--ghost" href="https://github.com/Dev-gu/Island-Survival-Roguelike" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a>
+    </div>
+    <p class="url">dev-gu.github.io/Island-Survival-Roguelike</p>
+  </div>
+  <template id="readme-island-survival-roguelike" data-title="Island Survival" data-play="https://dev-gu.github.io/Island-Survival-Roguelike/" data-play-label="Play" data-src="https://github.com/Dev-gu/Island-Survival-Roguelike"><h1>Island Survival Roguelike</h1>
+<p><em>This repository has no README yet, so this summary was written from the game itself.</em></p>
+<p><strong><a href="https://dev-gu.github.io/Island-Survival-Roguelike/" target="_blank" rel="noopener">Play Island Survival in your browser</a></strong></p>
+<p>One island. One raft. Every run reshuffles the shore, the storms and the things that come out of the trees.</p>
+<p>A procedurally generated island survival roguelike built with plain ES modules and HTML5 Canvas, with no build step. Gather resources, craft tools and weapons, build shelter and survive the night.</p>
+<h2>What's in it</h2>
+<ul>
+<li><strong>Seeded islands:</strong> every run generates a new island from a seed you can type in and share.</li>
+<li><strong>Survival vitals:</strong> health, hunger, thirst, stamina, warmth and wetness. Shelter stabilises temperature and rain carries the chill.</li>
+<li><strong>Day and night:</strong> a full clock with weather. Night brings waves of enemies out of the trees.</li>
+<li><strong>Crafting and building:</strong> 39 recipes, 19 weapons across tiers with ammo and repairs, and a build menu for shelter.</li>
+<li><strong>Perks and progression:</strong> 30 perks, plus Survivor Pearls that unlock starting kits (the Botanist, the Shipwright, the Berserker).</li>
+<li><strong>Escape:</strong> build the raft and leave.</li>
+</ul>
+<h2>Controls</h2>
+<ul>
+<li><strong>Move:</strong> WASD / arrow keys, hold to sprint</li>
+<li><strong>Attack / interact:</strong> mouse</li>
+<li><strong>Build menu:</strong> B</li>
+<li><strong>Mute:</strong> M</li>
+<li><strong>Pause:</strong> Esc</li>
+</ul>
+<h2>Run it locally</h2>
+<p>ES modules don't load from <code>file://</code>, so serve the folder:</p>
+<pre><code class="language-bash">python -m http.server 8000
+</code></pre></template>
+</article>
+  </div>
+</section>
+<section class="section" id="tools" aria-labelledby="h-tools">
+  <header class="section-head">
+    <span class="section-num">02</span>
+    <h2 id="h-tools">Tools</h2>
+    <p>Creative and technical tools that run right in the browser.</p>
+    <span class="section-count">1 project</span>
+  </header>
+  <div class="grid grid--tools">
+<article class="card card--wide" id="shatterbond" style="--accent:#8f7cf7" data-section="tools">
+  <a class="cover" href="https://dev-gu.github.io/Shatterbond/" target="_blank" rel="noopener" aria-label="Open Shatterbond">
+    <img src="assets/shots/shatterbond.webp" alt="Shatterbond title screen" loading="lazy" width="1280" height="720">
+    <span class="cover-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Open</span></span>
+  </a>
+  <div class="card-body">
+    <div class="card-head">
+      <h3>Shatterbond</h3>
+      <span class="lang">HTML / JS</span>
+    </div>
+    <p class="tagline">A 3D molecular ragdoll simulator and animation editor that runs in the browser.</p>
+    <p class="blurb">Bodies made of bonded particles bend, tear and shatter. A Blender-style editor with keyframes, cameras, depth of field, emitters, 24 demo scenes and video export.</p>
+    <ul class="tags"><li>Physics sandbox</li><li>3D editor</li><li>three.js</li></ul>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://dev-gu.github.io/Shatterbond/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Open</a>
+      <button class="btn" type="button" data-readme="shatterbond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>README</button>
+      <a class="btn btn--ghost" href="https://github.com/Dev-gu/Shatterbond" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a>
+    </div>
+    <p class="url">dev-gu.github.io/Shatterbond</p>
+  </div>
+  <template id="readme-shatterbond" data-title="Shatterbond" data-play="https://dev-gu.github.io/Shatterbond/" data-play-label="Open" data-src="https://github.com/Dev-gu/Shatterbond"><h1>Shatterbond</h1>
+<p>A 3D molecular ragdoll simulator that runs in the browser. Bodies are made of bonded particles that bend, tear and shatter when weapons, explosions and flying objects hit them. Blender-style editor with keyframes, cameras, depth of field, emitters and video export.</p>
+<p><strong>Play:</strong> https://dev-gu.github.io/Shatterbond/ (GitHub Pages, rebuilt from <code>index.html</code> on every push to main).</p>
+<h2>Source</h2>
+<ul>
+<li><code>source/src</code> app, physics engine (Web Worker), anatomy builder</li>
+<li><code>source/build.py</code> bundles everything into one HTML page (<code>python3 build.py</code>, needs <code>npm i</code> for three.js in the desktop build)</li>
+<li><code>source/desktop</code> Windows launcher (Go) that embeds the page and runs it offline</li>
+<li><code>source/test</code> Playwright and Node tests</li>
+</ul></template>
+</article>
+  </div>
+</section>
+<section class="section" id="apps" aria-labelledby="h-apps">
+  <header class="section-head">
+    <span class="section-num">03</span>
+    <h2 id="h-apps">Applications</h2>
+    <p>Desktop software you can download and install.</p>
+    <span class="section-count">2 projects</span>
+  </header>
+  <div class="grid grid--apps">
+<article class="card" id="spacemanage" style="--accent:#4c8dff" data-section="apps">
+  <a class="cover" href="https://github.com/Dev-gu/SpaceManage/releases/latest" target="_blank" rel="noopener" aria-label="Download SpaceManage">
+    <div class="cover-art"><span class="cover-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="7" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M8 36h48" stroke="currentColor" stroke-width="3.5"/><circle cx="46" cy="43" r="2.6" fill="currentColor"/><path d="M16 26h18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M16 26h9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".35"/></svg></span><span class="cover-name">SpaceManage</span></div>
+    <span class="cover-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download</span></span>
+  </a>
+  <div class="card-body">
+    <div class="card-head">
+      <h3>SpaceManage</h3>
+      <span class="lang">C#</span>
+    </div>
+    <p class="tagline">A Windows 11 style disk space cleaner.</p>
+    <p class="blurb">Scans for cache, temp and log files that Windows and your apps recreate, shows what each takes, and deletes only what you pick. Also finds your largest files.</p>
+    <ul class="tags"><li>Windows 10/11</li><li>Desktop app</li><li>.NET 8</li></ul>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://github.com/Dev-gu/SpaceManage/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
+      <button class="btn" type="button" data-readme="spacemanage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>README</button>
+      <a class="btn btn--ghost" href="https://github.com/Dev-gu/SpaceManage" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a>
+    </div>
+    <p class="url">github.com/Dev-gu/SpaceManage/releases/latest</p>
+  </div>
+  <template id="readme-spacemanage" data-title="SpaceManage" data-play="https://github.com/Dev-gu/SpaceManage/releases/latest" data-play-label="Download" data-src="https://github.com/Dev-gu/SpaceManage"><h1>SpaceManage</h1>
+<p>A Windows 11 style disk space cleaner. It scans your PC for cache, temp and log files that Windows and your apps
+recreate on their own, shows how much each one takes, and deletes only what you select, after you confirm.
+It can also search your drives for the largest files.</p>
+<h2>Download</h2>
+<p>Get <strong>SpaceManage-Setup.exe</strong> from the <a href="https://github.com/Dev-gu/SpaceManage/releases/latest" target="_blank" rel="noopener">latest release</a> and run it.
+It installs to Program Files, adds a Start menu shortcut (and optionally a desktop one), and can be removed from
+Settings &gt; Apps like any other app. If you'd rather not install anything, download the portable <code>SpaceManage.exe</code>
+from the same page instead.</p>
+<h2>Run it</h2>
+<p>Double-click <code>SpaceManage.exe</code>. No install and no .NET runtime are needed (it is a self-contained, single-file exe
+for 64-bit Windows 10 and 11). If you already have the .NET 8 Desktop Runtime, the much smaller
+<code>SpaceManage-small.exe</code> build (about 400 KB) works the same way.</p>
+<p>Because the setup and exe are not code-signed, Windows SmartScreen may say "Windows protected your PC" the first time.
+Click <strong>More info → Run anyway</strong>.</p>
+<h2>What it does</h2>
+<p><strong>Home</strong> shows each drive's free space and how much can be cleaned.</p>
+<p><strong>Cleanup</strong> lists every location it found, grouped as Windows, Web browsers, Apps and Developer caches, with sizes.
+Expand a row to see the exact folders (and open them in File Explorer). Tick what you want and press <strong>Clean up</strong>.
+A confirmation dialog lists everything and the total before anything is deleted.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>What's included</th>
+<th>Selected by default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>Your Temp folder and Windows\Temp (files untouched for 24 h), thumbnail cache, Windows Update downloads, Delivery Optimization files, INetCache, error reports</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>Recycle Bin, crash dump files, DirectX/GPU shader caches (games may stutter while they rebuild)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Web browsers</td>
+<td>Chrome, Edge, Brave, Vivaldi, Opera, Firefox caches (never passwords, cookies, history or bookmarks)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Apps</td>
+<td>Discord, Teams (classic), Slack, VS Code and Steam web caches</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Apps</td>
+<td>Adobe media cache</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Developer caches</td>
+<td>npm, Yarn, pip, NuGet HTTP, Cargo download and Go build caches</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only apps that are actually installed are listed.</p>
+<p><strong>Large files</strong> searches the drives you pick for files above a size you choose (50 MB to 5 GB) and shows the 500
+largest. You can filter, open the file's location, or tick files and move them to the <strong>Recycle Bin</strong>
+(restorable). Files that belong to Windows or installed apps (Windows, Program Files, ProgramData, pagefile,
+hiberfil, system files) are shown with a lock and cannot be deleted from here.</p>
+<h2>Safety rules</h2>
+<ul>
+<li>Nothing is deleted without the confirmation dialog, and "Cancel" is the default button.</li>
+<li>Only the known cache/temp folders above are touched. Documents, pictures, downloads and other personal files are never in scope.</li>
+<li>Temp folders only lose files that haven't been modified for 24 hours, so installers and apps that are running aren't disturbed.</li>
+<li>Files that are in use are skipped, not forced.</li>
+<li>Junctions and symbolic links are never followed, so cleaning can't escape a cache folder.</li>
+<li>A safety check refuses to clean any drive root, user profile, Windows, Program Files or similar top-level folder, even if a path resolves unexpectedly.</li>
+<li>The app starts without admin rights. <strong>Restart as administrator</strong> (bottom left) unlocks the system-wide locations (Windows\Temp, Windows Update, Delivery Optimization, system error reports, memory dumps).</li>
+</ul>
+<h2>Build from source</h2>
+<ol>
+<li>Install the .NET 8 SDK: <code>winget install Microsoft.DotNet.SDK.8</code></li>
+<li>In this folder run <code>powershell -ExecutionPolicy Bypass -File build.ps1</code>
+   (or <code>dotnet publish src\SpaceManage\SpaceManage.csproj -c Release -o publish</code>)</li>
+<li>The exe is at <code>publish\SpaceManage.exe</code>.</li>
+</ol>
+<p>To build the installer too, install <a href="https://nsis.sourceforge.io" target="_blank" rel="noopener">NSIS</a> and run
+<code>makensis -DVERSION=1.0.0 installer\SpaceManage.nsi</code> after publishing. GitHub Actions does all of this
+automatically: pushing a tag like <code>v1.0.1</code> builds the exe and setup and attaches them to a new release.</p>
+<p>For development, open <code>src\SpaceManage\SpaceManage.csproj</code> in Visual Studio 2022 or VS Code and press F5.</p>
+<h2>Project layout</h2>
+<pre><code>src/SpaceManage/
+  Core/          scanning and deleting (no UI): CleanupCatalog (what to clean), CleanupScanner,
+                 LargeFileScanner, SafetyGuard, FileWalker, RecycleBin, Win32 interop
+  ViewModels/    MVVM view models for Home, Cleanup, Large files and the confirm dialog
+  Views/         XAML pages
+  Themes/        Light/Dark colour tokens and the Fluent control styles
+installer/       NSIS script for SpaceManage-Setup.exe
+.github/         workflow that builds and publishes releases
+</code></pre>
+<p>The app follows the Windows light/dark setting and uses Mica on Windows 11 22H2 and later.
+To add a new cleanup location, add an entry in <code>Core/CleanupCatalog.cs</code>.</p>
+<h2>License</h2>
+<p>MIT</p></template>
+</article>
+<article class="card" id="terrarium-updates" style="--accent:#4fbf86" data-section="apps">
+  <a class="cover" href="https://github.com/Dev-gu/terrarium-updates/releases/latest" target="_blank" rel="noopener" aria-label="Download Terrarium">
+    <div class="cover-art"><span class="cover-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50C14 26 28 12 52 12c0 24-14 38-38 38z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 50 38 26" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M8 56h48" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".45"/></svg></span><span class="cover-name">Terrarium</span></div>
+    <span class="cover-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download</span></span>
+  </a>
+  <div class="card-body">
+    <div class="card-head">
+      <h3>Terrarium</h3>
+      <span class="lang">Releases</span>
+    </div>
+    <p class="tagline">Downloads and automatic updates for the Terrarium desktop app.</p>
+    <p class="blurb">The public release channel for Terrarium. Grab the latest build from Releases; the app keeps itself up to date from here. The source code is private.</p>
+    <ul class="tags"><li>Desktop app</li><li>Auto-updates</li></ul>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://github.com/Dev-gu/terrarium-updates/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
+      <button class="btn" type="button" data-readme="terrarium-updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>README</button>
+      <a class="btn btn--ghost" href="https://github.com/Dev-gu/terrarium-updates" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a>
+    </div>
+    <p class="url">github.com/Dev-gu/terrarium-updates/releases/latest</p>
+  </div>
+  <template id="readme-terrarium-updates" data-title="Terrarium" data-play="https://github.com/Dev-gu/terrarium-updates/releases/latest" data-play-label="Download" data-src="https://github.com/Dev-gu/terrarium-updates"><h1>Terrarium updates</h1>
+<p>Downloads and automatic updates for Terrarium. The source code is private and is not in this repository.</p></template>
+</article>
+  </div>
+</section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">Aiden<b>.</b></div>
+    <p>8 projects · 6 playable in the browser · source on <a href="https://github.com/Dev-gu" target="_blank" rel="noopener">github.com/Dev-gu</a></p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <div class="kicker">README.md</div>
+      <h2 id="drawer-title"></h2>
+    </div>
+    <div class="spacer"></div>
+    <a class="btn btn--primary" id="drawer-play" target="_blank" rel="noopener"></a>
+    <a class="btn btn--ghost hide-sm" id="drawer-src" target="_blank" rel="noopener">Source</a>
+    <button class="icon-btn" id="drawer-close" type="button" aria-label="Close README">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawer-body"><article class="md" id="drawer-md"></article></div>
+</aside>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const drawer = $('#drawer'), scrim = $('#scrim'), md = $('#drawer-md'), body = $('#drawer-body');
+  let lastFocus = null;
+
+  // Featured badge
+  document.querySelectorAll('.card--featured .card-body').forEach(b => {
+    const s = document.createElement('span'); s.className = 'badge'; s.textContent = 'Featured';
+    b.prepend(s);
+  });
+
+  function openReadme(slug, push = true) {
+    const t = document.getElementById('readme-' + slug);
+    if (!t) return;
+    lastFocus = document.activeElement;
+    md.innerHTML = t.innerHTML;
+    $('#drawer-title').textContent = t.dataset.title;
+    const play = $('#drawer-play');
+    play.href = t.dataset.play; play.textContent = t.dataset.playLabel;
+    $('#drawer-src').href = t.dataset.src;
+    drawer.style.setProperty('--accent', getComputedStyle(t.closest('.card')).getPropertyValue('--accent'));
+    play.style.background = drawer.style.getPropertyValue('--accent');
+    body.scrollTop = 0;
+    drawer.classList.add('open'); scrim.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lock');
+    $('#drawer-close').focus();
+    if (push) history.replaceState(null, '', '#readme/' + slug);
+  }
+  function closeReadme() {
+    if (!drawer.classList.contains('open')) return;
+    drawer.classList.remove('open'); scrim.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lock');
+    if (location.hash.startsWith('#readme/')) history.replaceState(null, '', location.pathname + location.search);
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-readme]');
+    if (b) { e.preventDefault(); openReadme(b.dataset.readme); }
+  });
+  scrim.addEventListener('click', closeReadme);
+  $('#drawer-close').addEventListener('click', closeReadme);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeReadme();
+    if (e.key === 'Tab' && drawer.classList.contains('open')) {
+      const f = drawer.querySelectorAll('a[href],button');
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  if (location.hash.startsWith('#readme/')) openReadme(location.hash.slice(8), false);
+
+  // Sticky bar border + active section
+  const top = $('#top');
+  const onScroll = () => top.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const links = [...document.querySelectorAll('.nav a')];
+  if ('IntersectionObserver' in window) {
+    const so = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('.section').forEach(s => so.observe(s));
+
+    const ro = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.card, .section-head').forEach(el => { el.classList.add('reveal'); ro.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
