@@ -1,61 +1,369 @@
 {
-  "owner": "Dev-gu",
-  "author": "Aiden",
-  "exclude": ["Dev-gu-site"],
-  "suggest_endpoint": "https://formsubmit.co/ajax/aidenaguair@gmail.com",
-  "sections": [
-    {"id": "claude", "kicker": "Games", "title": "Made with Claude", "layout": "spotlight",
-     "desc": "My flagship game, designed and built together with Claude."},
-    {"id": "freebuff", "kicker": "Games", "title": "Made with Freebuff", "layout": "grid",
-     "desc": "Four browser games built with Freebuff, the free AI coding agent. Hover a card to see it in action."},
-    {"id": "games", "kicker": "Games", "title": "More games", "layout": "grid",
-     "desc": "Other playable games from my GitHub."},
-    {"id": "tools", "kicker": "Tools", "title": "Tools", "layout": "wide",
-     "desc": "Creative and technical tools that run right in the browser."},
-    {"id": "apps", "kicker": "Software", "title": "Applications", "layout": "grid",
-     "desc": "Desktop software you can download and install."},
-    {"id": "other", "kicker": "More", "title": "Other projects", "layout": "grid",
-     "desc": "Everything else with a live link."}
-  ],
-  "projects": [
-    {"repo": "Last-Wick", "title": "Last Wick", "section": "claude",
-     "tagline": "A gothic, creepy-cute roguelike about a little wax candle carrying the last flame.",
-     "blurb": "You are a wax candle lit by Gloam's last gravekeeper, carrying the last flame down through eight haunted places to put out Queen Ninefold. Every sprite is drawn in code and every note of music is synthesized live.",
-     "stats": [["8", "chapters"], ["32", "creatures"], ["8", "bosses"], ["90", "lore pages"]],
-     "tags": ["Roguelike", "Campaign", "Gamepad"], "accent": "#f2a446"},
-
-    {"repo": "VESPERMOURN", "title": "VESPERMOURN", "section": "freebuff",
-     "tagline": "A dark-gothic arena roguelite. The city is dreaming; you are the only one awake.",
-     "blurb": "Descend twelve layers of a dream across 120 waves. Relics fire on their own, so all your focus goes into movement and dashes.",
-     "tags": ["Roguelite", "Arena", "Gamepad"], "accent": "#e0315c"},
-    {"repo": "CARAPACE", "title": "CARAPACE", "section": "freebuff",
-     "tagline": "A beetle knight. A hoard of crumbs. An entire ecosystem that wants both.",
-     "blurb": "Bug-themed arena survival across twenty waves. The Molt turns your shell into a risk window: break a layer, detonate, then play SOFT.",
-     "tags": ["Arena survival", "26 relics"], "accent": "#f4c24f"},
-    {"repo": "Hog-wall-Tower-defence", "title": "HOGWALL", "section": "freebuff",
-     "tagline": "Hold the Hollow: a sticker-art tower defence about very serious pigs.",
-     "blurb": "Twelve campaign levels across three regions, six pig towers with four tiers each, sixteen Bramblekin and an endless mode.",
-     "tags": ["Tower defence", "Campaign"], "accent": "#f29aa8"},
-    {"repo": "Island-Survival-Roguelike", "title": "Island Survival", "section": "freebuff",
-     "tagline": "One island. One raft. Every run reshuffles the shore, the storms and the things in the trees.",
-     "blurb": "A procedural castaway roguelike: gather, craft, build and survive the night, then escape on a raft.",
-     "tags": ["Survival", "Crafting"], "accent": "#3aa5b0",
-     "readme_fallback": "tools/readmes/Island-Survival-Roguelike.md"},
-
-    {"repo": "Shatterbond", "title": "Shatterbond", "section": "tools",
-     "tagline": "A 3D molecular ragdoll simulator and animation editor that runs in the browser.",
-     "blurb": "Bodies made of bonded particles bend, tear and shatter. A Blender-style editor with keyframes, cameras, depth of field, emitters, 24 demo scenes and video export.",
-     "tags": ["Physics sandbox", "3D editor", "three.js"], "accent": "#8f7cf7", "play_label": "Open"},
-
-    {"repo": "SpaceManage", "title": "SpaceManage", "section": "apps",
-     "tagline": "A Windows 11 style disk space cleaner.",
-     "blurb": "Finds the cache, temp and log files Windows and your apps recreate, shows what each takes, and deletes only what you pick.",
-     "tags": ["Windows 10/11", ".NET 8"], "accent": "#4c8dff",
-     "play": "https://github.com/Dev-gu/SpaceManage/releases/latest", "play_label": "Download", "icon": "disk"},
-    {"repo": "terrarium-updates", "title": "Terrarium", "section": "apps",
-     "tagline": "Downloads and automatic updates for the Terrarium desktop app.",
-     "blurb": "The public release channel for Terrarium. Grab the latest build from Releases; the app keeps itself up to date from here.",
-     "tags": ["Desktop app", "Auto-updates"], "accent": "#4fbf86", "lang": "Releases",
-     "play": "https://github.com/Dev-gu/terrarium-updates/releases/latest", "play_label": "Download", "icon": "leaf"}
+ "owner": "Dev-gu",
+ "author": "Aiden",
+ "exclude": [
+  "Dev-gu-site"
+ ],
+ "intro": "I'm Aiden. I make games, GTA VI mods and Blender tools, mostly at hours when I should be asleep.",
+ "about": {
+  "title": "I should be asleep",
+  "text": [
+   "I'm Aiden, Dev-gu on GitHub. I make the stuff I want to exist: a candle fighting its way through a dead city, a mod that lets you swing a helicopter by its tail, a set of Backrooms you can actually get lost in.",
+   "Most of it comes out of long nights. I sit down to fix one small thing, and then it's 3 am, the small thing is a whole new feature, and I'm telling myself one more build and then bed. It is never one more build.",
+   "A Riptide update went out at 1:30 on Christmas morning. Liminal got one at 1:17 on New Year's Day. I regret nothing.",
+   "I build with AI agents like Claude and Freebuff. I bring the ideas, play the builds, and keep sending them back until they feel right. Then I put them here so you can play them too."
   ]
+ },
+ "commit_names": [
+  "Dev-gu",
+  "Aden"
+ ],
+ "types": [
+  {
+   "id": "games",
+   "title": "Games",
+   "desc": "Click play. Most of them run right in the browser.",
+   "topics": [
+    "game",
+    "games",
+    "browser-game",
+    "roguelike",
+    "webgame"
+   ],
+   "match": "\\b(game|roguelike|roguelite|platformer|tower defen[cs]e|shooter|arcade|rpg)\\b"
+  },
+  {
+   "id": "mods",
+   "title": "Mods",
+   "desc": "Things games were never supposed to let you do. Story mode only.",
+   "topics": [
+    "mod",
+    "mods",
+    "modding",
+    "mod-menu",
+    "gta6",
+    "gtavi"
+   ],
+   "match": "\\b(mods?|mod menu|modding|trainer)\\b",
+   "paths": "(^|/)\\.portwatch$"
+  },
+  {
+   "id": "addons",
+   "title": "Add-ons",
+   "desc": "Plug-ins for the programs I use every day.",
+   "topics": [
+    "addon",
+    "add-on",
+    "plugin",
+    "extension",
+    "blender-addon",
+    "blender"
+   ],
+   "match": "\\b(add-?ons?|plug-?ins?|extension|for blender)\\b",
+   "paths": "(^|/)(blender_manifest\\.toml|manifest\\.json)$"
+  },
+  {
+   "id": "tools",
+   "title": "Tools",
+   "desc": "For making things, breaking things and seeing how they move.",
+   "topics": [
+    "tool",
+    "tools",
+    "editor",
+    "simulator",
+    "generator",
+    "utility",
+    "cli"
+   ],
+   "match": "\\b(tools?|editor|simulator|generator|converter|visuali[sz]er|calculator|sandbox|utility)\\b"
+  },
+  {
+   "id": "apps",
+   "title": "Apps",
+   "desc": "Desktop software. Download it, run it, done.",
+   "topics": [
+    "app",
+    "desktop",
+    "desktop-app",
+    "windows",
+    "macos"
+   ],
+   "match": "\\b(apps?|installer|desktop|windows|macos|cleaner)\\b",
+   "paths": "(^|/)(installer/|.*\\.(axaml|nsi)$)"
+  },
+  {
+   "id": "frameworks",
+   "title": "Frameworks",
+   "desc": "The parts behind the projects, opened up so you can build your own.",
+   "topics": [
+    "framework",
+    "sdk",
+    "library",
+    "starter",
+    "template",
+    "boilerplate"
+   ],
+   "match": "\\b(framework|sdk|library|starter|boilerplate|toolkit)\\b"
+  },
+  {
+   "id": "websites",
+   "title": "Websites",
+   "desc": "Pages on the internet, made by hand and by robot.",
+   "topics": [
+    "website",
+    "webpage",
+    "landing-page",
+    "portfolio"
+   ],
+   "match": "\\b(website|web page|landing page|portfolio)\\b"
+  },
+  {
+   "id": "more",
+   "title": "Everything else",
+   "desc": "Doesn't fit in a box yet."
+  }
+ ],
+ "stacks": [
+  {
+   "name": "JavaScript",
+   "ext": [
+    "js",
+    "mjs",
+    "ts",
+    "jsx",
+    "tsx"
+   ]
+  },
+  {
+   "name": "C++",
+   "ext": [
+    "cpp",
+    "cc",
+    "h",
+    "hpp",
+    "inc"
+   ]
+  },
+  {
+   "name": "C#",
+   "ext": [
+    "cs"
+   ]
+  },
+  {
+   "name": "Python",
+   "ext": [
+    "py"
+   ]
+  },
+  {
+   "name": "Go",
+   "ext": [
+    "go"
+   ]
+  },
+  {
+   "name": "Rust",
+   "ext": [
+    "rs"
+   ]
+  },
+  {
+   "name": "Lua",
+   "ext": [
+    "lua"
+   ]
+  },
+  {
+   "name": "Java",
+   "ext": [
+    "java",
+    "kt"
+   ]
+  },
+  {
+   "name": "GLSL",
+   "ext": [
+    "glsl",
+    "frag",
+    "vert"
+   ]
+  },
+  {
+   "name": "WebGPU",
+   "paths": "\\.wgsl$",
+   "match": "\\bwebgpu\\b"
+  },
+  {
+   "name": "three.js",
+   "match": "\\bthree\\.js\\b"
+  },
+  {
+   "name": "WebXR",
+   "match": "\\bwebxr\\b",
+   "paths": "(^|/)[^/]*webxr[^/]*$"
+  },
+  {
+   "name": "Blender",
+   "paths": "(^|/)blender_manifest\\.toml$",
+   "match": "\\b(blender add-?on|for blender|in blender)\\b"
+  },
+  {
+   "name": "ViceHook",
+   "match": "\\bvicehook\\b"
+  },
+  {
+   "name": ".NET",
+   "paths": "\\.(csproj|sln)$"
+  },
+  {
+   "name": "Node.js",
+   "match": "\\bnode\\.js\\b"
+  },
+  {
+   "name": "Unity",
+   "paths": "(^|/)ProjectSettings/ProjectVersion\\.txt$"
+  },
+  {
+   "name": "Godot",
+   "paths": "(^|/)project\\.godot$"
+  },
+  {
+   "name": "React",
+   "match": "\\breact\\b"
+  }
+ ],
+ "projects": [
+  {
+   "repo": "Last-Wick",
+   "title": "Last Wick",
+   "tagline": "A gothic, creepy-cute roguelike about a little wax candle carrying the last flame.",
+   "blurb": "You are a wax candle lit by Gloam's last gravekeeper, carrying the last flame down through eight haunted places to put out Queen Ninefold. Every sprite is drawn in code and every note of music is synthesized live.",
+   "stats": [
+    [
+     "8",
+     "chapters"
+    ],
+    [
+     "32",
+     "creatures"
+    ],
+    [
+     "8",
+     "bosses"
+    ],
+    [
+     "90",
+     "lore pages"
+    ]
+   ],
+   "accent": "#f2a446",
+   "made_with": "Claude"
+  },
+  {
+   "repo": "Liminal",
+   "title": "Liminal",
+   "tagline": "Endless Backrooms, path traced in your browser. It remembers rooms, and gets them a little more wrong each time.",
+   "blurb": "Renderer, levels, sound, textures and 200+ Blender models, all from scratch. Needs a browser with WebGPU and a good graphics card.",
+   "accent": "#d9c56a",
+   "links": [
+    [
+     "Blender add-on",
+     "https://github.com/Dev-gu/Liminal/raw/main/download/liminal-blender.zip"
+    ]
+   ]
+  },
+  {
+   "repo": "Riptide",
+   "tagline": "An all-in-one story-mode mod menu for GTA VI. Fly, lift cars, swing helicopters, shoot lasers out of your eyes.",
+   "blurb": "Spawner, map builder, superpowers, teleports, outfits and world effects behind one key. Works on VODKA, Vodka Continued, LARP and darner. Built on Kerosene by ACDevkit.",
+   "accent": "#ff5fc8",
+   "cover": [
+    "docs/portwatch/banner.jpg",
+    "docs/screenshots/air-swing-car.jpg"
+   ],
+   "links": [
+    [
+     "Discord",
+     "https://discord.gg/UdTrCn8K4A"
+    ]
+   ]
+  },
+  {
+   "repo": "Riptide-Framework",
+   "tagline": "Everything behind Riptide, for people who want to make their own mods.",
+   "blurb": "The animation app, documented game functions, research notes, full source and a starter mod you can copy.",
+   "accent": "#5fc4c9",
+   "play": "https://github.com/Dev-gu/Riptide-Framework/raw/main/download/Riptide%20Motion.exe",
+   "play_label": "Get Riptide Motion"
+  },
+  {
+   "repo": "blender-render-viewer",
+   "title": "Render Viewer",
+   "tagline": "Watch a Blender animation while it renders, docked right beside the render window.",
+   "blurb": "Plays every finished frame as video with sound, and tells you how long is left.",
+   "accent": "#f0924a"
+  },
+  {
+   "repo": "Shatterbond",
+   "title": "Shatterbond",
+   "tagline": "A 3D molecular ragdoll simulator and animation editor that runs in the browser.",
+   "blurb": "Bodies made of bonded particles bend, tear and shatter. A Blender-style editor with keyframes, cameras, depth of field, emitters, 24 demo scenes and video export.",
+   "accent": "#8f7cf7",
+   "play_label": "Open",
+   "made_with": "Claude"
+  },
+  {
+   "repo": "SpaceManage",
+   "title": "SpaceManage",
+   "tagline": "A Windows 11 style disk space cleaner.",
+   "blurb": "Finds the cache, temp and log files your system and apps recreate, shows what each takes, and deletes only what you pick. Windows and Mac.",
+   "accent": "#4c8dff",
+   "play": "https://github.com/Dev-gu/SpaceManage/releases/latest",
+   "play_label": "Download"
+  },
+  {
+   "repo": "VESPERMOURN",
+   "title": "VESPERMOURN",
+   "tagline": "A dark-gothic arena roguelite. The city is dreaming; you are the only one awake.",
+   "blurb": "Descend twelve layers of a dream across 120 waves. Relics fire on their own, so all your focus goes into movement and dashes.",
+   "accent": "#e0315c",
+   "made_with": "Freebuff"
+  },
+  {
+   "repo": "CARAPACE",
+   "title": "CARAPACE",
+   "tagline": "A beetle knight. A hoard of crumbs. An entire ecosystem that wants both.",
+   "blurb": "Bug-themed arena survival across twenty waves. The Molt turns your shell into a risk window: break a layer, detonate, then play SOFT.",
+   "accent": "#f4c24f",
+   "made_with": "Freebuff"
+  },
+  {
+   "repo": "Hog-wall-Tower-defence",
+   "title": "HOGWALL",
+   "tagline": "Hold the Hollow: a sticker-art tower defence about very serious pigs.",
+   "blurb": "Twelve campaign levels across three regions, six pig towers with four tiers each, sixteen Bramblekin and an endless mode.",
+   "accent": "#f29aa8",
+   "made_with": "Freebuff"
+  },
+  {
+   "repo": "Island-Survival-Roguelike",
+   "title": "Island Survival",
+   "tagline": "One island. One raft. Every run reshuffles the shore, the storms and the things in the trees.",
+   "blurb": "A procedural castaway roguelike: gather, craft, build and survive the night, then escape on a raft.",
+   "accent": "#3aa5b0",
+   "readme_fallback": "tools/readmes/Island-Survival-Roguelike.md",
+   "made_with": "Freebuff"
+  },
+  {
+   "repo": "terrarium-updates",
+   "title": "Terrarium",
+   "tagline": "Downloads and automatic updates for the Terrarium desktop app.",
+   "blurb": "The public release channel for Terrarium. Grab the latest build from Releases; the app keeps itself up to date from here.",
+   "accent": "#4fbf86",
+   "play": "https://github.com/Dev-gu/terrarium-updates/releases/latest",
+   "play_label": "Download",
+   "type": "apps"
+  }
+ ]
 }
