@@ -50,6 +50,11 @@ a{color:inherit;text-underline-offset:3px}
 .say h1{font-size:clamp(68px,13.2vw,208px);line-height:.95;letter-spacing:-.02em;margin-left:-.04em}
 .say p{max-width:31ch;margin:22px 0 26px;font-size:clamp(18px,1.6vw,23px);line-height:1.4}
 .say .now-on{font-size:15px;margin:18px 0 0;color:var(--soft)}
+.say .live{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin:22px 0 0;max-width:none}
+.live i{flex:none;width:11px;height:11px;border-radius:50%;background:#8ea0d6}
+.live.on i{background:#7df0a8;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #7df0a899}80%,100%{box-shadow:0 0 0 10px #7df0a800}}
+.live+.now-on{margin-top:6px}
 .table{position:absolute;inset:auto 0 0;height:84px;background:#080f28;border-top:5px solid #24397a;z-index:-1}
 .desk{position:absolute;right:max(1vw,calc(50vw - 700px));bottom:26px;width:min(53vw,800px);height:auto;overflow:visible}
 .desk image{transition:opacity .6s}
@@ -131,6 +136,11 @@ a{color:inherit;text-underline-offset:3px}
 .two-up li span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .two-up i{height:18px}
 .two-up i b{display:block;height:100%;background:#ffb08f;border-radius:0 3px 3px 0}
+.hours{margin-top:48px}
+.hours h3{font-size:22px}
+.hours .bars{height:150px;gap:clamp(3px,.7vw,10px)}
+.hours .bars i:last-child{background:#7df0a8}
+.ends{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
 .small{font-size:15px;color:#e4d8ee;max-width:80ch}
 
 /* dawn */
@@ -208,10 +218,11 @@ dialog::backdrop{background:#050a1cb8}
       <a class="btn main" href="https://dev-gu.github.io/Last-Wick/" target="_blank" rel="noopener">Play Last Wick</a>
       <a class="btn" href="#work">See everything</a>
     </div>
-    <p class="now-on">Working on <a href="#zero-browser">Zero Browser</a></p>
+    <p class="live" id="live" hidden><i></i><span></span></p>
+    <p class="now-on">Latest project: <a href="#interloper">Interloper</a></p>
   </div>
   <div class="table"></div>
-  <svg class="desk" viewBox="0 0 800 560" role="img" aria-label="A desk at night. The clock shows 5:48 am, the time of the last commit.">
+  <svg class="desk" viewBox="0 0 800 560" role="img" aria-label="A desk at night. The clock shows 5:57 am, the time of the last commit.">
     <defs>
       <clipPath id="scr"><rect x="162" y="60" width="500" height="281" rx="4"/></clipPath>
       <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient>
@@ -250,7 +261,7 @@ dialog::backdrop{background:#050a1cb8}
     <rect x="650" y="430" width="142" height="78" rx="12" fill="#1a2a5c"/><path d="M662 430h118a12 12 0 0 1 12 12v4H650v-4a12 12 0 0 1 12-12z" fill="#35509c"/>
     <path d="M668 508h18l-5 9h-8zM756 508h18l-5 9h-8z" fill="#121f48"/>
     <rect x="660" y="452" width="122" height="46" rx="5" fill="#160a18"/>
-    <text x="721" y="486" text-anchor="middle" fill="#ff8f70" style="font:30px var(--big)">5:48</text>
+    <text x="721" y="486" text-anchor="middle" fill="#ff8f70" style="font:30px var(--big)">5:57</text>
     <!-- empty can -->
     <path d="M602 446q0-6 6-8h22q6 2 6 8v54q0 6-6 8h-22q-6-2-6-8z" fill="#7fb0ff"/><path d="M624 438h6q6 2 6 8v54q0 6-6 8h-6z" fill="#4d79cf"/><path d="m622 452-12 22h8l-4 20 14-26h-8l6-16z" fill="#0a1230"/><ellipse cx="619" cy="438" rx="14" ry="3.5" fill="#d6def8"/>
   </svg>
@@ -1346,7 +1357,7 @@ endorsed by Rockstar Games or Take-Two. No game code, data or assets are include
     <p class="tag">Blender add-on: cut people out of ordinary video without a green screen and stand them in your own 3D scene</p>
     <p>Film somebody in a living room. Interloper cuts them out, works out how far away every part of them is, and puts them into whatever scene you have open. They are lit by your lamps, throw a shadow on…</p>
     
-    <p class="facts"><span data-updated="2027-01-01T10:48:12Z">Updated Jan 1, 2027</span></p>
+    <p class="facts"><span data-updated="2027-01-01T10:57:28Z">Updated Jan 1, 2027</span></p>
     <div class="btns"><a class="btn main" href="https://github.com/Dev-gu/Interloper" target="_blank" rel="noopener">View code<span class="sr"> Interloper</span></a><button class="btn" type="button" data-readme="interloper">Read more</button></div>
   </div>
   <template id="readme-interloper" data-title="Interloper" data-src="https://github.com/Dev-gu/Interloper"><h1 id="md-interloper-interloper">Interloper</h1>
@@ -1396,14 +1407,14 @@ endorsed by Rockstar Games or Take-Two. No game code, data or assets are include
 <h2 id="md-interloper-start">Start</h2>
 <ol>
 <li>Download <code>interloper.zip</code> from the <a href="https://github.com/Dev-gu/Interloper/releases/latest" target="_blank" rel="noopener">latest release</a> and drag it into Blender.</li>
-<li>In the 3D view press <strong>N</strong>, open the tab <strong>Interloper</strong>, and press <strong>Get AI files</strong> once (8.7 GB). If you have Liminal, its files are used and nothing is fetched twice.</li>
+<li>In the 3D view press <strong>N</strong>, open the tab <strong>Interloper</strong>, and press <strong>Get AI files</strong> once (8.7 GB). If you have Liminal, its files are used and only what is missing is added to them.</li>
 <li>Put the 3D cursor on the floor of your scene where the camera shall stand.</li>
 <li>Press <strong>Import and cut people out</strong> and pick your video.</li>
 <li>Press <strong>Render video</strong>.</li>
 </ol>
 <p>The <a href="https://github.com/Dev-gu/Interloper/blob/HEAD/GUIDE.md" target="_blank" rel="noopener">guide</a> explains every button. The <a href="https://github.com/Dev-gu/Interloper/blob/HEAD/papers/README.md" target="_blank" rel="noopener">papers</a> explain how it works, with the mathematics and an honest list of what goes wrong.</p>
 <h2 id="md-interloper-not-for-commercial-use-because-of-the-models">Not for commercial use, because of the models</h2>
-<p>The code is free under the <strong>GPL 3 or later</strong>. But three of the models it fetches, MatAnyone 2, SAM2Matting and Depth Anything V2 Large, may only be used <strong>non-commercially</strong>. So may what you cut out with them. Names, links and terms are in <a href="https://github.com/Dev-gu/Interloper/blob/HEAD/THIRD_PARTY.md" target="_blank" rel="noopener">THIRD_PARTY</a>.</p>
+<p>The code is free under the <strong>GPL 3 or later</strong>. But two of the models it fetches, MatAnyone 2 and SAM2Matting, may only be used <strong>non-commercially</strong>. So may what you cut out with them. Names, links and terms are in <a href="https://github.com/Dev-gu/Interloper/blob/HEAD/THIRD_PARTY.md" target="_blank" rel="noopener">THIRD_PARTY</a>.</p>
 <p>Only cut out people who are fine with it.</p>
 <h2 id="md-interloper-for-developers">For developers</h2>
 <pre><code>addon/interloper/      the add-on; ai/ runs outside of Blender
@@ -1761,22 +1772,23 @@ newer Chromium engine (a different <code>chrome</code> major version) has to be 
 
 
 <section class="band tokens" id="tokens"><div class="in">
-  <p class="huge">6.1 billion</p>
+  <p class="huge" data-u="short">6.1 billion</p>
   <h2>Claude tokens burned</h2>
-  <p class="note">98% of that is Claude re-reading what it already knew. The part it actually wrote is 23.1 million tokens, over 107 sessions on 48 different days.</p>
-  <div class="two-up"><div><h3>By month</h3><ul><li><span>October</span><i><b style="width:19.3%"></b></i><span>689.1 million</span></li><li><span>November</span><i><b style="width:50.8%"></b></i><span>1.8 billion</span></li><li><span>December</span><i><b style="width:100.0%"></b></i><span>3.6 billion</span></li><li><span>January</span><i><b style="width:1.1%"></b></i><span>39.9 million</span></li></ul></div><div><h3>By model</h3><ul><li><span>Opus 5.5</span><i><b style="width:100.0%"></b></i><span>4.4 billion</span></li><li><span>Opus 5.6</span><i><b style="width:36.4%"></b></i><span>1.6 billion</span></li><li><span>Fable 5.2</span><i><b style="width:3.3%"></b></i><span>145.1 million</span></li><li><span>Haiku 5.5</span><i><b style="width:0.6%"></b></i><span>4.8 million</span></li></ul></div></div>
-  <p class="small">6,115,996,254 tokens from Oct 19, 2026 to Jan 1, 2027. Claude Code on my PC, from the logs that are still there. Chats and cloud sessions aren&#x27;t in it, so the real number is higher.</p>
+  <p class="note"><b><span data-u="exact">6,115,996,254</span> to be exact.</b> <span data-u="reread">98</span>% of that is Claude re-reading the conversation, which it does at every step. The part it actually wrote is <span data-u="wrote">23.1 million</span> tokens, over <span data-u="sessions">107</span> sessions on <span data-u="days">48</span> different days.</p>
+  <div class="hours" id="hours" hidden><h3></h3><div class="bars"></div><div class="ends"><span></span><span></span></div></div>
+  <div class="two-up"><div><h3>By month</h3><ul data-u="months"><li><span>October</span><i><b style="width:19.3%"></b></i><span>689.1 million</span></li><li><span>November</span><i><b style="width:50.8%"></b></i><span>1.8 billion</span></li><li><span>December</span><i><b style="width:100.0%"></b></i><span>3.6 billion</span></li><li><span>January</span><i><b style="width:1.1%"></b></i><span>39.9 million</span></li></ul></div><div><h3>By model</h3><ul data-u="models"><li><span>Opus 5.5</span><i><b style="width:100.0%"></b></i><span>4.4 billion</span></li><li><span>Opus 5.6</span><i><b style="width:36.4%"></b></i><span>1.6 billion</span></li><li><span>Fable 5.2</span><i><b style="width:3.3%"></b></i><span>145.1 million</span></li><li><span>Haiku 5.5</span><i><b style="width:0.6%"></b></i><span>4.8 million</span></li></ul></div></div>
+  <p class="small">Counted from Oct 19, 2026 to <span data-u="asof">Jan 1, 2027</span>. From Claude Code on my PC. Chats and cloud sessions aren&#x27;t in it, so the real number is higher.</p>
 </div></section>
 
 <section class="band about" id="about"><div class="in">
   <header><h2>I should be asleep</h2><p class="lead">Instead, here&#x27;s my resume.</p></header>
-  <div class="words"><p>I&#x27;m Aiden, Dev-gu on GitHub. I make the stuff I want to exist: games, GTA VI mods, Blender add-ons and the odd Windows app. I come up with the idea, direct AI agents like Claude and Freebuff to build it, play the result, and send it back until it feels right.</p><p>Most of it comes out of long nights. I sit down to fix one small thing, and then it&#x27;s 3 am, the small thing is a whole new feature, and I&#x27;m telling myself one more build and then bed. It is never one more build.</p><p>A Riptide update went out at 1:30 on Christmas morning. Liminal got one at 1:17 on New Year&#x27;s Day. I regret nothing.</p></div>
+  <div class="words"><p>I&#x27;m Aiden, Dev-gu on GitHub. I make the stuff I want to exist: games, Blender add-ons and the odd Windows app. I come up with the idea, direct AI agents like Claude and Freebuff to build it, play the result, and send it back until it feels right.</p><p>Most of it comes out of long nights. I sit down to fix one small thing, and then it&#x27;s 3 am, the small thing is a whole new feature, and I&#x27;m telling myself one more build and then bed. It is never one more build.</p><p>Liminal got an update at 1:17 am on New Year&#x27;s Day. Interloper 1.0 came out at 5:40 the same morning. I regret nothing.</p></div>
   <figure class="chart">
-  <figcaption><b>My busiest hour is 1 am</b>43 of my last 114 commits landed between 10 pm and 5 am.</figcaption>
-  <div class="bars" role="img" aria-label="Commits by hour of the day, busiest at 1 am"><i class="" style="height:55%" title="12 pm: 6"></i><i class="" style="height:55%" title="1 pm: 6"></i><i class="" style="height:45%" title="2 pm: 5"></i><i class="" style="height:91%" title="3 pm: 10"></i><i class="" style="height:18%" title="4 pm: 2"></i><i class="" style="height:55%" title="5 pm: 6"></i><i class="" style="height:55%" title="6 pm: 6"></i><i class="" style="height:45%" title="7 pm: 5"></i><i class="" style="height:82%" title="8 pm: 9"></i><i class="" style="height:36%" title="9 pm: 4"></i><i class="late" style="height:82%" title="10 pm: 9"></i><i class="late" style="height:64%" title="11 pm: 7"></i><i class="late" style="height:73%" title="12 am: 8"></i><i class="late" style="height:100%" title="1 am: 11"></i><i class="late" style="height:64%" title="2 am: 7"></i><i class="late" style="height:2%" title="3 am: 0"></i><i class="late" style="height:9%" title="4 am: 1"></i><i class="" style="height:55%" title="5 am: 6"></i><i class="" style="height:27%" title="6 am: 3"></i><i class="" style="height:9%" title="7 am: 1"></i><i class="" style="height:2%" title="8 am: 0"></i><i class="" style="height:9%" title="9 am: 1"></i><i class="" style="height:9%" title="10 am: 1"></i><i class="" style="height:2%" title="11 am: 0"></i></div>
+  <figcaption><b>My busiest hour is 1 am</b>43 of my last 115 commits landed between 10 pm and 5 am.</figcaption>
+  <div class="bars" role="img" aria-label="Commits by hour of the day, busiest at 1 am"><i class="" style="height:55%" title="12 pm: 6"></i><i class="" style="height:55%" title="1 pm: 6"></i><i class="" style="height:45%" title="2 pm: 5"></i><i class="" style="height:91%" title="3 pm: 10"></i><i class="" style="height:18%" title="4 pm: 2"></i><i class="" style="height:55%" title="5 pm: 6"></i><i class="" style="height:55%" title="6 pm: 6"></i><i class="" style="height:45%" title="7 pm: 5"></i><i class="" style="height:82%" title="8 pm: 9"></i><i class="" style="height:36%" title="9 pm: 4"></i><i class="late" style="height:82%" title="10 pm: 9"></i><i class="late" style="height:64%" title="11 pm: 7"></i><i class="late" style="height:73%" title="12 am: 8"></i><i class="late" style="height:100%" title="1 am: 11"></i><i class="late" style="height:64%" title="2 am: 7"></i><i class="late" style="height:2%" title="3 am: 0"></i><i class="late" style="height:9%" title="4 am: 1"></i><i class="" style="height:64%" title="5 am: 7"></i><i class="" style="height:27%" title="6 am: 3"></i><i class="" style="height:9%" title="7 am: 1"></i><i class="" style="height:2%" title="8 am: 0"></i><i class="" style="height:9%" title="9 am: 1"></i><i class="" style="height:9%" title="10 am: 1"></i><i class="" style="height:2%" title="11 am: 0"></i></div>
   <div class="axis" aria-hidden="true"><span>noon</span><span>6 pm</span><span>midnight</span><span>6 am</span></div>
 </figure>
-  <div class="resume"><h3>What I&#x27;m good at</h3><ul class="skills"><li><h4>Shipping, a lot</h4><p>44 versions of Riptide in 18 days. 19 versions of Liminal in 4. Sleep was not in the release notes.</p></li><li><h4>Directing AI agents</h4><p>6.1 billion Claude tokens so far. I know what to ask for, when it&#x27;s wrong, and how to say &quot;no, again&quot; politely.</p></li><li><h4>Making powers feel good</h4><p>Flight up to 2,000 mph, a sonic boom, and planes you can grab out of the sky. It has to feel right, not just work.</p></li><li><h4>Building worlds</h4><p>Endless Backrooms with 40 kinds of places, and a drowned city with 32 creatures, 8 bosses and 90 pages of lore.</p></li><li><h4>Blender and video</h4><p>Add-ons that cut people out of a video without a green screen, light them, and give them a real shadow.</p></li><li><h4>Not picking a lane</h4><p>C++, C#, Python and JavaScript projects, in games, mods, 3D and desktop apps. I contain multitudes. And tabs.</p></li></ul><h3>Experience</h3><ul class="jobs"><li><div><h4>Landlord of the Backrooms</h4><p><a href="#liminal">Liminal</a>, Dec 2026 to now</p></div><p>Runs an infinite property with zero tenants and terrible lighting. Path traced, though.</p></li><li><div><h4>Head of Swinging Helicopters</h4><p><a href="#riptide">Riptide</a>, Dec 2026 to now</p></div><p>Leads superpowers, laser eyes and vehicle throwing for an all-in-one GTA VI mod menu.</p></li><li><div><h4>Personal manager to a candle</h4><p><a href="#last-wick">Last Wick</a>, Dec 2026 to now</p></div><p>Took a small wax client through 8 chapters. Client is still lit.</p></li><li><div><h4>Ragdoll stress tester</h4><p><a href="#shatterbond">Shatterbond</a>, Nov 2026</p></div><p>Built a 3D simulator where bodies bend, tear and shatter. For science.</p></li><li><div><h4>Night janitor</h4><p><a href="#spacemanage">SpaceManage</a>, Nov 2026 to now</p></div><p>Cleans junk files off Windows and Mac. Asks before throwing anything out.</p></li></ul><dl><div><dt>Office hours</dt><dd>Peak at 1 am</dd></div><div><dt>Weakness</dt><dd>One more build</dd></div><div><dt>Strength</dt><dd>Also one more build</dd></div><div><dt>References</dt><dd>The candle. The helicopters declined to comment.</dd></div></dl></div>
+  <div class="resume"><h3>What I&#x27;m good at</h3><ul class="skills"><li><h4>Worlds with a mood</h4><p><a href="#last-wick">Last Wick</a> is a gothic roguelike about a wax candle, with 8 chapters, 32 creatures and 90 pages of lore. Every sprite is drawn in code and every note is synthesized live.</p></li><li><h4>Graphics that shouldn&#x27;t fit in a tab</h4><p><a href="#liminal">Liminal</a> draws endless Backrooms with its own path tracer, right in the browser. Real mirrors, upside-down rooms, and holes that open somewhere very far away.</p></li><li><h4>Physics you can poke</h4><p><a href="#shatterbond">Shatterbond</a> builds bodies out of bonded particles that bend, tear and shatter, then hands you a full 3D editor with keyframes, cameras and 24 demo scenes.</p></li><li><h4>Movie tricks</h4><p><a href="#interloper">Interloper</a> cuts people out of ordinary video without a green screen and stands them in your 3D scene, lit by your lamps and throwing real shadows.</p></li><li><h4>Useful stuff too</h4><p><a href="#blender-render-viewer">Render Viewer</a> plays a Blender animation while it&#x27;s still rendering. <a href="#spacemanage">SpaceManage</a> finds the junk on your disk and asks before it deletes anything.</p></li><li><h4>Directing AI agents</h4><p>6.1 billion Claude tokens so far. I know what to ask for, when it&#x27;s wrong, and how to say &quot;no, again&quot; politely.</p></li></ul><h3>Experience</h3><ul class="jobs"><li><div><h4>Landlord of the Backrooms</h4><p><a href="#liminal">Liminal</a>, Dec 2026 to now</p></div><p>Runs an infinite property with zero tenants and terrible lighting. Path traced, though.</p></li><li><div><h4>Relocation agent</h4><p><a href="#interloper">Interloper</a>, Jan 2027 to now</p></div><p>Moves people out of their living rooms and into other worlds. No green screen, no paperwork.</p></li><li><div><h4>Personal manager to a candle</h4><p><a href="#last-wick">Last Wick</a>, Dec 2026 to now</p></div><p>Took a small wax client through 8 chapters. Client is still lit.</p></li><li><div><h4>Ragdoll stress tester</h4><p><a href="#shatterbond">Shatterbond</a>, Nov 2026</p></div><p>Built a 3D simulator where bodies bend, tear and shatter. For science.</p></li><li><div><h4>Night janitor</h4><p><a href="#spacemanage">SpaceManage</a>, Nov 2026 to now</p></div><p>Cleans junk files off Windows and Mac. Asks before throwing anything out.</p></li></ul><dl><div><dt>Office hours</dt><dd>Peak at 1 am</dd></div><div><dt>Weakness</dt><dd>One more build</dd></div><div><dt>Strength</dt><dd>Also one more build</dd></div><div><dt>References</dt><dd>All asleep. Try again after noon.</dd></div></dl></div>
 </div></section>
 </main>
 
@@ -1788,7 +1800,7 @@ newer Chromium engine (a different <code>chrome</code> major version) has to be 
   <div class="in">
     <h2>Well, it's morning</h2>
     <p>That's everything so far. New projects show up here on their own.</p>
-    <a class="btn" href="https://github.com/Dev-gu" target="_blank" rel="noopener">Follow on GitHub</a>
+    <a class="btn" href="https://github.com/Dev-gu" target="_blank" rel="noopener">Follow on GitHub</a> 
   </div>
   <div class="fine"><div class="in" style="padding:0">Aiden, rebuilt Jan 1, 2027</div></div>
 </footer>
@@ -1800,7 +1812,7 @@ newer Chromium engine (a different <code>chrome</code> major version) has to be 
 
 <script>
 {
-const DATA = {"owner": "Dev-gu", "known": ["blender-render-viewer", "Dev-gu-site", "Interloper", "Last-Wick", "Liminal", "Riptide", "Riptide-Framework", "Shatterbond", "SpaceManage", "zero-browser", "Dev-gu-site"], "types": [{"id": "games", "title": "Games", "desc": "Click play. Most of them run right in the browser.", "topics": ["game", "games", "browser-game", "roguelike", "webgame"], "match": "\\b(game|roguelike|roguelite|platformer|tower defen[cs]e|shooter|arcade|rpg)\\b"}, {"id": "mods", "title": "Mods", "desc": "Things games were never supposed to let you do. Story mode only.", "topics": ["mod", "mods", "modding", "mod-menu", "gta6", "gtavi"], "match": "\\b(mods?|mod menu|modding|trainer)\\b", "paths": "(^|/)\\.portwatch$"}, {"id": "addons", "title": "Add-ons", "desc": "Plug-ins for the programs I use every day.", "topics": ["addon", "add-on", "plugin", "extension", "blender-addon", "blender"], "match": "\\b(add-?ons?|plug-?ins?|extension|for blender)\\b", "paths": "(^|/)(blender_manifest\\.toml|manifest\\.json)$"}, {"id": "tools", "title": "Tools", "desc": "For making things, breaking things and seeing how they move.", "topics": ["tool", "tools", "editor", "simulator", "generator", "utility", "cli"], "match": "\\b(tools?|editor|simulator|generator|converter|visuali[sz]er|calculator|sandbox|utility)\\b"}, {"id": "apps", "title": "Apps", "desc": "Desktop software. Download it, run it, done.", "topics": ["app", "desktop", "desktop-app", "windows", "macos"], "match": "\\b(apps?|installer|desktop|windows|macos|cleaner)\\b", "paths": "(^|/)(installer/|.*\\.(axaml|nsi)$)"}, {"id": "frameworks", "title": "Frameworks", "desc": "The parts behind the projects, opened up so you can build your own.", "topics": ["framework", "sdk", "library", "starter", "template", "boilerplate"], "match": "\\b(framework|sdk|library|starter|boilerplate|toolkit)\\b"}, {"id": "websites", "title": "Websites", "desc": "Pages on the internet, made by hand and by robot.", "topics": ["website", "webpage", "landing-page", "portfolio"], "match": "\\b(website|web page|landing page|portfolio)\\b"}, {"id": "more", "title": "Everything else", "desc": "Doesn't fit in a box yet."}], "screens": ["assets/shots/last-wick-play.webp", "assets/shots/liminal-play.webp", "assets/shots/riptide-f93d6f3c.webp", "assets/shots/riptide-framework-6eac9a0d.webp", "assets/shots/blender-render-viewer-cc5601cb.webp", "assets/shots/shatterbond-play.webp"]};
+const DATA = {"owner": "Dev-gu", "known": ["blender-render-viewer", "Dev-gu-site", "Interloper", "Last-Wick", "Liminal", "Riptide", "Riptide-Framework", "Shatterbond", "SpaceManage", "zero-browser", "Dev-gu-site"], "types": [{"id": "games", "title": "Games", "desc": "Click play. Most of them run right in the browser.", "topics": ["game", "games", "browser-game", "roguelike", "webgame"], "match": "\\b(game|roguelike|roguelite|platformer|tower defen[cs]e|shooter|arcade|rpg)\\b"}, {"id": "mods", "title": "Mods", "desc": "Things games were never supposed to let you do. Story mode only.", "topics": ["mod", "mods", "modding", "mod-menu", "gta6", "gtavi"], "match": "\\b(mods?|mod menu|modding|trainer)\\b", "paths": "(^|/)\\.portwatch$"}, {"id": "addons", "title": "Add-ons", "desc": "Plug-ins for the programs I use every day.", "topics": ["addon", "add-on", "plugin", "extension", "blender-addon", "blender"], "match": "\\b(add-?ons?|plug-?ins?|extension|for blender)\\b", "paths": "(^|/)(blender_manifest\\.toml|manifest\\.json)$"}, {"id": "tools", "title": "Tools", "desc": "For making things, breaking things and seeing how they move.", "topics": ["tool", "tools", "editor", "simulator", "generator", "utility", "cli"], "match": "\\b(tools?|editor|simulator|generator|converter|visuali[sz]er|calculator|sandbox|utility)\\b"}, {"id": "apps", "title": "Apps", "desc": "Desktop software. Download it, run it, done.", "topics": ["app", "desktop", "desktop-app", "windows", "macos"], "match": "\\b(apps?|installer|desktop|windows|macos|cleaner)\\b", "paths": "(^|/)(installer/|.*\\.(axaml|nsi)$)"}, {"id": "frameworks", "title": "Frameworks", "desc": "The parts behind the projects, opened up so you can build your own.", "topics": ["framework", "sdk", "library", "starter", "template", "boilerplate"], "match": "\\b(framework|sdk|library|starter|boilerplate|toolkit)\\b"}, {"id": "websites", "title": "Websites", "desc": "Pages on the internet, made by hand and by robot.", "topics": ["website", "webpage", "landing-page", "portfolio"], "match": "\\b(website|web page|landing page|portfolio)\\b"}, {"id": "more", "title": "Everything else", "desc": "Doesn't fit in a box yet."}], "status": "https://raw.githubusercontent.com/Dev-gu/Dev-gu-site/status/status.json", "screens": ["assets/shots/last-wick-play.webp", "assets/shots/liminal-play.webp", "assets/shots/riptide-f93d6f3c.webp", "assets/shots/riptide-framework-6eac9a0d.webp", "assets/shots/blender-render-viewer-cc5601cb.webp", "assets/shots/shatterbond-play.webp"]};
 const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -1865,6 +1877,54 @@ rm.addEventListener('click', e => {
 rm.addEventListener('close', () => { document.documentElement.style.overflow = ''; history.replaceState(null, '', location.pathname + location.search); });
 const fromHash = () => { if (location.hash.startsWith('#readme/')) openReadme(decodeURIComponent(location.hash.slice(8))); };
 addEventListener('hashchange', fromHash); fromHash();
+
+/* live from the tracker on the PC (tools/tracker): totals, hours, and whether Claude is in use */
+const short = n => { for (const [s, w] of [[1e9, ' billion'], [1e6, ' million'], [1e3, 'k']]) if (n >= s) return (n / s).toFixed(1).replace(/\.0$/, '') + w; return String(n); };
+const sum = a => a.reduce((x, y) => x + y, 0);
+const span = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const date = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', o);
+const showUsage = u => {
+  const rows = Object.values(u.models), all = sum(rows.map(sum)), col = i => sum(rows.map(m => m[i]));
+  const set = (k, v) => { const e = $(`[data-u="${k}"]`); if (e) e.textContent = v; };
+  const list = (k, pairs) => {
+    const top = Math.max(...pairs.map(p => p[1]));
+    $(`[data-u="${k}"]`)?.replaceChildren(...pairs.map(([name, n]) => {
+      const li = el('li'), track = el('i'), fill = el('b'); fill.style.width = Math.max(.6, 100 * n / top) + '%';
+      track.append(fill); li.append(el('span', '', name), track, el('span', '', short(n))); return li;
+    }));
+  };
+  const shown = Number($('[data-u="exact"]')?.textContent.replace(/\D/g, '') || 0);
+  if (all >= shown) {   // never count backwards
+    set('short', short(all)); set('exact', all.toLocaleString('en-US')); set('wrote', short(col(1)));
+    set('reread', Math.round(100 * col(2) / all)); set('sessions', u.sessions); set('days', u.active_days);
+    set('asof', date(u.as_of, { month: 'short', day: 'numeric', year: 'numeric' }));
+    list('months', Object.entries(u.months).map(([m, v]) => [date(m + '-01', { month: 'long' }), sum(v)]));
+    list('models', Object.entries(u.models).map(([m, v]) => [m, sum(v)]));
+  }
+  const box = $('#hours'), days = Object.entries(u.minutes_by_day || {}), worked = sum(days.map(d => d[1]));
+  if (box && worked) {
+    const top = Math.max(...days.map(d => d[1])), md = { month: 'short', day: 'numeric' };
+    box.querySelector('h3').textContent = `${Math.round(worked / 60)} hours with Claude in ${days.length} days`;
+    const bars = box.querySelector('.bars'); bars.setAttribute('role', 'img');
+    bars.setAttribute('aria-label', days.map(([d, m]) => `${date(d, md)}: ${span(m)}`).join(', '));
+    bars.replaceChildren(...days.map(([d, m]) => { const b = el('i', 'late'); b.style.height = Math.max(1.5, 100 * m / top) + '%'; b.title = `${date(d, { weekday: 'long', ...md })}: ${span(m)}`; return b; }));
+    const ends = box.querySelectorAll('.ends span'), [d, m] = days.at(-1);
+    ends[0].textContent = date(days[0][0], md); ends[1].textContent = `${date(d, md)}: ${span(m)}`;
+    box.hidden = false;
+  }
+  const quiet = (Date.now() - new Date(u.last_active)) / 6e4, live = $('#live');
+  if (quiet > -5) {   // news takes up to ten minutes to get here, so 20 still counts as now
+    live.classList.toggle('on', quiet < 20);
+    live.querySelector('span').textContent = quiet < 20 ? 'Working with Claude right now' : ago(u.last_active).replace('Updated', 'Last worked with Claude');
+    live.hidden = false;
+  }
+};
+const pull = () => fetch(DATA.status, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(showUsage).catch(() => {});
+if (DATA.status) {
+  setTimeout(pull);   // after the helpers below exist
+  setInterval(() => { if (!document.hidden) pull(); }, 3e5);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
+}
 
 /* live from GitHub: fresh times, and repos made since the last rebuild */
 const ago = iso => {
