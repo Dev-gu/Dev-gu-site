@@ -5,7 +5,7 @@ Runs every few minutes from Windows Task Scheduler. Reads the logs in
 they survive when Claude Code deletes old logs), and pushes status.json to the
 "status" branch of the site's repo when there is something new.
 
-Only totals leave this PC: token counts per model and month, minutes per day,
+Only totals leave this PC: token counts per model and day, minutes per day,
 number of sessions, and when Claude was last used. No prompts, file names,
 project names or anything else from the logs.
 
@@ -103,9 +103,11 @@ def model_name(m):
 
 def summary(db):
     models, months = (collections.defaultdict(lambda: [0] * 4) for _ in range(2))
+    days = collections.Counter()
     for at, model, *n in db.execute("select at, model, i, o, r, w from responses"):
-        month = parse_time(at).astimezone().strftime("%Y-%m")
-        for row in (models[model_name(model)], months[month]):
+        when = parse_time(at).astimezone()
+        days[str(when.date())] += sum(n)
+        for row in (models[model_name(model)], months[when.strftime("%Y-%m")]):
             for k in range(4):
                 row[k] += n[k]
     minutes = [m for m, in db.execute("select m from minutes order by m")]
@@ -122,6 +124,7 @@ def summary(db):
         "since": str(local[0]), "as_of": str(today),
         "columns": ["input", "output", "cache_read", "cache_creation"],
         "models": dict(sorted(models.items(), key=lambda x: -sum(x[1]))), "months": dict(sorted(months.items())),
+        "tokens_by_day": dict(sorted(days.items())),
         "sessions": db.execute("select count(*) from sessions").fetchone()[0],
         "active_days": len(set(local)), "minutes_by_day": {str(d): worked[d] for d in last},
     }

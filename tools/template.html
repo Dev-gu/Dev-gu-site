@@ -128,16 +128,28 @@ a{color:inherit;text-underline-offset:3px}
 .tokens{background:#59446f}
 .huge{font:clamp(54px,12.4vw,176px)/.95 var(--big);letter-spacing:-.02em;color:#ffb08f;margin-left:-.03em}
 .tokens h2{font-size:clamp(28px,4.4vw,60px);margin-top:10px}
-.note{font-size:clamp(18px,1.5vw,21px);max-width:58ch;margin-top:20px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,48px);margin:36px 0 0}
+.nums dt{color:#e4d8ee;font-size:16px}
+.nums dd{margin:2px 0 0;font:clamp(22px,2.5vw,36px)/1.15 var(--big)}
+.year{margin-top:36px;padding:clamp(16px,2.4vw,32px);border-radius:12px;background:#0f1428}
+.read{font-weight:700;margin-bottom:18px;min-height:1.55em}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+.squares{display:grid;grid-auto-flow:column;grid-template-rows:20px repeat(7,auto);grid-auto-columns:minmax(9px,1fr);gap:clamp(2px,.35vw,5px);padding:2px}
+.squares span{grid-row:1;font-size:13px;line-height:16px;white-space:nowrap;color:#aab4d6}
+.squares i,.key i{aspect-ratio:1;border-radius:18%;background:#222a47}
+.squares i:hover{outline:2px solid #fff}
+.squares .l1,.key .l1{background:#14532f}.squares .l2,.key .l2{background:#1f8747}.squares .l3,.key .l3{background:#35c068}.squares .l4,.key .l4{background:#7df0a8}
+.key{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:14px;font-size:14px;color:#aab4d6}
+.key i{width:14px}
+.key span:first-child{margin-right:4px}.key span:last-child{margin-left:4px}
 .two-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,80px);margin:44px 0 32px}
 .two-up h3{font-size:22px;margin-bottom:12px}
 .two-up ul{list-style:none;margin:0;padding:0}
+.two-up>:only-child,.two-up [hidden]+*{grid-column:1/-1}
 .two-up li{display:grid;grid-template-columns:5.4em minmax(0,1fr) 6em;gap:14px;align-items:center;min-height:40px}
 .two-up li span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .two-up i{height:18px}
 .two-up i b{display:block;height:100%;background:#ffb08f;border-radius:0 3px 3px 0}
-.hours{margin-top:48px}
-.hours h3{font-size:22px}
 .hours .bars{height:150px;gap:clamp(3px,.7vw,10px)}
 .hours .bars i:last-child{background:#7df0a8}
 .ends{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
@@ -176,7 +188,7 @@ dialog::backdrop{background:#050a1cb8}
 
 @media(max-width:900px){
   .big,.about .in,.stack ul,.two-up{grid-template-columns:minmax(0,1fr)}
-  .skills,.resume dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills,.resume dl,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero{min-height:0;padding-bottom:min(74vw,600px)}
   .desk{width:min(96vw,760px);right:50%;transform:translateX(50%);bottom:20px}
   .table{height:58px}
@@ -382,26 +394,57 @@ const short = n => { for (const [s, w] of [[1e9, ' billion'], [1e6, ' million'],
 const sum = a => a.reduce((x, y) => x + y, 0);
 const span = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
 const date = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', o);
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (k, n) => { const d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() + n); return dayKey(d); };
+const showSquares = (tokens, today) => {   // one square a day, a column a week, like GitHub
+  const used = Object.values(tokens).filter(Boolean).sort((a, b) => a - b), cut = f => used[Math.floor(used.length * f)];
+  const level = n => !n ? 0 : 1 + [.25, .5, .75].filter(f => n >= cut(f)).length;
+  const sunday = addDays(today, -new Date(today + 'T12:00:00').getDay()), since = Object.keys(tokens)[0];
+  const weeks = Math.min(53, Math.max(26, Math.ceil((new Date(sunday) - new Date(since)) / 6048e5) + 1)), out = [];
+  for (let w = 0, month = ''; w < weeks; w++) {
+    const first = addDays(sunday, 7 * (w - weeks + 1)), name = date(first, { month: 'short' });
+    if (name !== month && w < weeks - 1) { const m = el('span', '', name); m.style.gridColumn = `${w + 1} / span 3`; if (w === 0 || month) out.push(m); month = name; }
+    for (let i = 0; i < 7; i++) {
+      const k = addDays(first, i); if (k > today) break;
+      const c = el('i', 'l' + level(tokens[k])); c.style.gridArea = `${i + 2} / ${w + 1}`; c.dataset.day = k; out.push(c);
+    }
+  }
+  const grid = $('#squares'), read = $('#read');
+  const say = k => read.textContent = `${date(k, { weekday: 'long', month: 'long', day: 'numeric' })}: ${tokens[k] ? short(tokens[k]) + ' tokens' : k < since ? 'before my oldest log' : 'no tokens, went outside'}`;
+  grid.replaceChildren(...out); grid.setAttribute('role', 'img'); grid.setAttribute('aria-label', `Tokens per day, ${used.length} active days`);
+  grid.onpointerover = grid.onclick = e => { if (e.target.dataset.day) say(e.target.dataset.day); };
+  const rest = () => read.textContent = tokens[today] ? `Today so far: ${short(tokens[today])} tokens` : `${used.length} days with Claude`;
+  grid.onpointerleave = e => { if (e.pointerType === 'mouse') rest(); };
+  rest(); $('#year').hidden = false; grid.parentNode.scrollLeft = 1e5;
+};
+const streaks = (tokens, today) => {
+  let best = 0, run = 0, last = '';
+  for (const k of Object.keys(tokens).filter(k => tokens[k]).sort()) { run = last && addDays(last, 1) === k ? run + 1 : 1; best = Math.max(best, run); last = k; }
+  return [last >= addDays(today, -1) ? run : 0, best];
+};
 const showUsage = u => {
   const rows = Object.values(u.models), all = sum(rows.map(sum)), col = i => sum(rows.map(m => m[i]));
-  const set = (k, v) => { const e = $(`[data-u="${k}"]`); if (e) e.textContent = v; };
-  const list = (k, pairs) => {
-    const top = Math.max(...pairs.map(p => p[1]));
-    $(`[data-u="${k}"]`)?.replaceChildren(...pairs.map(([name, n]) => {
-      const li = el('li'), track = el('i'), fill = el('b'); fill.style.width = Math.max(.6, 100 * n / top) + '%';
-      track.append(fill); li.append(el('span', '', name), track, el('span', '', short(n))); return li;
-    }));
-  };
-  const shown = Number($('[data-u="exact"]')?.textContent.replace(/\D/g, '') || 0);
-  if (all >= shown) {   // never count backwards
-    set('short', short(all)); set('exact', all.toLocaleString('en-US')); set('wrote', short(col(1)));
-    set('reread', Math.round(100 * col(2) / all)); set('sessions', u.sessions); set('days', u.active_days);
-    set('asof', date(u.as_of, { month: 'short', day: 'numeric', year: 'numeric' }));
-    list('months', Object.entries(u.months).map(([m, v]) => [date(m + '-01', { month: 'long' }), sum(v)]));
-    list('models', Object.entries(u.models).map(([m, v]) => [m, sum(v)]));
-  }
+  if (!$('#tokens') || all < showUsage.shown) return;   // never count backwards
+  showUsage.shown = all;
+  const set = (k, v) => $(`[data-u="${k}"]`).textContent = v;
+  set('short', short(all)); set('exact', all.toLocaleString('en-US')); set('wrote', short(col(1)) + ' tokens');
+  set('reread', Math.round(100 * col(2) / all)); set('sessions', u.sessions);
+  set('asof', date(u.as_of, { month: 'short', day: 'numeric', year: 'numeric' }));
+  const top = Math.max(...rows.map(sum));
+  $('#models').replaceChildren(...Object.entries(u.models).map(([name, m]) => {
+    const li = el('li'), track = el('i'), fill = el('b'); fill.style.width = Math.max(.6, 100 * sum(m) / top) + '%';
+    track.append(fill); li.append(el('span', '', name), track, el('span', '', short(sum(m)))); return li;
+  }));
+  const tokens = u.tokens_by_day, nums = [['Average per active day', short(Math.round(all / u.active_days))]];
+  if (tokens) {
+    const now = dayKey(new Date()), today = now > u.as_of ? now : u.as_of, [streak, best] = streaks(tokens, today), n = d => `${d} day${d === 1 ? '' : 's'}`;
+    nums[0][1] = short(Math.round(all / Object.values(tokens).filter(Boolean).length));
+    nums.push(['Biggest day', short(Math.max(...Object.values(tokens)))], ['Current streak', n(streak)], ['Longest streak', n(best)]);
+    showSquares(tokens, today);
+  } else nums.push(['Days used', u.active_days], ['Sessions', u.sessions]);
+  $('#nums').replaceChildren(...nums.map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', String(v))); return d; }));
   const box = $('#hours'), days = Object.entries(u.minutes_by_day || {}), worked = sum(days.map(d => d[1]));
-  if (box && worked) {
+  if (worked) {
     const top = Math.max(...days.map(d => d[1])), md = { month: 'short', day: 'numeric' };
     box.querySelector('h3').textContent = `${Math.round(worked / 60)} hours with Claude in ${days.length} days`;
     const bars = box.querySelector('.bars'); bars.setAttribute('role', 'img');
@@ -411,6 +454,7 @@ const showUsage = u => {
     ends[0].textContent = date(days[0][0], md); ends[1].textContent = `${date(d, md)}: ${span(m)}`;
     box.hidden = false;
   }
+  if (!u.last_active) return;
   const quiet = (Date.now() - new Date(u.last_active)) / 6e4, live = $('#live');
   if (quiet > -5) {   // news takes up to ten minutes to get here, so 20 still counts as now
     live.classList.toggle('on', quiet < 20);
@@ -418,9 +462,10 @@ const showUsage = u => {
     live.hidden = false;
   }
 };
+showUsage.shown = 0;
 const pull = () => fetch(DATA.status, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(showUsage).catch(() => {});
 if (DATA.status) {
-  setTimeout(pull);   // after the helpers below exist
+  setTimeout(() => { if (DATA.usage) showUsage(DATA.usage); pull(); });   // after the helpers below exist
   setInterval(() => { if (!document.hidden) pull(); }, 3e5);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
 }
