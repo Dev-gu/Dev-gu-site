@@ -74,8 +74,8 @@ def read_line(db, line):
 
 
 def read_logs(db):
-    """Reads only what was added to each log since the last run."""
-    done = dict(db.execute("select path, pos from files"))
+    """Reads only what was added to each log since the last run. True if anything was."""
+    done, news = dict(db.execute("select path, pos from files")), False
     for f in LOGS.rglob("*.jsonl"):
         try:
             size, pos = f.stat().st_size, done.get(str(f), 0)
@@ -91,7 +91,10 @@ def read_logs(db):
                     pos += len(raw)
         except OSError:
             continue
-        db.execute("insert or replace into files values(?,?)", (str(f), pos))
+        if pos != done.get(str(f)):
+            db.execute("insert or replace into files values(?,?)", (str(f), pos))
+            news = True
+    return news
 
 
 def model_name(m):
@@ -104,8 +107,9 @@ def model_name(m):
 def summary(db):
     models, months = (collections.defaultdict(lambda: [0] * 4) for _ in range(2))
     days = collections.Counter()
-    for at, model, *n in db.execute("select at, model, i, o, r, w from responses"):
-        when = parse_time(at).astimezone()
+    for at, model, *n in db.execute("""select substr(at, 1, 13), model, sum(i), sum(o), sum(r), sum(w)
+                                       from responses group by 1, 2"""):  # by the hour, so this stays quick
+        when = parse_time(at + ":00:00Z").astimezone()
         days[str(when.date())] += sum(n)
         for row in (models[model_name(model)], months[when.strftime("%Y-%m")]):
             for k in range(4):
@@ -130,14 +134,16 @@ def summary(db):
     }
 
 
-def git(*args, **kw):
+def git(*args, input=None):
+    """input goes in as bytes: in text mode Windows adds \\r to every line, file names included."""
     now = iso(dt.datetime.now(dt.timezone.utc))
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never",
            "GIT_AUTHOR_DATE": now, "GIT_COMMITTER_DATE": now}
     for who in ("AUTHOR", "COMMITTER"):  # never the PC's own git email, this branch is public
         env[f"GIT_{who}_NAME"], env[f"GIT_{who}_EMAIL"] = "Dev-gu", "195412492+Dev-gu@users.noreply.github.com"
     return subprocess.run(["git", "-C", str(HERE / "repo"), *args], env=env, check=True, capture_output=True,
-                          text=True, timeout=90, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), **kw).stdout.strip()
+                          input=input and input.encode(), timeout=90,
+                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.decode().strip()
 
 
 def publish(text):
@@ -153,21 +159,28 @@ def publish(text):
 def main():
     db = sqlite3.connect(HERE / "tracker.db", timeout=60)
     db.executescript(SCHEMA)
+    kept = dict(db.execute("select k, v from kept"))
+    today = str(dt.date.today())
     with db:
-        read_logs(db)
+        if read_logs(db):
+            kept["sent_on"] = ""
+            db.execute("insert or replace into kept values('sent_on','')")
+    if kept.get("sent_on") == today and "--no-push" not in sys.argv:
+        return  # nothing new since the last publish: the usual case, done in a blink
     data = summary(db)
     if not data:
         print("No Claude Code logs found in", LOGS)
         return
     text = json.dumps(data, indent=1)
     (HERE / "status.json").write_text(text, encoding="utf-8")
-    sent = db.execute("select v from kept where k='sent'").fetchone()
-    if "--no-push" in sys.argv or sent == (text,):
-        print("counted,", "not published" if "--no-push" in sys.argv else "nothing new")
+    if "--no-push" in sys.argv:
+        print("counted, not published")
         return
-    publish(text)
+    if kept.get("sent") != text:
+        publish(text)
     with db:
         db.execute("insert or replace into kept values('sent',?)", (text,))
+        db.execute("insert or replace into kept values('sent_on',?)", (today,))
     print("published")
 
 
@@ -176,6 +189,6 @@ if __name__ == "__main__":
         main()
         (HERE / "error.txt").unlink(missing_ok=True)
     except Exception as e:
-        detail = getattr(e, "stderr", "") or ""
+        detail = (getattr(e, "stderr", None) or b"").decode("utf-8", "replace")
         (HERE / "error.txt").write_text(f"{dt.datetime.now()}\n{e!r}\n{detail}", encoding="utf-8")
         raise
