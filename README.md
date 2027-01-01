@@ -24,7 +24,8 @@ To steer it:
 
 - **Stack:** languages and tech, read from each repo's files. The rules are `stacks` in `projects.json`.
 - **Pictures:** `cover` in `projects.json`, then `assets/shots/<repo-name-lowercase>.webp` (add `-play` for a second one on hover), then the first picture in the README, then a screenshot of the live page. Blank screenshots are thrown away.
-- **About:** the words are `about` in `projects.json`. The chart counts commits by hour on the clock of the computer they were made on. Commits stamped in UTC come from cloud machines and are left out. `commit_names` says whose commits count.
+- **Tokens:** the numbers in `usage.json`, measured from the Claude Code logs on Aiden's PC. They are a snapshot and only change when that file does.
+- **About:** the words, skills, jobs and facts are `about` in `projects.json`. `{tokens}` and `{hour}` are filled in by the build. The chart counts commits by hour on the clock of the computer they were made on. Commits stamped in UTC come from cloud machines and are left out. `commit_names` says whose commits count.
 
 ## Build locally
 

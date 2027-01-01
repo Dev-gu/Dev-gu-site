@@ -421,11 +421,16 @@ def hour(h):
     return f"{h % 12 or 12} {'am' if h < 12 else 'pm'}"
 
 
+def busiest(times):
+    n = collections.Counter(t.hour for t in times)
+    return max(n, key=lambda h: (n[h], h < 6))
+
+
 def night_chart(times):
     if len(times) < 20:
         return ""
     n = collections.Counter(t.hour for t in times)
-    top, most = max(n.values()), max(n, key=lambda h: (n[h], h < 6))
+    top, most = max(n.values()), busiest(times)
     late = sum(n[h] for h in (22, 23, 0, 1, 2, 3, 4))
     bars = "".join(f'<i class="{"late" if h >= 22 or h < 5 else ""}" style="height:{max(1.5, 100 * n[h] / top):.0f}%" title="{hour(h)}: {n[h]}"></i>'
                    for h in [*range(12, 24), *range(12)])
@@ -434,6 +439,63 @@ def night_chart(times):
   <div class="bars" role="img" aria-label="Commits by hour of the day, busiest at {hour(most)}">{bars}</div>
   <div class="axis" aria-hidden="true"><span>noon</span><span>6 pm</span><span>midnight</span><span>6 am</span></div>
 </figure>'''
+
+
+def short(n):
+    """6115996254 -> 6.1 billion"""
+    for size, word in ((1e9, " billion"), (1e6, " million"), (1e3, "k")):
+        if n >= size:
+            return f"{n / size:.1f}".removesuffix(".0") + word
+    return str(n)
+
+
+def load_usage():
+    f = ROOT / "usage.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
+def day(iso):
+    return dt.date.fromisoformat(iso).strftime("%b %-d, %Y")
+
+
+def usage_band(u):
+    """Claude token counts from usage.json. Nothing here is estimated."""
+    if not u:
+        return ""
+    _, wrote, reread, _ = (sum(m[i] for m in u["models"].values()) for i in range(4))
+    total = sum(map(sum, u["models"].values()))
+
+    def rows(pairs):
+        top = max(n for _, n in pairs)
+        return "".join(f'<li><span>{E(k)}</span><i><b style="width:{max(.6, 100 * n / top):.1f}%"></b></i><span>{short(n)}</span></li>' for k, n in pairs)
+
+    months = rows([(dt.date.fromisoformat(m + "-01").strftime("%B"), sum(v)) for m, v in u["months"].items()])
+    models = rows([(k, sum(v)) for k, v in u["models"].items()])
+    return f'''
+<section class="band tokens" id="tokens"><div class="in">
+  <p class="huge">{short(total)}</p>
+  <h2>Claude tokens burned</h2>
+  <p class="note">{100 * reread / total:.0f}% of that is Claude re-reading what it already knew. The part it actually wrote is {short(wrote)} tokens, over {u["sessions"]} sessions on {u["active_days"]} different days.</p>
+  <div class="two-up"><div><h3>By month</h3><ul>{months}</ul></div><div><h3>By model</h3><ul>{models}</ul></div></div>
+  <p class="small">{total:,} tokens from {day(u["since"])} to {day(u["as_of"])}. {E(u["covers"])}</p>
+</div></section>'''
+
+
+def resume(about, projects, fill):
+    """Skills, jobs and facts under the about text."""
+    def text(t):
+        for k, v in fill.items():
+            t = t.replace("{" + k + "}", v)
+        return E(t)
+
+    by_repo = {p["repo"]: p for p in projects}
+    skills = "".join(f"<li><h4>{text(h)}</h4><p>{text(t)}</p></li>" for h, t in about.get("good_at", []))
+    jobs = "".join(  # a job goes when its repo is no longer public
+        f'<li><div><h4>{text(role)}</h4><p><a href="#{by_repo[repo]["slug"]}">{E(by_repo[repo]["title"])}</a>, {text(when)}</p></div><p>{text(t)}</p></li>'
+        for role, repo, when, t in about.get("jobs", []) if repo in by_repo)
+    facts = "".join(f"<div><dt>{text(k)}</dt><dd>{text(v)}</dd></div>" for k, v in about.get("facts", []))
+    return (f'<h3>{text(about["good_at_title"])}</h3><ul class="skills">{skills}</ul>'
+            f'<h3>{text(about["jobs_title"])}</h3><ul class="jobs">{jobs}</ul><dl>{facts}</dl>')
 
 
 def skyline():
@@ -477,6 +539,9 @@ def main():
     screens = [p for p in projects if p["pics"]]
     first = next((p for p in projects if p["web"]), projects[0])
     clock = f"{times[-1].hour % 12 or 12}:{times[-1].minute:02d}" if times else "3:00"
+    usage = load_usage()
+    fill = {"tokens": short(sum(map(sum, usage["models"].values()))) if usage else "Too many",
+            "hour": hour(busiest(times)) if times else "3 am"}
     data = {"owner": cfg["owner"], "known": [r["name"] for r in repos] + cfg.get("exclude", []),
             "types": cfg["types"], "screens": [p["pics"][-1] for p in screens]}
     values = {
@@ -487,6 +552,8 @@ def main():
         "FIRST_PLAY": E(first["play"]), "FIRST_LABEL": E(first["play_label"]), "FIRST_TITLE": E(first["title"]),
         "NOW_ID": newest["slug"], "NOW": E(f"{newest['title']} {newest['version']}".strip()),
         "ABOUT_TITLE": E(cfg["about"]["title"]), "ABOUT": "".join(f"<p>{E(t)}</p>" for t in cfg["about"]["text"]),
+        "ABOUT_LEAD": E(cfg["about"].get("lead", "")), "RESUME": resume(cfg["about"], projects, fill),
+        "USAGE": usage_band(usage), "NAV_USAGE": '<a href="#tokens">Tokens</a>' if usage else "",
         "CHART": night_chart(times), "BUILT": dt.datetime.now(dt.timezone.utc).strftime("%b %-d, %Y"),
         "DATA": json.dumps(data).replace("<", "\\u003c"),
     }

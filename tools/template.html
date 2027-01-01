@@ -99,7 +99,8 @@ a{color:inherit;text-underline-offset:3px}
 /* about */
 .about{background:#6a4672}
 .about .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,96px);align-items:start}
-.about h2{grid-column:1/-1}
+.about header,.resume{grid-column:1/-1}
+.lead{font-size:clamp(20px,2vw,26px);font-weight:500;margin:12px 0 8px}
 .about .words{display:grid;gap:1em;font-size:clamp(18px,1.45vw,20px);max-width:60ch}
 .chart{margin:0;padding-top:4px}
 .chart b{display:block;font:clamp(22px,2.2vw,30px)/1.15 var(--big);font-weight:400;margin-bottom:8px}
@@ -107,6 +108,30 @@ a{color:inherit;text-underline-offset:3px}
 .bars i{flex:1;background:#c3a5c9;border-radius:2px 2px 0 0}
 .bars .late{background:#ffb08f}
 .axis{display:grid;grid-template-columns:repeat(4,1fr);font-size:14px;margin-top:8px;color:#f0e2f2}
+
+.resume h3{font-size:clamp(28px,3.4vw,44px);margin:clamp(40px,5vw,72px) 0 24px}
+.resume h4{font:700 20px/1.25 var(--text);margin:0 0 6px}
+.resume ul{list-style:none;margin:0;padding:0}
+.resume p{color:#f3e7f5}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,3.4vw,52px)}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px clamp(24px,4vw,64px);padding:18px 0;border-top:1px solid var(--line)}
+.resume dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(24px,3.4vw,52px);margin:clamp(32px,4vw,56px) 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.resume dt{color:#ffc4ad;font-weight:700}
+.resume dd{margin:2px 0 0}
+
+/* tokens */
+.tokens{background:#59446f}
+.huge{font:clamp(54px,12.4vw,176px)/.95 var(--big);letter-spacing:-.02em;color:#ffb08f;margin-left:-.03em}
+.tokens h2{font-size:clamp(28px,4.4vw,60px);margin-top:10px}
+.note{font-size:clamp(18px,1.5vw,21px);max-width:58ch;margin-top:20px}
+.two-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,80px);margin:44px 0 32px}
+.two-up h3{font-size:22px;margin-bottom:12px}
+.two-up ul{list-style:none;margin:0;padding:0}
+.two-up li{display:grid;grid-template-columns:5.4em minmax(0,1fr) 6em;gap:14px;align-items:center;min-height:40px}
+.two-up li span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.two-up i{height:18px}
+.two-up i b{display:block;height:100%;background:#ffb08f;border-radius:0 3px 3px 0}
+.small{font-size:15px;color:#e4d8ee;max-width:80ch}
 
 /* dawn */
 .dawn{position:relative;overflow:hidden;background:linear-gradient(#6a4672,#c8697a 30%,#ff9f7c 66%,#ffd9a8);color:#2b1030;padding:clamp(150px,20vw,260px) 0 0}
@@ -140,7 +165,8 @@ dialog::backdrop{background:#050a1cb8}
 .md th,.md td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
 
 @media(max-width:900px){
-  .big,.about .in,.stack ul{grid-template-columns:minmax(0,1fr)}
+  .big,.about .in,.stack ul,.two-up{grid-template-columns:minmax(0,1fr)}
+  .skills,.resume dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero{min-height:0;padding-bottom:min(74vw,600px)}
   .desk{width:min(96vw,760px);right:50%;transform:translateX(50%);bottom:20px}
   .table{height:58px}
@@ -152,6 +178,8 @@ dialog::backdrop{background:#050a1cb8}
   .grid .txt{padding-top:16px}
   .stack li{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}
   .stack button{font-size:18px}
+  .skills,.jobs li{grid-template-columns:minmax(0,1fr)}
+  .skills{gap:24px}
   .rm-top .btn{padding:0 13px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -161,7 +189,7 @@ dialog::backdrop{background:#050a1cb8}
 
 <header class="top"><div class="in">
   <a class="brand" href="#top">{{OWNER}}</a>
-  <nav class="nav" aria-label="Sections">{{NAV}}<a href="#stack">Stack</a><a href="#about">About</a></nav>
+  <nav class="nav" aria-label="Sections">{{NAV}}<a href="#stack">Stack</a>{{NAV_USAGE}}<a href="#about">About</a></nav>
 </div></header>
 
 <main id="top">
@@ -242,10 +270,13 @@ dialog::backdrop{background:#050a1cb8}
   <ul>{{STACK}}</ul>
 </div></section>
 
+{{USAGE}}
+
 <section class="band about" id="about"><div class="in">
-  <h2>{{ABOUT_TITLE}}</h2>
+  <header><h2>{{ABOUT_TITLE}}</h2><p class="lead">{{ABOUT_LEAD}}</p></header>
   <div class="words">{{ABOUT}}</div>
   {{CHART}}
+  <div class="resume">{{RESUME}}</div>
 </div></section>
 </main>
 
