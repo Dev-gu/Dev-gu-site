@@ -526,8 +526,8 @@ const repos = async () => {
 repos().then(all => {
   const known = new Set([...DATA.known, DATA.owner].map(n => n.toLowerCase()));
   for (const r of all) {
-    const c = $(`.item[data-repo="${CSS.escape(r.name)}"]`);
-    if (c) stamp(c, r.pushed_at);
+    const here = $$(`.item[data-repo="${CSS.escape(r.name)}"]`);
+    if (here.length) here.forEach(c => stamp(c, r.pushed_at));
     else if (!r.fork && !r.archived && !known.has(r.name.toLowerCase()) && (r.has_pages || r.homepage || r.description)) addRepo(r);
   }
   if (q.value) filter();

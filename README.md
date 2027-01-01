@@ -17,6 +17,7 @@ To steer it:
 | Put a repo in a certain section | Give it a topic on GitHub, such as `mod`, `tool` or `game` |
 | Make a completely new section | Give the repo the topic `section-<name>`. `section-music` makes a Music section |
 | Change a title, text, colour or button | Add the repo to `projects` in [`projects.json`](projects.json). `"type": "mods"` there beats everything else |
+| Show a repo in two sections | Add `also` to it in `projects.json`, as Liminal does. A game that contains a Blender add-on is listed under Add-ons by itself |
 | Hide a repo | Add its name to `exclude` |
 | Change what counts as a mod, tool and so on | Edit `types` in `projects.json` |
 
