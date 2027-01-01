@@ -101,10 +101,10 @@ class Source:
     def commit_log(self, repo):
         """[(sha, author, iso date with the author's own UTC offset)]. The API
         turns every date into UTC, so this reads git itself."""
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             path = self.clones / repo if self.clones else Path(tmp) / "r.git"
             if not self.clones:
-                subprocess.run(["git", "clone", "-q", "--bare", "--filter=tree:0",
+                subprocess.run(["git", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "clone", "-q", "--bare", "--filter=tree:0",
                                 f"https://github.com/{self.owner}/{repo}.git", str(path)],
                                check=True, timeout=180, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
             out = subprocess.run(["git", "-C", str(path), "log", "--format=%H%x09%an%x09%aI"],
@@ -336,7 +336,7 @@ def commit_times(cfg, src, projects):
                 if who in cfg["commit_names"] and not when.endswith(("+00:00", "Z")):
                     seen[sha] = dt.datetime.fromisoformat(when)
         except Exception as e:
-            print("  no commit log for", p["repo"], type(e).__name__)
+            print("  no commit log for", p["repo"], repr(e))
     return sorted(seen.values())
 
 # ----------------------------------------------------------------- html
