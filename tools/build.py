@@ -471,27 +471,27 @@ def day(iso):
 
 
 def usage_band(u):
-    """Claude usage. Nothing here is estimated. The page's own script keeps it
-    current: showUsage() in template.html fills the same places."""
+    """Claude usage. Nothing here is estimated. showUsage() in template.html
+    draws the stats, the squares and the bars, and keeps it all current."""
     if not u:
         return ""
     _, wrote, reread, _ = (sum(m[i] for m in u["models"].values()) for i in range(4))
     everything = total(u)
-
-    def rows(pairs):
-        top = max(n for _, n in pairs)
-        return "".join(f'<li><span>{E(k)}</span><i><b style="width:{max(.6, 100 * n / top):.1f}%"></b></i><span>{short(n)}</span></li>' for k, n in pairs)
-
-    months = rows([(dt.date.fromisoformat(m + "-01").strftime("%B"), sum(v)) for m, v in u["months"].items()])
-    models = rows([(k, sum(v)) for k, v in u["models"].items()])
     return f'''
 <section class="band tokens" id="tokens"><div class="in">
   <p class="huge" data-u="short">{short(everything)}</p>
   <h2>Claude tokens burned</h2>
-  <p class="note"><b><span data-u="exact">{everything:,}</span> to be exact.</b> <span data-u="reread">{100 * reread / everything:.0f}</span>% of that is Claude re-reading the conversation, which it does at every step. The part it actually wrote is <span data-u="wrote">{short(wrote)}</span> tokens, over <span data-u="sessions">{u["sessions"]}</span> sessions on <span data-u="days">{u["active_days"]}</span> different days.</p>
-  <div class="hours" id="hours" hidden><h3></h3><div class="bars"></div><div class="ends"><span></span><span></span></div></div>
-  <div class="two-up"><div><h3>By month</h3><ul data-u="months">{months}</ul></div><div><h3>By model</h3><ul data-u="models">{models}</ul></div></div>
-  <p class="small">Counted from {day(u["since"])} to <span data-u="asof">{day(u["as_of"])}</span>. {E(u["covers"])}</p>
+  <dl class="nums" id="nums"></dl>
+  <div class="year" id="year" hidden>
+    <p class="read" id="read" aria-live="polite"></p>
+    <div class="scroll"><div class="squares" id="squares"></div></div>
+    <p class="key"><span>Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></p>
+  </div>
+  <div class="two-up">
+    <div class="hours" id="hours" hidden><h3></h3><div class="bars"></div><div class="ends"><span></span><span></span></div></div>
+    <div><h3>By model</h3><ul id="models"></ul></div>
+  </div>
+  <p class="small"><span data-u="exact">{everything:,}</span> tokens from {day(u["since"])} to <span data-u="asof">{day(u["as_of"])}</span>, over <span data-u="sessions">{u["sessions"]}</span> sessions. <span data-u="reread">{100 * reread / everything:.0f}</span>% of that is Claude re-reading the conversation, which it does at every step. It wrote <span data-u="wrote">{short(wrote)}</span>. {E(u["covers"])}</p>
 </div></section>'''
 
 
@@ -569,7 +569,7 @@ def main():
     fill = {"tokens": short(total(usage)) if usage else "Too many",
             "hour": hour(busiest(times)) if times else "3 am"}
     data = {"owner": cfg["owner"], "known": [r["name"] for r in repos] + cfg.get("exclude", []),
-            "types": cfg["types"], "status": cfg.get("status_url", ""), "screens": [p["pics"][-1] for p in screens]}
+            "types": cfg["types"], "status": cfg.get("status_url", ""), "usage": usage, "screens": [p["pics"][-1] for p in screens]}
     values = {
         "AUTHOR": E(cfg["author"]), "OWNER": E(cfg["owner"]), "INTRO": E(cfg["intro"]),
         "NAV": nav, "SECTIONS": body, "STACK": stack_list(cfg, projects), "STARS": stars, "CITY": city,
