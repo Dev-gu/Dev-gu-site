@@ -50,6 +50,11 @@ a{color:inherit;text-underline-offset:3px}
 .say h1{font-size:clamp(68px,13.2vw,208px);line-height:.95;letter-spacing:-.02em;margin-left:-.04em}
 .say p{max-width:31ch;margin:22px 0 26px;font-size:clamp(18px,1.6vw,23px);line-height:1.4}
 .say .now-on{font-size:15px;margin:18px 0 0;color:var(--soft)}
+.say .live{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin:22px 0 0;max-width:none}
+.live i{flex:none;width:11px;height:11px;border-radius:50%;background:#8ea0d6}
+.live.on i{background:#7df0a8;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #7df0a899}80%,100%{box-shadow:0 0 0 10px #7df0a800}}
+.live+.now-on{margin-top:6px}
 .table{position:absolute;inset:auto 0 0;height:84px;background:#080f28;border-top:5px solid #24397a;z-index:-1}
 .desk{position:absolute;right:max(1vw,calc(50vw - 700px));bottom:26px;width:min(53vw,800px);height:auto;overflow:visible}
 .desk image{transition:opacity .6s}
@@ -131,6 +136,11 @@ a{color:inherit;text-underline-offset:3px}
 .two-up li span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .two-up i{height:18px}
 .two-up i b{display:block;height:100%;background:#ffb08f;border-radius:0 3px 3px 0}
+.hours{margin-top:48px}
+.hours h3{font-size:22px}
+.hours .bars{height:150px;gap:clamp(3px,.7vw,10px)}
+.hours .bars i:last-child{background:#7df0a8}
+.ends{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
 .small{font-size:15px;color:#e4d8ee;max-width:80ch}
 
 /* dawn */
@@ -208,7 +218,8 @@ dialog::backdrop{background:#050a1cb8}
       <a class="btn main" href="{{FIRST_PLAY}}" target="_blank" rel="noopener">{{FIRST_LABEL}} {{FIRST_TITLE}}</a>
       <a class="btn" href="#work">See everything</a>
     </div>
-    <p class="now-on">Working on <a href="#{{NOW_ID}}">{{NOW}}</a></p>
+    <p class="live" id="live" hidden><i></i><span></span></p>
+    <p class="now-on">Latest project: <a href="#{{NOW_ID}}">{{NOW}}</a></p>
   </div>
   <div class="table"></div>
   <svg class="desk" viewBox="0 0 800 560" role="img" aria-label="A desk at night. The clock shows {{CLOCK}} {{AMPM}}, the time of the last commit.">
@@ -288,7 +299,7 @@ dialog::backdrop{background:#050a1cb8}
   <div class="in">
     <h2>Well, it's morning</h2>
     <p>That's everything so far. New projects show up here on their own.</p>
-    <a class="btn" href="https://github.com/{{OWNER}}" target="_blank" rel="noopener">Follow on GitHub</a>
+    <a class="btn" href="https://github.com/{{OWNER}}" target="_blank" rel="noopener">Follow on GitHub</a> {{TIP}}
   </div>
   <div class="fine"><div class="in" style="padding:0">{{AUTHOR}}, rebuilt {{BUILT}}</div></div>
 </footer>
@@ -365,6 +376,54 @@ rm.addEventListener('click', e => {
 rm.addEventListener('close', () => { document.documentElement.style.overflow = ''; history.replaceState(null, '', location.pathname + location.search); });
 const fromHash = () => { if (location.hash.startsWith('#readme/')) openReadme(decodeURIComponent(location.hash.slice(8))); };
 addEventListener('hashchange', fromHash); fromHash();
+
+/* live from the tracker on the PC (tools/tracker): totals, hours, and whether Claude is in use */
+const short = n => { for (const [s, w] of [[1e9, ' billion'], [1e6, ' million'], [1e3, 'k']]) if (n >= s) return (n / s).toFixed(1).replace(/\.0$/, '') + w; return String(n); };
+const sum = a => a.reduce((x, y) => x + y, 0);
+const span = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const date = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', o);
+const showUsage = u => {
+  const rows = Object.values(u.models), all = sum(rows.map(sum)), col = i => sum(rows.map(m => m[i]));
+  const set = (k, v) => { const e = $(`[data-u="${k}"]`); if (e) e.textContent = v; };
+  const list = (k, pairs) => {
+    const top = Math.max(...pairs.map(p => p[1]));
+    $(`[data-u="${k}"]`)?.replaceChildren(...pairs.map(([name, n]) => {
+      const li = el('li'), track = el('i'), fill = el('b'); fill.style.width = Math.max(.6, 100 * n / top) + '%';
+      track.append(fill); li.append(el('span', '', name), track, el('span', '', short(n))); return li;
+    }));
+  };
+  const shown = Number($('[data-u="exact"]')?.textContent.replace(/\D/g, '') || 0);
+  if (all >= shown) {   // never count backwards
+    set('short', short(all)); set('exact', all.toLocaleString('en-US')); set('wrote', short(col(1)));
+    set('reread', Math.round(100 * col(2) / all)); set('sessions', u.sessions); set('days', u.active_days);
+    set('asof', date(u.as_of, { month: 'short', day: 'numeric', year: 'numeric' }));
+    list('months', Object.entries(u.months).map(([m, v]) => [date(m + '-01', { month: 'long' }), sum(v)]));
+    list('models', Object.entries(u.models).map(([m, v]) => [m, sum(v)]));
+  }
+  const box = $('#hours'), days = Object.entries(u.minutes_by_day || {}), worked = sum(days.map(d => d[1]));
+  if (box && worked) {
+    const top = Math.max(...days.map(d => d[1])), md = { month: 'short', day: 'numeric' };
+    box.querySelector('h3').textContent = `${Math.round(worked / 60)} hours with Claude in ${days.length} days`;
+    const bars = box.querySelector('.bars'); bars.setAttribute('role', 'img');
+    bars.setAttribute('aria-label', days.map(([d, m]) => `${date(d, md)}: ${span(m)}`).join(', '));
+    bars.replaceChildren(...days.map(([d, m]) => { const b = el('i', 'late'); b.style.height = Math.max(1.5, 100 * m / top) + '%'; b.title = `${date(d, { weekday: 'long', ...md })}: ${span(m)}`; return b; }));
+    const ends = box.querySelectorAll('.ends span'), [d, m] = days.at(-1);
+    ends[0].textContent = date(days[0][0], md); ends[1].textContent = `${date(d, md)}: ${span(m)}`;
+    box.hidden = false;
+  }
+  const quiet = (Date.now() - new Date(u.last_active)) / 6e4, live = $('#live');
+  if (quiet > -5) {   // news takes up to ten minutes to get here, so 20 still counts as now
+    live.classList.toggle('on', quiet < 20);
+    live.querySelector('span').textContent = quiet < 20 ? 'Working with Claude right now' : ago(u.last_active).replace('Updated', 'Last worked with Claude');
+    live.hidden = false;
+  }
+};
+const pull = () => fetch(DATA.status, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(showUsage).catch(() => {});
+if (DATA.status) {
+  setTimeout(pull);   // after the helpers below exist
+  setInterval(() => { if (!document.hidden) pull(); }, 3e5);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
+}
 
 /* live from GitHub: fresh times, and repos made since the last rebuild */
 const ago = iso => {

@@ -449,9 +449,21 @@ def short(n):
     return str(n)
 
 
-def load_usage():
+def load_usage(cfg, src):
+    """usage.json, or the tracker's newer totals from the status branch."""
     f = ROOT / "usage.json"
-    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+    mine = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+    try:
+        live = json.loads(src.get(cfg["status_url"]))
+        if not mine or total(live) >= total(mine):
+            return {**live, "covers": (mine or {}).get("covers", "")}
+    except Exception as e:
+        print("  no live usage yet, using usage.json:", e)
+    return mine
+
+
+def total(u):
+    return sum(map(sum, u["models"].values()))
 
 
 def day(iso):
@@ -459,11 +471,12 @@ def day(iso):
 
 
 def usage_band(u):
-    """Claude token counts from usage.json. Nothing here is estimated."""
+    """Claude usage. Nothing here is estimated. The page's own script keeps it
+    current: showUsage() in template.html fills the same places."""
     if not u:
         return ""
     _, wrote, reread, _ = (sum(m[i] for m in u["models"].values()) for i in range(4))
-    total = sum(map(sum, u["models"].values()))
+    everything = total(u)
 
     def rows(pairs):
         top = max(n for _, n in pairs)
@@ -473,29 +486,42 @@ def usage_band(u):
     models = rows([(k, sum(v)) for k, v in u["models"].items()])
     return f'''
 <section class="band tokens" id="tokens"><div class="in">
-  <p class="huge">{short(total)}</p>
+  <p class="huge" data-u="short">{short(everything)}</p>
   <h2>Claude tokens burned</h2>
-  <p class="note">{100 * reread / total:.0f}% of that is Claude re-reading what it already knew. The part it actually wrote is {short(wrote)} tokens, over {u["sessions"]} sessions on {u["active_days"]} different days.</p>
-  <div class="two-up"><div><h3>By month</h3><ul>{months}</ul></div><div><h3>By model</h3><ul>{models}</ul></div></div>
-  <p class="small">{total:,} tokens from {day(u["since"])} to {day(u["as_of"])}. {E(u["covers"])}</p>
+  <p class="note"><b><span data-u="exact">{everything:,}</span> to be exact.</b> <span data-u="reread">{100 * reread / everything:.0f}</span>% of that is Claude re-reading the conversation, which it does at every step. The part it actually wrote is <span data-u="wrote">{short(wrote)}</span> tokens, over <span data-u="sessions">{u["sessions"]}</span> sessions on <span data-u="days">{u["active_days"]}</span> different days.</p>
+  <div class="hours" id="hours" hidden><h3></h3><div class="bars"></div><div class="ends"><span></span><span></span></div></div>
+  <div class="two-up"><div><h3>By month</h3><ul data-u="months">{months}</ul></div><div><h3>By model</h3><ul data-u="models">{models}</ul></div></div>
+  <p class="small">Counted from {day(u["since"])} to <span data-u="asof">{day(u["as_of"])}</span>. {E(u["covers"])}</p>
 </div></section>'''
 
 
 def resume(about, projects, fill):
     """Skills, jobs and facts under the about text."""
     def text(t):
-        for k, v in fill.items():
-            t = t.replace("{" + k + "}", v)
-        return E(t)
+        return E(re.sub(r"\{(\w+)\}", lambda m: fill.get(m.group(1), m.group(0)), t))
+
+    names = {E(p["title"]): p["slug"] for p in projects}
+    find = re.compile(rf"\b({'|'.join(re.escape(n) for n in sorted(names, key=len, reverse=True))})\b")
+
+    def linked(t):
+        """Text with the names of projects on the page turned into links."""
+        return find.sub(lambda m: f'<a href="#{names[m[1]]}">{m[1]}</a>', text(t))
 
     by_repo = {p["repo"]: p for p in projects}
-    skills = "".join(f"<li><h4>{text(h)}</h4><p>{text(t)}</p></li>" for h, t in about.get("good_at", []))
+    skills = "".join(f"<li><h4>{text(h)}</h4><p>{linked(t)}</p></li>" for h, t in about.get("good_at", []))
     jobs = "".join(  # a job goes when its repo is no longer public
         f'<li><div><h4>{text(role)}</h4><p><a href="#{by_repo[repo]["slug"]}">{E(by_repo[repo]["title"])}</a>, {text(when)}</p></div><p>{text(t)}</p></li>'
         for role, repo, when, t in about.get("jobs", []) if repo in by_repo)
     facts = "".join(f"<div><dt>{text(k)}</dt><dd>{text(v)}</dd></div>" for k, v in about.get("facts", []))
     return (f'<h3>{text(about["good_at_title"])}</h3><ul class="skills">{skills}</ul>'
             f'<h3>{text(about["jobs_title"])}</h3><ul class="jobs">{jobs}</ul><dl>{facts}</dl>')
+
+
+def tip_button(tip):
+    """Link to the tip page named in projects.json, once there is one."""
+    if not tip.get("url"):
+        return ""
+    return f'<a class="btn" href="{E(tip["url"])}" target="_blank" rel="noopener">{E(tip["label"])}</a>'
 
 
 def skyline():
@@ -539,11 +565,11 @@ def main():
     screens = [p for p in projects if p["pics"]]
     first = next((p for p in projects if p["web"]), projects[0])
     clock = f"{times[-1].hour % 12 or 12}:{times[-1].minute:02d}" if times else "3:00"
-    usage = load_usage()
-    fill = {"tokens": short(sum(map(sum, usage["models"].values()))) if usage else "Too many",
+    usage = load_usage(cfg, src)
+    fill = {"tokens": short(total(usage)) if usage else "Too many",
             "hour": hour(busiest(times)) if times else "3 am"}
     data = {"owner": cfg["owner"], "known": [r["name"] for r in repos] + cfg.get("exclude", []),
-            "types": cfg["types"], "screens": [p["pics"][-1] for p in screens]}
+            "types": cfg["types"], "status": cfg.get("status_url", ""), "screens": [p["pics"][-1] for p in screens]}
     values = {
         "AUTHOR": E(cfg["author"]), "OWNER": E(cfg["owner"]), "INTRO": E(cfg["intro"]),
         "NAV": nav, "SECTIONS": body, "STACK": stack_list(cfg, projects), "STARS": stars, "CITY": city,
@@ -553,7 +579,7 @@ def main():
         "NOW_ID": newest["slug"], "NOW": E(f"{newest['title']} {newest['version']}".strip()),
         "ABOUT_TITLE": E(cfg["about"]["title"]), "ABOUT": "".join(f"<p>{E(t)}</p>" for t in cfg["about"]["text"]),
         "ABOUT_LEAD": E(cfg["about"].get("lead", "")), "RESUME": resume(cfg["about"], projects, fill),
-        "USAGE": usage_band(usage), "NAV_USAGE": '<a href="#tokens">Tokens</a>' if usage else "",
+        "USAGE": usage_band(usage), "TIP": tip_button(cfg.get("tip") or {}), "NAV_USAGE": '<a href="#tokens">Tokens</a>' if usage else "",
         "CHART": night_chart(times), "BUILT": dt.datetime.now(dt.timezone.utc).strftime("%b %-d, %Y"),
         "DATA": json.dumps(data).replace("<", "\\u003c"),
     }
