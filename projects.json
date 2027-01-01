@@ -295,7 +295,8 @@
    "blurb": "The animation app, documented game functions, research notes, full source and a starter mod you can copy.",
    "accent": "#5fc4c9",
    "play": "https://github.com/Dev-gu/Riptide-Framework/raw/main/download/Riptide%20Motion.exe",
-   "play_label": "Get Riptide Motion"
+   "play_label": "Get Riptide Motion",
+   "type": "frameworks"
   },
   {
    "repo": "blender-render-viewer",
