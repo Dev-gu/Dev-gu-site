@@ -150,6 +150,7 @@ def publish(text):
     """One commit without history, force-pushed, so the branch never grows."""
     (HERE / "repo").mkdir(exist_ok=True)
     git("init", "-q")
+    git("prune", "--expire=now")  # what earlier runs left behind, so the folder stays small
     blob = git("hash-object", "-w", "--stdin", input=text)
     tree = git("mktree", input=f"100644 blob {blob}\tstatus.json\n")
     commit = git("commit-tree", tree, "-m", "Claude usage totals")
