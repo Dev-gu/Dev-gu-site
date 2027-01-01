@@ -9,35 +9,35 @@
   "title": "I should be asleep",
   "lead": "Instead, here's my resume.",
   "text": [
-   "I'm Aiden, Dev-gu on GitHub. I make the stuff I want to exist: games, GTA VI mods, Blender add-ons and the odd Windows app. I come up with the idea, direct AI agents like Claude and Freebuff to build it, play the result, and send it back until it feels right.",
+   "I'm Aiden, Dev-gu on GitHub. I make the stuff I want to exist: games, Blender add-ons and the odd Windows app. I come up with the idea, direct AI agents like Claude and Freebuff to build it, play the result, and send it back until it feels right.",
    "Most of it comes out of long nights. I sit down to fix one small thing, and then it's 3 am, the small thing is a whole new feature, and I'm telling myself one more build and then bed. It is never one more build.",
-   "A Riptide update went out at 1:30 on Christmas morning. Liminal got one at 1:17 on New Year's Day. I regret nothing."
+   "Liminal got an update at 1:17 am on New Year's Day. Interloper 1.0 came out at 5:40 the same morning. I regret nothing."
   ],
   "good_at_title": "What I'm good at",
   "good_at": [
    [
-    "Shipping, a lot",
-    "44 versions of Riptide in 18 days. 19 versions of Liminal in 4. Sleep was not in the release notes."
+    "Worlds with a mood",
+    "Last Wick is a gothic roguelike about a wax candle, with 8 chapters, 32 creatures and 90 pages of lore. Every sprite is drawn in code and every note is synthesized live."
+   ],
+   [
+    "Graphics that shouldn't fit in a tab",
+    "Liminal draws endless Backrooms with its own path tracer, right in the browser. Real mirrors, upside-down rooms, and holes that open somewhere very far away."
+   ],
+   [
+    "Physics you can poke",
+    "Shatterbond builds bodies out of bonded particles that bend, tear and shatter, then hands you a full 3D editor with keyframes, cameras and 24 demo scenes."
+   ],
+   [
+    "Movie tricks",
+    "Interloper cuts people out of ordinary video without a green screen and stands them in your 3D scene, lit by your lamps and throwing real shadows."
+   ],
+   [
+    "Useful stuff too",
+    "Render Viewer plays a Blender animation while it's still rendering. SpaceManage finds the junk on your disk and asks before it deletes anything."
    ],
    [
     "Directing AI agents",
     "{tokens} Claude tokens so far. I know what to ask for, when it's wrong, and how to say \"no, again\" politely."
-   ],
-   [
-    "Making powers feel good",
-    "Flight up to 2,000 mph, a sonic boom, and planes you can grab out of the sky. It has to feel right, not just work."
-   ],
-   [
-    "Building worlds",
-    "Endless Backrooms with 40 kinds of places, and a drowned city with 32 creatures, 8 bosses and 90 pages of lore."
-   ],
-   [
-    "Blender and video",
-    "Add-ons that cut people out of a video without a green screen, light them, and give them a real shadow."
-   ],
-   [
-    "Not picking a lane",
-    "C++, C#, Python and JavaScript projects, in games, mods, 3D and desktop apps. I contain multitudes. And tabs."
    ]
   ],
   "jobs_title": "Experience",
@@ -49,10 +49,10 @@
     "Runs an infinite property with zero tenants and terrible lighting. Path traced, though."
    ],
    [
-    "Head of Swinging Helicopters",
-    "Riptide",
-    "Dec 2026 to now",
-    "Leads superpowers, laser eyes and vehicle throwing for an all-in-one GTA VI mod menu."
+    "Relocation agent",
+    "Interloper",
+    "Jan 2027 to now",
+    "Moves people out of their living rooms and into other worlds. No green screen, no paperwork."
    ],
    [
     "Personal manager to a candle",
@@ -88,7 +88,7 @@
    ],
    [
     "References",
-    "The candle. The helicopters declined to comment."
+    "All asleep. Try again after noon."
    ]
   ]
  },
@@ -444,5 +444,10 @@
    "play_label": "Download",
    "type": "apps"
   }
- ]
+ ],
+ "status_url": "https://raw.githubusercontent.com/Dev-gu/Dev-gu-site/status/status.json",
+ "tip": {
+  "url": "",
+  "label": "Tip the developer"
+ }
 }
