@@ -138,7 +138,8 @@
     "blender"
    ],
    "match": "\\b(add-?ons?|plug-?ins?|extension|for blender)\\b",
-   "paths": "(^|/)(blender_manifest\\.toml|manifest\\.json)$"
+   "paths": "(^|/)(blender_manifest\\.toml|manifest\\.json)$",
+   "also": "(^|/)blender_manifest\\.toml$"
   },
   {
    "id": "tools",
@@ -344,11 +345,25 @@
    "tagline": "Endless Backrooms, path traced in your browser. It remembers rooms, and gets them a little more wrong each time.",
    "blurb": "Renderer, levels, sound, textures and 200+ Blender models, all from scratch. Needs a browser with WebGPU and a good graphics card.",
    "accent": "#d9c56a",
-   "links": [
-    [
-     "Blender add-on",
-     "https://github.com/Dev-gu/Liminal/raw/main/download/liminal-blender.zip"
-    ]
+   "also": [
+    {
+     "type": "addons",
+     "title": "Liminal for Blender",
+     "tagline": "The same endless Backrooms, inside Blender. Shape a box, press Generate, and it fills with rooms.",
+     "blurb": "Lamps, materials and objects come ready to render. It can also cut a person out of a phone clip and stand them in the rooms, or tear the walls open.",
+     "play": "https://github.com/Dev-gu/Liminal/raw/main/download/liminal-blender.zip",
+     "play_label": "Download",
+     "links": [
+      [
+       "How-to",
+       "https://github.com/Dev-gu/Liminal/blob/main/addon/HOWTO.md"
+      ]
+     ],
+     "cover": [
+      "addon/guide/break.jpg",
+      "addon/guide/rooms.jpg"
+     ]
+    }
    ]
   },
   {

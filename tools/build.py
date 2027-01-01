@@ -319,6 +319,18 @@ def collect(cfg, src, repos, do_capture):
         p["readme_html"] = render_md(readme, owner, name) if readme else ""
         p["updated"] = r.get("pushed_at") or ""
         p["pics"] = find_pictures(src, p, readme, tree, do_capture)
+        # a second place on the page: written in "also", or found by a type's "also" rule
+        second = {a["type"]: a for a in p.pop("also", [])}
+        for t in cfg["types"]:
+            if hit(t, "also", "\n".join(tree)):
+                second.setdefault(t["id"], {"type": t["id"]})
+        second.pop(p["type"], None)
+        p["more_places"] = []
+        for t, own in second.items():
+            e = {**p, **own, "home": p["slug"], "slug": f"{p['slug']}-{t}"}
+            if own.get("cover"):
+                e["pics"] = find_pictures(src, e, readme, tree, False)
+            p["more_places"].append(e)
         projects.append(p)
     order = {k: i for i, k in enumerate(curated)}
     projects.sort(key=lambda p: p["updated"], reverse=True)
@@ -356,7 +368,7 @@ def project(p, big):
     stats = "".join(f"<li><b>{E(a)}</b> {E(b)}</li>" for a, b in p.get("stats", [])) if big else ""
     links = f'<a class="btn main" href="{E(p["play"])}" target="_blank" rel="noopener">{E(p["play_label"])}<span class="sr"> {E(p["title"])}</span></a>'
     if p["readme_html"]:
-        links += f'<button class="btn" type="button" data-readme="{p["slug"]}">Read more</button>'
+        links += f'<button class="btn" type="button" data-readme="{p.get("home", p["slug"])}">Read more</button>'
     links += "".join(f'<a class="btn" href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a>' for t, u in p.get("links", []))
     if p["play"] != p["src"]:
         links += f'<a class="btn" href="{p["src"]}" target="_blank" rel="noopener">Code</a>'
@@ -372,7 +384,7 @@ def project(p, big):
     <p class="facts">{"".join(facts)}</p>
     <div class="btns">{links}</div>
   </div>
-  <template id="readme-{p["slug"]}" data-title="{E(p["title"])}" data-src="{p["src"]}">{p["readme_html"]}</template>
+  {"" if "home" in p else f'<template id="readme-{p["slug"]}" data-title="{E(p["title"])}" data-src="{p["src"]}">{p["readme_html"]}</template>'}
 </article>'''
 
 
@@ -386,6 +398,7 @@ def mix(t):
 
 def sections(cfg, projects):
     types = {t["id"]: t for t in cfg["types"]}
+    projects = [e for p in projects for e in (p, *p["more_places"])]
     used = {p["type"] for p in projects}
     for t in sorted(used - set(types)):  # from "section-<name>" topics
         types[t] = {"id": t, "title": t.replace("-", " ").capitalize(), "desc": ""}
