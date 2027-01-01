@@ -99,7 +99,8 @@ a{color:inherit;text-underline-offset:3px}
 /* about */
 .about{background:#6a4672}
 .about .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,96px);align-items:start}
-.about h2{grid-column:1/-1}
+.about header,.resume{grid-column:1/-1}
+.lead{font-size:clamp(20px,2vw,26px);font-weight:500;margin:12px 0 8px}
 .about .words{display:grid;gap:1em;font-size:clamp(18px,1.45vw,20px);max-width:60ch}
 .chart{margin:0;padding-top:4px}
 .chart b{display:block;font:clamp(22px,2.2vw,30px)/1.15 var(--big);font-weight:400;margin-bottom:8px}
@@ -107,6 +108,30 @@ a{color:inherit;text-underline-offset:3px}
 .bars i{flex:1;background:#c3a5c9;border-radius:2px 2px 0 0}
 .bars .late{background:#ffb08f}
 .axis{display:grid;grid-template-columns:repeat(4,1fr);font-size:14px;margin-top:8px;color:#f0e2f2}
+
+.resume h3{font-size:clamp(28px,3.4vw,44px);margin:clamp(40px,5vw,72px) 0 24px}
+.resume h4{font:700 20px/1.25 var(--text);margin:0 0 6px}
+.resume ul{list-style:none;margin:0;padding:0}
+.resume p{color:#f3e7f5}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,3.4vw,52px)}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px clamp(24px,4vw,64px);padding:18px 0;border-top:1px solid var(--line)}
+.resume dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(24px,3.4vw,52px);margin:clamp(32px,4vw,56px) 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.resume dt{color:#ffc4ad;font-weight:700}
+.resume dd{margin:2px 0 0}
+
+/* tokens */
+.tokens{background:#59446f}
+.huge{font:clamp(54px,12.4vw,176px)/.95 var(--big);letter-spacing:-.02em;color:#ffb08f;margin-left:-.03em}
+.tokens h2{font-size:clamp(28px,4.4vw,60px);margin-top:10px}
+.note{font-size:clamp(18px,1.5vw,21px);max-width:58ch;margin-top:20px}
+.two-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,80px);margin:44px 0 32px}
+.two-up h3{font-size:22px;margin-bottom:12px}
+.two-up ul{list-style:none;margin:0;padding:0}
+.two-up li{display:grid;grid-template-columns:5.4em minmax(0,1fr) 6em;gap:14px;align-items:center;min-height:40px}
+.two-up li span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.two-up i{height:18px}
+.two-up i b{display:block;height:100%;background:#ffb08f;border-radius:0 3px 3px 0}
+.small{font-size:15px;color:#e4d8ee;max-width:80ch}
 
 /* dawn */
 .dawn{position:relative;overflow:hidden;background:linear-gradient(#6a4672,#c8697a 30%,#ff9f7c 66%,#ffd9a8);color:#2b1030;padding:clamp(150px,20vw,260px) 0 0}
@@ -140,7 +165,8 @@ dialog::backdrop{background:#050a1cb8}
 .md th,.md td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
 
 @media(max-width:900px){
-  .big,.about .in,.stack ul{grid-template-columns:minmax(0,1fr)}
+  .big,.about .in,.stack ul,.two-up{grid-template-columns:minmax(0,1fr)}
+  .skills,.resume dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero{min-height:0;padding-bottom:min(74vw,600px)}
   .desk{width:min(96vw,760px);right:50%;transform:translateX(50%);bottom:20px}
   .table{height:58px}
@@ -152,6 +178,8 @@ dialog::backdrop{background:#050a1cb8}
   .grid .txt{padding-top:16px}
   .stack li{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}
   .stack button{font-size:18px}
+  .skills,.jobs li{grid-template-columns:minmax(0,1fr)}
+  .skills{gap:24px}
   .rm-top .btn{padding:0 13px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -161,7 +189,7 @@ dialog::backdrop{background:#050a1cb8}
 
 <header class="top"><div class="in">
   <a class="brand" href="#top">Dev-gu</a>
-  <nav class="nav" aria-label="Sections"><a href="#games">Games</a><a href="#mods">Mods</a><a href="#addons">Add-ons</a><a href="#tools">Tools</a><a href="#apps">Apps</a><a href="#frameworks">Frameworks</a><a href="#stack">Stack</a><a href="#about">About</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#games">Games</a><a href="#mods">Mods</a><a href="#addons">Add-ons</a><a href="#tools">Tools</a><a href="#apps">Apps</a><a href="#frameworks">Frameworks</a><a href="#stack">Stack</a><a href="#tokens">Tokens</a><a href="#about">About</a></nav>
 </div></header>
 
 <main id="top">
@@ -1339,7 +1367,7 @@ endorsed by Rockstar Games or Take-Two. No game code, data or assets are include
 </tr>
 <tr>
 <td>Any video from a <strong>tripod</strong></td>
-<td>you say how high the camera stood</td>
+<td>height and tilt of the camera are measured from the floor in the picture, or you say them</td>
 </tr>
 <tr>
 <td>Any video <strong>you tracked yourself</strong> in Blender</td>
@@ -1731,14 +1759,24 @@ newer Chromium engine (a different <code>chrome</code> major version) has to be 
   <ul><li><button type="button" data-stack="javascript">JavaScript</button><span><a href="#last-wick">Last Wick</a>, <a href="#liminal">Liminal</a>, <a href="#shatterbond">Shatterbond</a>, <a href="#zero-browser">Zero Browser</a></span></li><li><button type="button" data-stack="python">Python</button><span><a href="#liminal">Liminal</a>, <a href="#blender-render-viewer">Render Viewer</a>, <a href="#interloper">Interloper</a></span></li><li><button type="button" data-stack="blender">Blender</button><span><a href="#liminal">Liminal</a>, <a href="#blender-render-viewer">Render Viewer</a>, <a href="#interloper">Interloper</a></span></li><li><button type="button" data-stack="c++">C++</button><span><a href="#riptide">Riptide</a>, <a href="#riptide-framework">Riptide Framework</a></span></li><li><button type="button" data-stack="vicehook">ViceHook</button><span><a href="#riptide">Riptide</a>, <a href="#riptide-framework">Riptide Framework</a></span></li><li><button type="button" data-stack="c#">C#</button><span><a href="#blender-render-viewer">Render Viewer</a>, <a href="#spacemanage">SpaceManage</a></span></li><li><button type="button" data-stack=".net">.NET</button><span><a href="#blender-render-viewer">Render Viewer</a>, <a href="#spacemanage">SpaceManage</a></span></li><li><button type="button" data-stack="webgpu">WebGPU</button><span><a href="#liminal">Liminal</a></span></li><li><button type="button" data-stack="node.js">Node.js</button><span><a href="#liminal">Liminal</a></span></li><li><button type="button" data-stack="three.js">three.js</button><span><a href="#shatterbond">Shatterbond</a></span></li></ul>
 </div></section>
 
+
+<section class="band tokens" id="tokens"><div class="in">
+  <p class="huge">6.1 billion</p>
+  <h2>Claude tokens burned</h2>
+  <p class="note">98% of that is Claude re-reading what it already knew. The part it actually wrote is 23.1 million tokens, over 107 sessions on 48 different days.</p>
+  <div class="two-up"><div><h3>By month</h3><ul><li><span>October</span><i><b style="width:19.3%"></b></i><span>689.1 million</span></li><li><span>November</span><i><b style="width:50.8%"></b></i><span>1.8 billion</span></li><li><span>December</span><i><b style="width:100.0%"></b></i><span>3.6 billion</span></li><li><span>January</span><i><b style="width:1.1%"></b></i><span>39.9 million</span></li></ul></div><div><h3>By model</h3><ul><li><span>Opus 5.5</span><i><b style="width:100.0%"></b></i><span>4.4 billion</span></li><li><span>Opus 5.6</span><i><b style="width:36.4%"></b></i><span>1.6 billion</span></li><li><span>Fable 5.2</span><i><b style="width:3.3%"></b></i><span>145.1 million</span></li><li><span>Haiku 5.5</span><i><b style="width:0.6%"></b></i><span>4.8 million</span></li></ul></div></div>
+  <p class="small">6,115,996,254 tokens from Oct 19, 2026 to Jan 1, 2027. Claude Code on my PC, from the logs that are still there. Chats and cloud sessions aren&#x27;t in it, so the real number is higher.</p>
+</div></section>
+
 <section class="band about" id="about"><div class="in">
-  <h2>I should be asleep</h2>
-  <div class="words"><p>I&#x27;m Aiden, Dev-gu on GitHub. I make the stuff I want to exist: a candle fighting its way through a dead city, a mod that lets you swing a helicopter by its tail, a set of Backrooms you can actually get lost in.</p><p>Most of it comes out of long nights. I sit down to fix one small thing, and then it&#x27;s 3 am, the small thing is a whole new feature, and I&#x27;m telling myself one more build and then bed. It is never one more build.</p><p>A Riptide update went out at 1:30 on Christmas morning. Liminal got one at 1:17 on New Year&#x27;s Day. I regret nothing.</p><p>I build with AI agents like Claude and Freebuff. I bring the ideas, play the builds, and keep sending them back until they feel right. Then I put them here so you can play them too.</p></div>
+  <header><h2>I should be asleep</h2><p class="lead">Instead, here&#x27;s my resume.</p></header>
+  <div class="words"><p>I&#x27;m Aiden, Dev-gu on GitHub. I make the stuff I want to exist: games, GTA VI mods, Blender add-ons and the odd Windows app. I come up with the idea, direct AI agents like Claude and Freebuff to build it, play the result, and send it back until it feels right.</p><p>Most of it comes out of long nights. I sit down to fix one small thing, and then it&#x27;s 3 am, the small thing is a whole new feature, and I&#x27;m telling myself one more build and then bed. It is never one more build.</p><p>A Riptide update went out at 1:30 on Christmas morning. Liminal got one at 1:17 on New Year&#x27;s Day. I regret nothing.</p></div>
   <figure class="chart">
   <figcaption><b>My busiest hour is 1 am</b>43 of my last 114 commits landed between 10 pm and 5 am.</figcaption>
   <div class="bars" role="img" aria-label="Commits by hour of the day, busiest at 1 am"><i class="" style="height:55%" title="12 pm: 6"></i><i class="" style="height:55%" title="1 pm: 6"></i><i class="" style="height:45%" title="2 pm: 5"></i><i class="" style="height:91%" title="3 pm: 10"></i><i class="" style="height:18%" title="4 pm: 2"></i><i class="" style="height:55%" title="5 pm: 6"></i><i class="" style="height:55%" title="6 pm: 6"></i><i class="" style="height:45%" title="7 pm: 5"></i><i class="" style="height:82%" title="8 pm: 9"></i><i class="" style="height:36%" title="9 pm: 4"></i><i class="late" style="height:82%" title="10 pm: 9"></i><i class="late" style="height:64%" title="11 pm: 7"></i><i class="late" style="height:73%" title="12 am: 8"></i><i class="late" style="height:100%" title="1 am: 11"></i><i class="late" style="height:64%" title="2 am: 7"></i><i class="late" style="height:2%" title="3 am: 0"></i><i class="late" style="height:9%" title="4 am: 1"></i><i class="" style="height:55%" title="5 am: 6"></i><i class="" style="height:27%" title="6 am: 3"></i><i class="" style="height:9%" title="7 am: 1"></i><i class="" style="height:2%" title="8 am: 0"></i><i class="" style="height:9%" title="9 am: 1"></i><i class="" style="height:9%" title="10 am: 1"></i><i class="" style="height:2%" title="11 am: 0"></i></div>
   <div class="axis" aria-hidden="true"><span>noon</span><span>6 pm</span><span>midnight</span><span>6 am</span></div>
 </figure>
+  <div class="resume"><h3>What I&#x27;m good at</h3><ul class="skills"><li><h4>Shipping, a lot</h4><p>44 versions of Riptide in 18 days. 19 versions of Liminal in 4. Sleep was not in the release notes.</p></li><li><h4>Directing AI agents</h4><p>6.1 billion Claude tokens so far. I know what to ask for, when it&#x27;s wrong, and how to say &quot;no, again&quot; politely.</p></li><li><h4>Making powers feel good</h4><p>Flight up to 2,000 mph, a sonic boom, and planes you can grab out of the sky. It has to feel right, not just work.</p></li><li><h4>Building worlds</h4><p>Endless Backrooms with 40 kinds of places, and a drowned city with 32 creatures, 8 bosses and 90 pages of lore.</p></li><li><h4>Blender and video</h4><p>Add-ons that cut people out of a video without a green screen, light them, and give them a real shadow.</p></li><li><h4>Not picking a lane</h4><p>C++, C#, Python and JavaScript projects, in games, mods, 3D and desktop apps. I contain multitudes. And tabs.</p></li></ul><h3>Experience</h3><ul class="jobs"><li><div><h4>Landlord of the Backrooms</h4><p><a href="#liminal">Liminal</a>, Dec 2026 to now</p></div><p>Runs an infinite property with zero tenants and terrible lighting. Path traced, though.</p></li><li><div><h4>Head of Swinging Helicopters</h4><p><a href="#riptide">Riptide</a>, Dec 2026 to now</p></div><p>Leads superpowers, laser eyes and vehicle throwing for an all-in-one GTA VI mod menu.</p></li><li><div><h4>Personal manager to a candle</h4><p><a href="#last-wick">Last Wick</a>, Dec 2026 to now</p></div><p>Took a small wax client through 8 chapters. Client is still lit.</p></li><li><div><h4>Ragdoll stress tester</h4><p><a href="#shatterbond">Shatterbond</a>, Nov 2026</p></div><p>Built a 3D simulator where bodies bend, tear and shatter. For science.</p></li><li><div><h4>Night janitor</h4><p><a href="#spacemanage">SpaceManage</a>, Nov 2026 to now</p></div><p>Cleans junk files off Windows and Mac. Asks before throwing anything out.</p></li></ul><dl><div><dt>Office hours</dt><dd>Peak at 1 am</dd></div><div><dt>Weakness</dt><dd>One more build</dd></div><div><dt>Strength</dt><dd>Also one more build</dd></div><div><dt>References</dt><dd>The candle. The helicopters declined to comment.</dd></div></dl></div>
 </div></section>
 </main>
 
