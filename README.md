@@ -27,6 +27,7 @@ To steer it:
 - **Pictures:** `cover` in `projects.json`, then `assets/shots/<repo-name-lowercase>.webp` (add `-play` for a second one on hover), then the first picture in the README, then a screenshot of the live page. Blank screenshots are thrown away.
 - **Claude usage:** [`tools/tracker/tracker.py`](tools/tracker/tracker.py) runs every 5 minutes on Aiden's PC and pushes totals, and nothing but totals, to the `status` branch. The page reads them live. `usage.json` is the fallback. To stop it, disable the task "Dev-gu Claude tracker" in Windows Task Scheduler.
 - **Tip button:** put a link in `tip.url` in `projects.json` and the button appears.
+- **Clock on the desk:** shows your current time to everyone. It takes the time zone from your newest commit, so it follows your computer.
 - **About:** the words, skills, jobs and facts are `about` in `projects.json`. `{tokens}` and `{hour}` are filled in by the build. The chart counts commits by hour on the clock of the computer they were made on. Commits stamped in UTC come from cloud machines and are left out. `commit_names` says whose commits count.
 
 ## Build locally

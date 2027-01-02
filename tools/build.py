@@ -582,12 +582,13 @@ def main():
     fill = {"tokens": short(total(usage)) if usage else "Too many",
             "hour": hour(busiest(times)) if times else "3 am"}
     data = {"owner": cfg["owner"], "known": [r["name"] for r in repos] + cfg.get("exclude", []),
-            "types": cfg["types"], "status": cfg.get("status_url", ""), "usage": usage, "screens": [p["pics"][-1] for p in screens]}
+            "types": cfg["types"], "status": cfg.get("status_url", ""), "usage": usage, "screens": [p["pics"][-1] for p in screens],
+            # minutes from UTC on the computer the last commit was made on, for the clock on the desk
+            "utc_offset": int(times[-1].utcoffset().total_seconds() // 60) if times else None}
     values = {
         "AUTHOR": E(cfg["author"]), "OWNER": E(cfg["owner"]), "INTRO": E(cfg["intro"]),
         "NAV": nav, "SECTIONS": body, "STACK": stack_list(cfg, projects), "STARS": stars, "CITY": city,
         "SCREEN": screens[0]["pics"][-1] if screens else "", "CLOCK": clock,
-        "AMPM": ("am" if times[-1].hour < 12 else "pm") if times else "am",
         "FIRST_PLAY": E(first["play"]), "FIRST_LABEL": E(first["play_label"]), "FIRST_TITLE": E(first["title"]),
         "NOW_ID": newest["slug"], "NOW": E(f"{newest['title']} {newest['version']}".strip()),
         "ABOUT_TITLE": E(cfg["about"]["title"]), "ABOUT": "".join(f"<p>{E(t)}</p>" for t in cfg["about"]["text"]),
