@@ -54,7 +54,9 @@ a{color:inherit;text-underline-offset:3px}
 .live i{flex:none;width:11px;height:11px;border-radius:50%;background:#8ea0d6}
 .live.on i{background:#7df0a8;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #7df0a899}80%,100%{box-shadow:0 0 0 10px #7df0a800}}
-.live+.now-on{margin-top:6px}
+.live~.now-on{margin-top:6px}
+.say .clocked{margin:6px 0 0;font-size:16px;max-width:none}
+.clocked b{color:#7df0a8;font-weight:700}
 .table{position:absolute;inset:auto 0 0;height:84px;background:#080f28;border-top:5px solid #24397a;z-index:-1}
 .desk{position:absolute;right:max(1vw,calc(50vw - 700px));bottom:26px;width:min(53vw,800px);height:auto;overflow:visible}
 .desk image{transition:opacity .6s}
@@ -152,6 +154,8 @@ a{color:inherit;text-underline-offset:3px}
 .two-up i b{display:block;height:100%;background:#ffb08f;border-radius:0 3px 3px 0}
 .hours .bars{height:150px;gap:clamp(3px,.7vw,10px)}
 .hours .bars i:last-child{background:#7df0a8}
+.hours .now{margin:0 0 22px;font-size:17px}
+.hours .now b{display:block;font:400 clamp(30px,3.6vw,50px)/1.15 var(--big);color:#7df0a8}
 .ends{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
 .small{font-size:15px;color:#e4d8ee;max-width:80ch}
 
@@ -231,6 +235,7 @@ dialog::backdrop{background:#050a1cb8}
       <a class="btn" href="#work">See everything</a>
     </div>
     <p class="live" id="live" hidden><i></i><span></span></p>
+    <p class="clocked" id="clocked" hidden></p>
     <p class="now-on">Latest project: <a href="#{{NOW_ID}}">{{NOW}}</a></p>
   </div>
   <div class="table"></div>
@@ -451,7 +456,12 @@ const showUsage = u => {
     bars.setAttribute('aria-label', days.map(([d, m]) => `${date(d, md)}: ${span(m)}`).join(', '));
     bars.replaceChildren(...days.map(([d, m]) => { const b = el('i', 'late'); b.style.height = Math.max(1.5, 100 * m / top) + '%'; b.title = `${date(d, { weekday: 'long', ...md })}: ${span(m)}`; return b; }));
     const ends = box.querySelectorAll('.ends span'), [d, m] = days.at(-1);
-    ends[0].textContent = date(days[0][0], md); ends[1].textContent = `${date(d, md)}: ${span(m)}`;
+    // the PC decides which day it is; "today" only when the visitor's date agrees or work is going on right now
+    const on = dayKey(new Date()) === d || Date.now() - new Date(u.last_active) < 12e5 ? 'today' : `on ${date(d, md)}`;
+    const say = m ? [el('b', '', span(m)), ` clocked in with Claude ${on}`] : [`Not clocked in with Claude yet ${on}`];
+    $('#clocked').replaceChildren(...say); $('#clocked').hidden = false;
+    box.querySelector('.now').replaceChildren(...say.map(x => x.cloneNode ? x.cloneNode(true) : x));
+    ends[0].textContent = date(days[0][0], md); ends[1].textContent = on === 'today' ? 'Today' : date(d, md);
     box.hidden = false;
   }
   if (!u.last_active) return;
