@@ -501,7 +501,7 @@ def usage_band(u):
     <p class="key"><span>Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></p>
   </div>
   <div class="two-up">
-    <div class="hours" id="hours" hidden><h3></h3><div class="bars"></div><div class="ends"><span></span><span></span></div></div>
+    <div class="hours" id="hours" hidden><p class="now"></p><h3></h3><div class="bars"></div><div class="ends"><span></span><span></span></div></div>
     <div><h3>By model</h3><ul id="models"></ul></div>
   </div>
   <p class="small"><span data-u="exact">{everything:,}</span> tokens from {day(u["since"])} to <span data-u="asof">{day(u["as_of"])}</span>, over <span data-u="sessions">{u["sessions"]}</span> sessions. <span data-u="reread">{100 * reread / everything:.0f}</span>% of that is Claude re-reading the conversation, which it does at every step. It wrote <span data-u="wrote">{short(wrote)}</span>. {E(u["covers"])}</p>
